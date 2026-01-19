@@ -1,0 +1,9 @@
+<div class="flex flex-column justify-content-center align-items-center h-full">
+  <img ngSrc="assets/img/no_data_image.svg" priority alt="no data"   height="113" width="120"/>
+  @if (title) {
+    <p class="font-bold text-lg">{{ title }}</p>
+  }
+  @if (description) {
+    <small class="text-gray-400">{{ description }}</small>
+  }
+</div>

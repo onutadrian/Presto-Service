@@ -1,0 +1,26 @@
+<p-sidebar [(visible)]="displayNotifications"
+           [dismissible]=true
+           [showCloseIcon]=true
+           position='right'
+           styleClass="w-10 md:w-4">
+  <ng-template pTemplate="content">
+    <div class="flex flex-column gap-5 px-5">
+      <h2 class="m-0">Notifications</h2>
+      <div class="flex flex-column w-full">
+        @for (notification of [1, 2, 3, 4, 5, 6]; track notification) {
+          <div class="flex align-items-start surface-border  border-bottom-1 py-4 gap-3">
+            <p-avatar
+              [label]="'S'"
+              styleClass="surface-300"
+              [shape]="'circle'"
+              size="normal"></p-avatar>
+            <div class="flex flex-column gap-2">
+              <span class="font-bold ">New Functionality</span>
+              <p class="m-0">You can now view work order notes the technician leaves after completion.</p>
+            </div>
+          </div>
+        }
+      </div>
+    </div>
+  </ng-template>
+</p-sidebar>

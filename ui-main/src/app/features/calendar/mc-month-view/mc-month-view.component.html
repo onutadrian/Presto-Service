@@ -1,0 +1,28 @@
+<div class="flex flex-column flex-grow-1 mc-month-view overflow-y-auto">
+  <div class="grid grid-nogutter">
+    @for (day of organizedDates[0]; track day) {
+      <div class="col surface-100 border-1 border-gray-200">
+        <div class="flex flex-column align-items-center  p-2">
+          <span class="text-primary capitalize">{{ day.date | date:'EEEE': '': locale }}</span>
+        </div>
+      </div>
+    }
+  </div>
+
+  <div class="flex flex-column flex-grow-1 overflow-y-auto">
+    @for (row of organizedDates; track row) {
+      <div class="grid  grid-nogutter">
+        @for (day of row; track day) {
+          <div class="col border-1 border-gray-200">
+            <div class="flex flex-column justify-content-between w-10rem h-10rem p-5">
+              <span [ngClass]="{'text-gray-300': day.count === null}">{{ day.date | date: 'dd' }}</span>
+              @if (day.count !== null) {
+                <span class="font-bold text-xl">{{ day.count }} <span translate>calendar.labels.works</span></span>
+              }
+            </div>
+          </div>
+        }
+      </div>
+    }
+  </div>
+</div>

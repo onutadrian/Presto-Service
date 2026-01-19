@@ -1,0 +1,118 @@
+<p-sidebar (onHide)="hide()" [(visible)]="displayUserWoDetails" [dismissible]=true [showCloseIcon]=true position='right'
+           styleClass="w-12 md:w-4">
+  <ng-template pTemplate="content">
+    @if (userWorkOrder$ | async; as userWorkOrder) {
+      <div class="flex flex-column h-full w-full px-5 gap-5">
+        <div class="flex align-items-center gap-4">
+          @if (userWorkOrder.profileImage) {
+            <p-avatar
+              [image]="imagePath + userWorkOrder.profileImage"
+              [shape]="'square'"
+              size="xlarge"
+            styleClass="capitalize surface-300 mr-2"></p-avatar>
+          }
+          @if (!userWorkOrder.profileImage) {
+<p-avatar [label]="userWorkOrder.firstName.at(0)+
+         '' +userWorkOrder.lastName.at(0)" [shape]="'square'" size="xlarge"
+            styleClass="capitalize surface-300 mr-2"></p-avatar>
+          }
+          <div class="flex flex-column justify-content-between h-full">
+            <h2 class="m-0"> {{ userWorkOrder.firstName }} {{ userWorkOrder.lastName }}</h2>
+            <div class="flex align-items-center gap-2">
+              <span>{{ userWorkOrder.role | role }}</span>
+              @switch (userWorkOrder.status) {
+                @case (userStatus.Available) {
+                  <div class="flex align-items-center text-green-500 gap-2">
+                    <i class="isax isax-tick-square  "></i>
+                    <span>{{ userWorkOrder.status | userStatus }}</span>
+                  </div>
+                }
+                @case (userStatus.Busy) {
+                  <div class="flex align-items-center text-red-500 gap-2">
+                    <i class="isax isax-minus-square"></i>
+                    <span>{{ userWorkOrder.status | userStatus }}</span>
+                  </div>
+                }
+                @case (userStatus.Inactive) {
+                  <div class="flex align-items-center text-gray-500 gap-2">
+                    <i class="isax isax-close-square"></i>
+                    <span class="text-gray-400">{{ userWorkOrder.status | userStatus }}</span>
+                  </div>
+                }
+              }
+            </div>
+            <div class="flex align-items-center gap-3">
+              <i class="pi pi-whatsapp text-green-500"></i>
+              <a class="flex align-center font-bold text-color  no-underline"
+                href="https://api.whatsapp.com/send?phone={{userWorkOrder.phone}}">
+              {{ userWorkOrder.phone }}</a>
+            </div>
+          </div>
+        </div>
+        <div class="flex flex-column gap-3">
+          <h2 class="m-0" translate>users.work_order_details.work_order_statistics</h2>
+          <div class="grid">
+            <div class="col">
+              <div class="flex flex-column justify-content-between shadow-1 border-round-lg p-3 h-9rem">
+                <span class="text-lg" translate>users.work_order_details.status.solved</span>
+                <span class="text-3xl">{{ userWorkOrder.resolved }}</span>
+              </div>
+            </div>
+            <div class="col">
+              <div class="flex flex-column justify-content-between shadow-1 border-round-lg p-3 h-9rem">
+                <span class="text-lg" translate>users.work_order_details.status.waiting</span>
+                <span class="text-3xl">{{ userWorkOrder.assigned }}</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <!-- TODO: removed until further notice -->
+        <!--      <div class="flex flex-column gap-3">-->
+        <!--        <div class="flex align-items-center gap-3 w-full">-->
+        <!--          <h2 class="m-0" translate>users.work_order_details.productivity</h2>-->
+        <!--          <hr class="border-1 border-gray-200 w-full"/>-->
+      <!--        </div>-->
+      <!--        <ul class="m-0 px-0 list-none flex flex-column gap-5">-->
+      <!--          <li class="flex align-items-center justify-content-between">-->
+      <!--            <span class="font-bold " translate>users.work_order_details.state.pickups</span>-->
+      <!--            <span>{{ userWorkOrder.timeToStartWork }}</span>-->
+    <!--          </li>-->
+    <!--          <li class="flex align-items-center justify-content-between">-->
+    <!--            <span class="font-bold " translate>users.work_order_details.state.urgent</span>-->
+    <!--            <span>{{ userWorkOrder.timeToResolveUrgent }}</span>-->
+  <!--          </li>-->
+  <!--          <li class="flex align-items-center justify-content-between">-->
+  <!--            <span class="font-bold " translate>users.work_order_details.state.normal</span>-->
+  <!--            <span class="">{{ userWorkOrder.timeToResolveNormal }}</span>-->
+<!--          </li>-->
+<!--        </ul>-->
+<!--      </div>-->
+@if (userWorkOrder.activities && userWorkOrder.activities.length) {
+  <div class="flex flex-column gap-3 py-2">
+    <div class="flex align-items-center gap-3 w-full">
+      <h2 class="m-0" translate>commons.labels.activity</h2>
+      <hr class="border-1 border-gray-200 w-full"/>
+    </div>
+    @for (activity of userWorkOrder.activities; track activity) {
+      <div class="flex flex-column gap-2 w-9">
+        <span class="text-lg text-color font-bold">{{ activity.workOrderStatus | woStatus: false }}</span>
+        <p class="text-gray-400 m-0">
+          {{ activity.userName}}<span class="text-color"> {{ activity.workOrderStatus | woStatus: true }} </span>
+          <span (click)="onDisplayWorkOrder(activity.workOrderId)"
+            class="text-purple-800 underline cursor-pointer">
+            {{ 'commons.labels.wo' | translate: {woId: activity.workOrderId} }}
+          </span>
+        </p>
+        <span class="text-gray-400 text-xs">
+          <span class="capitalize">{{ activity.date | date: 'MMM dd, yyyy' }}</span>
+          <span> la {{ activity.date | date: 'HH:mm' }}</span>
+        </span>
+      </div>
+    }
+  </div>
+}
+</div>
+}
+
+</ng-template>
+</p-sidebar>

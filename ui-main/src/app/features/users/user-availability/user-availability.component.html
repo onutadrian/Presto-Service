@@ -1,0 +1,39 @@
+<p-sidebar (onHide)="hide()" [(visible)]="displayAvailability" [dismissible]=true [showCloseIcon]=true position='right'
+           styleClass="w-12 md:w-4">
+
+  <h3 class="m-0 px-5" translate>users.availability.labels.chose_period</h3>
+
+  <div class="p-5 flex flex-column justify-content-center w-full p-input-filled gap-3">
+
+    @if (selectedPeriodType === 'RANGE') {
+      <div>
+        <label class="block" translate>users.availability.labels.period</label>
+        <p-calendar [(ngModel)]="selectedPeriod" [disabledDates]="disabledDates" [inline]="true" [minDate]="minDate"
+                    selectionMode="range"
+                    styleClass="block"></p-calendar>
+      </div>
+    }
+
+    @for (date of unavailabilityDates; track date) {
+      <div class="flex flex-column">
+        <span class="text-lg font-bold" translate>users.availability.labels.unavailable</span>
+        <div class="flex align-items-center justify-content-between">
+          <div class="flex gap-2">
+            <span>{{ date.startDate | date: 'dd MMM' }}</span> - <span>{{ date.endDate | date: 'dd MMM' }}</span>
+            <span>{{ date.endDate | date: 'YYYY' }}</span>
+          </div>
+          <button class="p-button-danger p-button-text" icon="isax isax-trash text-lg" pButton
+                  (click)="removeUnavailability(date.id)"></button>
+        </div>
+      </div>
+    }
+
+    <button (click)="saveUnavailability()" [disabled]="!selectedPeriod.length" class="justify-content-center" pButton>
+      <div class="flex align-items-center gap-2">
+        <i class="isax isax-directbox-receive"></i>
+        <span translate>commons.actions.save</span>
+      </div>
+    </button>
+
+  </div>
+</p-sidebar>

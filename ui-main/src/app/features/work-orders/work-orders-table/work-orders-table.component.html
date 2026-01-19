@@ -1,0 +1,86 @@
+<p-table (onPage)="onPage($event)"
+  [(selection)]="selectedWorkOrders"
+  (onRowSelect)="onRowSelect($event)"
+  (onRowUnselect)="onRowUnselect($event)"
+  [lazy]="true"
+  [paginator]="true"
+  [rowHover]="true"
+  [rows]="pagination.size"
+  [scrollHeight]="'65vh'"
+  [scrollable]="true"
+  [selectionMode]="'multiple'"
+  [totalRecords]="pagination.totalItems"
+  [value]="workOrders"
+  class="flex flex-column flex-grow-1"
+  styleClass="flex flex-column justify-content-between h-full p-datatable-sm">
+  <ng-template pTemplate="header">
+    <tr>
+      <th class="w-4rem">
+      </th>
+      <th translate>commons.thead.category</th>
+      <th translate>commons.thead.work_order</th>
+      <th translate>commons.thead.assigned</th>
+      <th translate>commons.thead.report_date</th>
+      <th translate>commons.thead.pickup_date</th>
+      @if (showWorkTimeColumn) {
+        <th translate>commons.thead.work_time</th>
+      }
+      <th translate>commons.thead.details</th>
+    </tr>
+  </ng-template>
+  <ng-template let-workOrder pTemplate="body">
+    <tr>
+      <td>
+        <p-tableCheckbox [value]="workOrder"></p-tableCheckbox>
+      </td>
+      <td>
+        <div class="flex gap-2">
+          <p-tag [severity]="workOrder?.priority === priority.Urgent ? 'danger' : 'info'"
+          [value]="workOrder?.priority"></p-tag>
+          <p-tag [value]="workOrder?.category"></p-tag>
+        </div>
+      </td>
+      <td>{{ workOrder.description }}</td>
+      <td>
+        <div class="flex align-items-center gap-3">
+          <p-avatarGroup>
+            @for (member of workOrder.team; track member; let i = $index) {
+              @if (member.profileImage) {
+                <p-avatar
+                  [image]="imagePath+member.profileImage"
+                  [pTooltip]="member.name"
+                  [shape]="'circle'"
+                size="normal"></p-avatar>
+              }
+              @if (!member.profileImage) {
+                <p-avatar [label]="member.name.at(0)" [pTooltip]="member.name"
+                  [shape]="'circle'" size="normal" styleClass="capitalize surface-300 mr-2 bg-primary-{{i+1}}00"
+                tooltipPosition="left"></p-avatar>
+              }
+            }
+          </p-avatarGroup>
+        </div>
+      </td>
+      <td>{{ workOrder.creationDateTime | date: 'dd MMM HH:mm': '': locale }}</td>
+      <td>{{ workOrder.startDateTime | date: 'dd MMM HH:mm': '': locale }}</td>
+      @if (showWorkTimeColumn) {
+        <td>{{ workOrder.resolutionTime }}</td>
+      }
+      <td>
+        <p-button (onClick)="displayWorkOrderDetails(workOrder)" [rounded]="true" [text]="true"
+        size="small" icon="isax isax-eye"></p-button>
+      </td>
+    </tr>
+  </ng-template>
+  <ng-template pTemplate="emptymessage">
+    <tr>
+      <td colspan="8" translate>work-orders.no_data</td>
+    </tr>
+  </ng-template>
+  <ng-template pTemplate="paginatorleft">
+
+  </ng-template>
+  <ng-template pTemplate="paginatorright">
+
+  </ng-template>
+</p-table>

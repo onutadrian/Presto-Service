@@ -1,0 +1,70 @@
+<div class="h-full flex flex-column">
+  <div class="surface-section hidden flex-column border-round-lg md:p-5 h-full md:flex">
+    <div
+      [ngClass]="{'justify-content-end': calendarView === 'month', 'justify-content-between': calendarView === 'week'}"
+      class="flex align-items-center mc-header-toolbar px-4 py-4 md:px-0">
+      @if (calendarView === 'week') {
+        <div class="flex align-items-center mc-header-left">
+          <i (click)="previousWeek()" class="pi pi-angle-left text-lg md:text-2xl cursor-pointer"></i>
+          <span class="text-lg md:text-2xl mx-3 capitalize">
+          {{ currentWeekStart | date: 'dd MMMM': '': locale }} - {{ currentWeekEnd | date: 'dd MMMM': '': locale }}</span>
+          <i (click)="nextWeek()" class="pi pi-angle-right text-lg md:text-2xl cursor-pointer"></i>
+        </div>
+      }
+      <div class="mc-header-right  align-items-center gap-4 hidden md:flex">
+        @if (calendarView === 'week') {
+          <div class="flex align-items-center mc-header-severity gap-3">
+            <span class="mr-2 font-bold add-colon" translate>commons.labels.severity</span>
+            <div class="flex align-items-center gap-2">
+              <button (click)="filterWorkOrderByPriority()"
+                      class="p-button-danger uppercase p-button-sm"
+                      [ngClass]="{'p-button-outlined': priority}" pButton translate>
+                commons.actions.all
+              </button>
+              <button (click)="filterWorkOrderByPriority('URGENT')"
+                      class="p-button-danger uppercase p-button-sm"
+                      [ngClass]="{'p-button-outlined': priority !== 'URGENT'}" pButton translate>
+                commons.actions.urgent
+              </button>
+              <button (click)="filterWorkOrderByPriority('NORMAL')"
+                      class="p-button-info p-button-outlined uppercase p-button-sm"
+                      [ngClass]="{'p-button-outlined': priority !== 'NORMAL'}"
+                      pButton translate>
+                commons.actions.normal
+              </button>
+            </div>
+          </div>
+        }
+        <div class=" align-items-center mc-header-view-controls gap-3 hidden md:flex">
+          <span class="mr-2 font-bold add-colon" translate>commons.labels.view</span>
+          <div class="flex align-items-center gap-2">
+            <button (click)="calendarView = 'week'"
+                    [ngClass]="{'p-button-outlined': calendarView === 'month'}"
+                    class="w-8rem justify-content-center p-button-sm"
+                    pButton translate>commons.labels.weekly
+            </button>
+            <button (click)="calendarView = 'month'"
+                    [ngClass]="{'p-button-outlined': calendarView === 'week'}"
+                    class="w-8rem justify-content-center p-button-sm"
+                    pButton translate>commons.labels.monthly
+            </button>
+          </div>
+
+        </div>
+      </div>
+    </div>
+    <div class="flex flex-column mc-body h-full overflow-y-auto">
+      @if (calendarView === 'week') {
+        <app-mc-week-view [currentWeekDays]="currentWeekDays"
+                          [workOrdersByDate]="workOrdersByWeek"></app-mc-week-view>
+      }
+      @if (calendarView === 'month') {
+        <app-mc-month-view [organizedDates]="organizedDates"></app-mc-month-view>
+      }
+    </div>
+  </div>
+  <div class="surface-section flex flex-column gap-4 border-round-lg p-2 md:p-5 h-full md:hidden">
+    <app-mini-calendar (onDateChange)="onCalendarDateChange($event)"></app-mini-calendar>
+    <app-mc-day-view [workOrdersByDay]="workOrdersByDay"></app-mc-day-view>
+  </div>
+</div>

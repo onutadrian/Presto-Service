@@ -1,0 +1,168 @@
+<div class="h-full flex flex-column">
+  <div class="grid">
+    <div class="col-12 md:col-9">
+      <div class="grid">
+        @for (cStats  of stats; track cStats ) {
+          <app-wo-stats-card [cardStats]="cStats" class="col-6 md:col-3"></app-wo-stats-card>
+        }
+        @if(displayQRWarningBox){
+          <div class="col-12">
+            <div class="flex align-items-center gap-2 justify-content-between w-full bg-yellow-200 py-2 px-3 font-medium">
+              <p>
+                <span translate>dashboard.qr_warning_message</span>
+                <a class="text-black-alpha-90 cursor-pointer" routerLink="/settings" translate>settings.title</a>
+              </p>
+              <div class="flex align-items-center gap-2">
+                <a class="text-black-alpha-90 cursor-pointer w-9rem text-center" routerLink="/settings" translate>
+                  commons.actions.download_qr
+                </a>
+                <button [label]="'commons.actions.close' | translate"
+                        (click)="displayQRWarningBox = false"
+                        class="justify-content-center p-button-secondary"
+                        pButton></button>
+              </div>
+            </div>
+          </div>
+        }
+
+        <div class="col-12">
+          <div class="flex align-items-center p-4">
+            <span class="font-normal font-bold text-2xl" translate>dashboard.sub_title_1</span>
+          </div>
+          <div class="surface-section flex flex-column border-round-lg p-5">
+            <p-tabView>
+              <p-tabPanel [header]="'commons.labels.status_time' | translate">
+                @if (statusChart) {
+                  <app-bar-chart [barChart]="statusChart"></app-bar-chart>
+                }
+              </p-tabPanel>
+              <p-tabPanel [header]="'commons.labels.severity' | translate">
+                @if (severityChart) {
+                  <app-bar-chart [barChart]="severityChart"></app-bar-chart>
+                }
+              </p-tabPanel>
+              <p-tabPanel [header]="'commons.labels.efficiency' | translate">
+                @if (efficiency) {
+                  <app-efficiency [efficiency]="efficiency"></app-efficiency>
+                }
+              </p-tabPanel>
+            </p-tabView>
+          </div>
+        </div>
+
+        <div class="col-12">
+          <div class="flex align-items-center justify-content-between p-4">
+            <span class="font-normal font-bold text-2xl" translate>dashboard.sub_title_2</span>
+            <a routerLink="/work-orders" translate>commons.labels.see_all</a>
+          </div>
+          @if (summary) {
+            <div class="surface-section flex flex-column border-round-lg p-3">
+              <p-tabView>
+                <p-tabPanel [header]="'commons.labels.in_progress' | translate">
+                  <div class="p-2 h-25rem overflow-y-auto">
+                    @if (summary.STARTED && summary.STARTED.length) {
+                      <div class="grid">
+                        @for (wo of summary.STARTED; track wo) {
+                          <div class="col-12 md:col-4">
+                            <app-work-order-card [workOrder]="wo"></app-work-order-card>
+                          </div>
+                        }
+                      </div>
+                    }
+                    @if (!summary.ASSIGNED || !summary.STARTED.length) {
+                      <app-no-data-card
+                        [description]="'commons.labels.recent_work' | translate"
+                      [title]="'commons.labels.no_work_orders' | translate"></app-no-data-card>
+                    }
+                  </div>
+                </p-tabPanel>
+                <p-tabPanel [header]="'commons.labels.waiting' | translate">
+                  <div class="p-2 h-25rem overflow-y-auto">
+                    @if (summary.ASSIGNED && summary.ASSIGNED.length) {
+                      <div class="grid">
+                        @for (wo of summary.ASSIGNED; track wo) {
+                          <div class="col-12 md:col-4">
+                            <app-work-order-card [workOrder]="wo"></app-work-order-card>
+                          </div>
+                        }
+                      </div>
+                    }
+                    @if (!summary.ASSIGNED || !summary.ASSIGNED.length) {
+                      <app-no-data-card
+                        [description]="'commons.labels.recent_work' | translate"
+                      [title]="'commons.labels.no_work_orders' | translate"></app-no-data-card>
+                    }
+                  </div>
+                </p-tabPanel>
+                <p-tabPanel [header]="'commons.labels.resolved' | translate">
+                  <div class="p-2 h-25rem overflow-y-auto">
+                    @if (summary.RESOLVED && summary.RESOLVED.length) {
+                      <div class="grid">
+                        @for (wo of summary.RESOLVED; track wo) {
+                          <div class="col-12 md:col-4">
+                            <app-work-order-card [workOrder]="wo"></app-work-order-card>
+                          </div>
+                        }
+                      </div>
+                    }
+                    @if (!summary.RESOLVED || !summary.RESOLVED.length) {
+                      <app-no-data-card
+                        [description]="'commons.labels.recent_work' | translate"
+                      [title]="'commons.labels.no_work_orders' | translate"></app-no-data-card>
+                    }
+                  </div>
+                </p-tabPanel>
+              </p-tabView>
+            </div>
+          }
+        </div>
+      </div>
+    </div>
+
+    <div class="col-12 md:col-3 hidden md:block">
+      <div class="surface-section flex flex-column border-round-lg p-4 gap-2 h-full">
+        <button (click)="onNewWorkOrder()" class="justify-content-center p-button-sm" pButton>
+          <div class="flex align-items-center gap-2">
+            <i class="pi pi-user-plus"></i>
+            <span translate>commons.actions.new_order</span>
+          </div>
+        </button>
+
+        <app-mini-calendar (onDateChange)="onCalendarDateChange($event)"></app-mini-calendar>
+
+        <app-team [team]="team"></app-team>
+
+        <app-activities [activities]="activities"></app-activities>
+
+      </div>
+    </div>
+
+  </div>
+
+
+</div>
+<p-sidebar [(visible)]="displayActivities"
+           [dismissible]=true
+           [showCloseIcon]=true
+           position='right'
+           styleClass="w-12 md:w-4">
+  <ng-template pTemplate="content">
+    <div class="flex flex-column">
+      <div class="surface-section flex flex-column border-round-lg p-2 gap-2 h-full">
+        <button (click)="onNewWorkOrder()" class="justify-content-center p-button-sm" pButton>
+          <div class="flex align-items-center gap-2">
+            <i class="pi pi-user-plus"></i>
+            <span translate>commons.actions.new_order</span>
+          </div>
+        </button>
+
+        <app-mini-calendar (onDateChange)="onCalendarDateChange($event)"></app-mini-calendar>
+
+        <app-team [team]="team"></app-team>
+
+        <app-activities [activities]="activities"></app-activities>
+
+      </div>
+    </div>
+  </ng-template>
+</p-sidebar>

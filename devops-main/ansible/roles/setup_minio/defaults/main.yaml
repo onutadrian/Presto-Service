@@ -1,0 +1,3 @@
+---
+data_volume: /srv/minio
+container_name: minio

@@ -1,0 +1,46 @@
+<div class="flex flex-column justify-content-around align-items-center h-full">
+
+  <div class="flex flex-column w-full align-items-center">
+    <h1 class="m-0" translate>onboarding.step_two.title</h1>
+    <p translate>onboarding.step_two.description</p>
+  </div>
+
+  <div class="flex align-items-center flex-column gap-4 w-8">
+    <p class="m-0 font-bold text-center" translate>commons.labels.chose_categories
+    </p>
+
+    <div class="flex flex-wrap align-items-center gap-2">
+      @for (category of categories; track category) {
+        <div
+          class="mtn-category">
+          <div class="w-full uppercase text-center">{{ category.name }}</div>
+          @if (category.removable) {
+            <i (click)="removeCategory(category)"
+            class="isax isax-trash text-lg hover:text-red-500 cursor-pointer"></i>
+          }
+        </div>
+      }
+    </div>
+
+    <div class="flex flex-column gap-2">
+      <div class="flex align-items-center border-bottom-1">
+        <input [(ngModel)]="tempCategory" [placeholder]="'onboarding.step_two.add_category' | translate"
+          class="flex-1 border-none"
+          pInputText>
+          @if (tempCategory) {
+            <button (click)="addCategories()"
+            [icon]="'isax isax-add-square text-2xl text-green-500'" class="p-button-text" pButton></button>
+          }
+        </div>
+
+        <span class="text-primary" translate>onboarding.step_two.category_examples</span>
+      </div>
+
+
+    </div>
+
+
+    <button (click)="nextStep.emit()" [disabled]="!categories.length" [label]="'Continua'"
+    class="p-button-secondary w-12rem " pButton></button>
+
+  </div>

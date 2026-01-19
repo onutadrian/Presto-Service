@@ -1,0 +1,96 @@
+<p-sidebar (onHide)="hide()" [(visible)]="displayUserDetails" [dismissible]=true [showCloseIcon]=true position='right'
+  styleClass="w-12 md:w-4">
+  <ng-template pTemplate="content">
+    <div class="flex flex-column w-full gap-5">
+      <h2 class="m-0 px-2 md:px-5">
+        @if (!id) {
+          <span translate>commons.labels.add</span>
+        }
+        @if (id) {
+          <span translate>commons.labels.edit</span>
+        }
+        <span class="ml-2 lowercase" translate>commons.labels.user</span>
+      </h2>
+      <form [formGroup]="userFormCtrl" class="formgrid grid my-2 w-full px-2 md:px-5">
+        <div class="col-12">
+          <div class="mb-4 p-fluid flex align-items-center justify-content-between gap-2">
+            <div class="p-fluid">
+              <label translate>commons.labels.last_name</label>
+              <input formControlName="lastName" pInputText type="text"/>
+            </div>
+            <div class="p-fluid">
+              <label translate>commons.labels.first_name</label>
+              <input formControlName="firstName" pInputText type="text"/>
+            </div>
+          </div>
+          <div class="mb-4 p-fluid">
+            <label translate>commons.labels.email_address</label>
+            <input formControlName="email" pInputText type="email"/>
+          </div>
+          <div class="mb-4 p-fluid">
+            <label translate>commons.labels.role</label>
+            <p-dropdown [optionValue]="'value'" [options]="roles"
+                        (onChange)="onSelectChange($event)"
+            formControlName="role" styleClass="border-top-none border-x-none border-noround"></p-dropdown>
+          </div>
+          @for (location of locationsFormArr.controls; track location; let locIndex = $index) {
+            <ng-container
+              formArrayName="locations">
+              <div [formGroupName]="locIndex" class="mb-4 p-fluid flex flex-column w-full md:flex-row align-items-center gap-2">
+                <div class="p-fluid w-full">
+                  <label translate>commons.labels.location</label>
+                  <p-dropdown (onChange)="onLocationChange($event, locIndex)"
+                    [options]="getLocationOptions(locIndex)"
+                    [placeholder]="'commons.placeholders.chose_location' | translate"
+                    formControlName="locationId"
+                  styleClass="border-top-none border-x-none border-noround"></p-dropdown>
+                </div>
+                <i class="isax isax-link-3 text-xl"></i>
+                <div class="p-fluid w-full">
+                  <label translate>commons.labels.category</label>
+                  <p-dropdown [options]="categories[locIndex]"
+                    [placeholder]="'commons.placeholders.chose_category' | translate"
+                    formControlName="categoryId"
+                  styleClass="border-top-none border-x-none border-noround w-full"></p-dropdown>
+                </div>
+                <button (click)="removeLocation(locIndex)" [disabled]='locIndex === 0' class="p-button-sm p-button-text"
+                icon="isax isax-trash text-xl" pButton></button>
+              </div>
+            </ng-container>
+          }
+
+          <div class="flex flex-column gap-5">
+            @if (showAddLocationCategoryButton){
+              <button (click)="addLocation()"
+                      [icon]="'isax isax-add-square'"
+                      [label]="'commons.actions.add_location_category' | translate"
+                      class="p-button-secondary p-button-outlined font-bold w-full p-button-sm"
+                      pButton></button>
+            }
+
+            @if (!id) {
+              <button (click)="saveUser(userFormCtrl)" [disabled]="!userFormCtrl.valid"
+                class="justify-content-center w-full p-button-sm" pButton>
+                <div class="flex align-items-center gap-2">
+                  <i class="isax isax-user-add"></i>
+                  <span translate>commons.actions.add_user</span>
+                </div>
+              </button>
+            }
+            @if (id) {
+              <button (click)="updateUser(userFormCtrl)" [disabled]="!userFormCtrl.valid"
+                class="justify-content-center w-full" pButton>
+                <div class="flex align-items-center gap-2">
+                  <i class="isax isax-user-edit"></i>
+                  <span translate>commons.actions.update_user</span>
+                </div>
+              </button>
+            }
+          </div>
+
+        </div>
+      </form>
+    </div>
+
+  </ng-template>
+</p-sidebar>

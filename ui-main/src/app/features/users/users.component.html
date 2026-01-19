@@ -1,0 +1,158 @@
+<p-toast styleClass="w-12 md:w-30rem" position="top-center" [key]="'users'"></p-toast>
+<div class="h-full flex flex-column">
+  <div class="surface-section flex flex-column border-round-lg flex-grow-1 p-3">
+    @if (!selectedUsers.length) {
+      <div class="flex justify-content-end w-full my-4">
+        <p-button (onClick)="addUser()" size="small" [icon]="'isax isax-user-add'"
+                  [label]="'users.add_user' | translate"></p-button>
+      </div>
+    }
+    @if (selectedUsers.length) {
+      <div
+        class="flex align-items-center justify-content-between w-full surface-200 pl-3 my-4">
+        <span class="text-sm">{{ selectedUsers.length }} <span translate>users.labels.selected_users</span></span>
+        <div class="flex align-items-center">
+          <button (click)="deleteUsers(selectedUsers)"
+                  class="p-button-sm surface-200 text-900 gap-2 justify-content-center border-noround" pButton>
+            <span translate>commons.actions.delete</span>
+            <i class="isax isax-profile-delete"></i>
+          </button>
+          <button (click)="selectedUsers = []"
+                  class="p-button-sm border-0  p-button-danger justify-content-center border-noround" pButton>
+            <span translate>commons.actions.cancel</span>
+          </button>
+        </div>
+      </div>
+    }
+    <p-table (onPage)="onPage($event)"
+             [(selection)]="selectedUsers"
+             [lazy]="true"
+             [paginator]="true"
+             [rowHover]="true"
+             responsiveLayout="stack" [breakpoint]="'960px'"
+             [rows]="pagination.size"
+             [scrollHeight]="'65vh'"
+             [scrollable]="true"
+             [totalRecords]="pagination.totalItems"
+             [value]="users"
+             class="flex flex-column flex-grow-1"
+             styleClass="flex flex-column justify-content-between h-full p-datatable-sm">
+      <ng-template pTemplate="header">
+        <tr>
+          <th class="w-4rem"></th>
+          <th translate>users.thead.user</th>
+          <th translate>users.thead.status</th>
+          <th translate>users.thead.phone</th>
+          <th translate>users.thead.email</th>
+          <th translate>users.thead.productivity</th>
+          <th translate>commons.thead.actions</th>
+        </tr>
+      </ng-template>
+      <ng-template let-user pTemplate="body">
+        <tr>
+          <td>
+            <p-tableCheckbox [value]="user"></p-tableCheckbox>
+          </td>
+          <td>
+            <div class="flex align-items-center">
+              @if (user.profileImage) {
+                <p-avatar
+                  [image]="imagePath+user.profileImage" [shape]="'circle'"
+                  size="large"
+                  styleClass="capitalize surface-300 mr-2"></p-avatar>
+              }
+              @if (!user.profileImage) {
+                <p-avatar [label]="user.name.at(0)" [shape]="'circle'" size="large"
+                          styleClass="capitalize surface-300 mr-2"></p-avatar>
+              }
+              <div class="flex flex-column">
+                {{ user.name }}
+                <small class="text-gray-500">{{ user.role | role }}</small>
+              </div>
+            </div>
+          </td>
+          <td>
+            @switch (user.status) {
+              @case (userStatus.Available) {
+                <div class="flex align-items-center">
+                  <span class="w-1rem h-1rem bg-green-500 border-1 border-black-alpha-10 mr-2"></span>
+                  <span>{{ user.status | userStatus }}</span>
+                </div>
+              }
+              @case (userStatus.Busy) {
+                <div class="flex align-items-center text-red-400">
+                  <span class="w-1rem h-1rem bg-red-400 border-1 border-black-alpha-10 mr-2"></span>
+                  <span>{{ user.status | userStatus }}</span>
+                </div>
+              }
+              @case (userStatus.Inactive) {
+                <div class="flex align-items-center text-green-500">
+                  <span class="w-1rem h-1rem bg-gray-400 mr-2"></span>
+                  <span class="text-gray-400">{{ user.status | userStatus }}</span>
+                </div>
+              }
+            }
+
+          </td>
+          <td>
+            @if (user.phone) {
+              <a class="flex align-center text-green-500 no-underline"
+                 href="https://api.whatsapp.com/send?phone={{user.phone}}">
+                <span class="mr-2">{{ user.phone }}</span>
+                <i class="pi pi-whatsapp"></i></a>
+            }
+            @if (!user.phone) {
+              <span>-</span>
+            }
+          </td>
+          <td>
+            {{ user.email }}
+          </td>
+          <td>
+            @if (user.urgent || user.normal || user.waiting) {
+              <div class="flex align-items-center gap-1">
+                @for (productivityWidth of ([user.urgent, user.normal, user.waiting] | productivityPipe); track productivityWidth; let i = $index) {
+                  @switch (i) {
+                    @case (0) {
+                      <div [ngClass]="productivityWidth"
+                           [pTooltip]="'commons.tooltips.urgent' | translate:{number: user.urgent}"
+                           appendTo="body" class="bg-red-400 h-1rem border-round"
+                           tooltipPosition="top"></div>
+                    }
+                    @case (1) {
+                      <div [ngClass]="productivityWidth"
+                           [pTooltip]="'commons.tooltips.finished' | translate:{number: user.normal}"
+                           appendTo="body" class="bg-indigo-400 h-1rem border-round"
+                           tooltipPosition="top"></div>
+                    }
+                    @case (2) {
+                      <div [ngClass]="productivityWidth"
+                           [pTooltip]="'commons.tooltips.waiting' | translate:{number: user.waiting}"
+                           appendTo="body" class="bg-gray-400  h-1rem border-round"
+                           tooltipPosition="top"></div>
+                    }
+                  }
+                }
+              </div>
+            }
+          </td>
+          <td>
+            <p-button class="md:hidden" (click)="showUserMenu($event,menu, user)"
+                      size="small"
+                     [label]="'commons.labels.actions' | translate"></p-button>
+            <p-button class="hidden md:block" (click)="showUserMenu($event,menu, user)" [rounded]="true" [text]="true"
+                      icon="isax isax-more text-xl" size="small" iconPos="right"></p-button>
+            <p-tieredMenu #menu [model]="menuItems" [popup]="true" appendTo="body"></p-tieredMenu>
+          </td>
+        </tr>
+      </ng-template>
+      <ng-template pTemplate="emptymessage">
+        <tr>
+          <td colspan="7" translate>users.table.no_data</td>
+        </tr>
+      </ng-template>
+    </p-table>
+  </div>
+</div>
+<ng-template #userOverlayContainer></ng-template>
+<p-confirmDialog [breakpoints]="{'1920px': '30vw','960px': '75vw', '640px': '85vw', '0px': '95vw'}"></p-confirmDialog>

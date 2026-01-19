@@ -1,0 +1,19 @@
+@font-face {
+  font-family: 'Satoshi-Variable';
+  src: url('#{$customFontPath}/Satoshi/Satoshi-Variable.woff2') format('woff2'),
+  url('#{$customFontPath}/Satoshi/Satoshi-Variable.woff') format('woff'),
+  url('#{$customFontPath}/Satoshi/Satoshi-Variable.ttf') format('truetype');
+  font-weight: 300 900;
+  font-display: swap;
+  font-style: normal;
+}
+@font-face {
+  font-family: 'Satoshi-Regular';
+  src: url('#{$customFontPath}/Satoshi/Satoshi-Regular.woff2') format('woff2'),
+  url('#{$customFontPath}/Satoshi/Satoshi/Satoshi-Regular.woff') format('woff'),
+  url('#{$customFontPath}/Satoshi/Satoshi-Regular.ttf') format('truetype');
+  font-weight: 400;
+  font-display: swap;
+  font-style: normal;
+}
+

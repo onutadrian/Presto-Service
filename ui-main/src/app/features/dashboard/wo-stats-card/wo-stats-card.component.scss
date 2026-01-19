@@ -1,0 +1,7 @@
+@use 'primeflex/primeflex.scss' as primeflex;
+:host {
+  .statistic-badge {
+    width: fit-content;
+    @include primeflex.styleclass('flex align-items-center justify-content-center gap-2 border-round-lg text-sm font-bold py-2 px-3');
+  }
+}

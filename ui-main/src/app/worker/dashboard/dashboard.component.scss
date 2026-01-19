@@ -1,0 +1,15 @@
+:host {
+  .priority-icon {
+    position: absolute;
+    top: 50%;
+    transform: translateX(-50%);
+    left: -0.725rem;
+    font-size: 0.525rem;
+  }
+
+  .location-container {
+    .pi.pi-circle-fill {
+      font-size: 0.25rem;
+    }
+  }
+}

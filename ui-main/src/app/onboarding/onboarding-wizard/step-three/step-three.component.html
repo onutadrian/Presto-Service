@@ -1,0 +1,121 @@
+<div class="flex flex-column justify-content-around align-items-center h-full">
+
+  <div class="flex flex-column w-full align-items-center">
+    <h1 class="m-0" translate>onboarding.step_three.title</h1>
+    <p translate>onboarding.step_three.description</p>
+  </div>
+
+  <form [formGroup]="tenantFormCtrl" class="w-full">
+    <p-tabView [(activeIndex)]="activeTabIndex" formArrayName="locations">
+      @for (location of locations.controls; track location; let locIndex = $index) {
+        <p-tabPanel
+          [disabled]="locIndex !== 0 && !locations.at(locIndex -1).valid">
+          <ng-template pTemplate="header">
+            <div class="flex align-items-center gap-2">
+              <span>{{ location.get('name')?.value }}</span>
+              @if (locations.at(locIndex).valid) {
+                <i class="pi pi-check-circle text-green-500"></i>
+              }
+            </div>
+          </ng-template>
+          <div [formGroupName]="locIndex" class="grid nested-grid my-2">
+            <div class="col-6">
+              <div class="flex flex-column h-full justify-content-between">
+                <div class="mb-2">
+                  <label translate>onboarding.step_three.unit_name</label>
+                  <input class="w-full text-xl" formControlName="name" pInputText type="text"/>
+                </div>
+                <div class="mb-2">
+                  <p translate>commons.labels.chose_categories</p>
+                  <p-selectButton [multiple]="true"
+                    [options]="tenant?.categories"
+                    formControlName="categories"
+                    optionLabel="name"
+                    styleClass="flex align-items-center gap-2 my-2 flex-wrap mtn-categories">
+                  </p-selectButton>
+                </div>
+                <div class="mb-2">
+                  <p class="my-1" translate>onboarding.step_three.hotel_logo</p>
+                  <div class="flex align-items-center gap-2">
+                    @if (!location.get('locationBase64Logo')?.value) {
+                      <p-avatar [label]="location.get('name')?.value[0]"
+                      size="xlarge" styleClass="surface-300"></p-avatar>
+                    }
+                    @if (location.get('locationBase64Logo')?.value) {
+                      <p-avatar
+                        [image]="location.get('locationBase64Logo')?.value" size="xlarge"
+                      styleClass="surface-300"></p-avatar>
+                    }
+                    <div class="flex flex-column justify-content-between gap-2">
+                      <span (click)="fileInputRef.click()"
+                      class="text-primary underline cursor-pointer" translate>onboarding.step_three.chose_other_file</span>
+                      <input #fileInputRef (change)="onLogoUpdate($event, location)" class="hidden"
+                        type="file"/>
+                      <button (click)="deleteLogo(location)"
+                        [icon]="'isax isax-trash text-red-500 text-lg'"
+                        class="p-button-text p-button-sm"
+                      pButton></button>
+                    </div>
+                  </div>
+                  <p  class="my-1 font-italic text-gray-400" translate>commons.labels.logo_recommendation</p>
+                </div>
+              </div>
+            </div>
+            <div class="col-6">
+              <div class="flex flex-column h-full justify-content-between" formArrayName="floorsSetup">
+                <div class="grid h-15rem overflow-auto">
+                  @for (floor of locationFloors(locIndex).controls; track floor; let floorIndex = $index) {
+                    <ng-container [formGroupName]="floorIndex">
+                      <div class="col-6">
+                        <label translate>commons.labels.floor</label>
+                        <input class="w-full text-xl" formControlName="floorName" pInputText type="text"/>
+                      </div>
+                      <div class="col-6">
+                        <div class="p-fluid">
+                          <label translate>commons.labels.rooms</label>
+                          <div class="flex align-items-center border-bottom-1 border-primary">
+                            <p-inputMask
+                              formControlName="roomStartNumber" mask="9999"
+                              placeholder="0000"
+                            styleClass="text-left text-xl border-none"></p-inputMask>
+                            <i class="isax isax-minus text-xl p-text-secondary"></i>
+                            <p-inputMask
+                              formControlName="roomEndNumber" mask="9999"
+                              placeholder="0000"
+                            styleClass="text-right text-xl border-none"></p-inputMask>
+                            @if (floorIndex !== 0) {
+                              <i (click)="removeLocationFloor(locIndex, floorIndex)"
+                              class="isax isax-trash cursor-pointer text-lg"></i>
+                            }
+                          </div>
+                        </div>
+                      </div>
+                    </ng-container>
+                  }
+                </div>
+                <div class="pt-5">
+                  <button (click)="addLocationFloor(locIndex)"
+                    class="p-button-secondary p-button-outlined w-full justify-content-center" pButton>
+                    <div class="flex align-items-center gap-2">
+                      <i class="isax isax-add-square"></i>
+                      <span translate>onboarding.step_three.add_floor</span>
+                    </div>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="flex align-items-center justify-content-center pt-5">
+            <button (click)="saveLocation(locations.at(locIndex), locIndex)" [disabled]="!locations.at(locIndex).valid"
+              [icon]="'isax isax-building-4'"
+              [label]="'onboarding.step_three.save_property_and_continue' | translate"
+              class="p-button-secondary"
+            pButton></button>
+          </div>
+        </p-tabPanel>
+      }
+    </p-tabView>
+  </form>
+
+
+</div>

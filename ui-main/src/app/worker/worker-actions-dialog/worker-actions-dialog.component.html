@@ -1,0 +1,71 @@
+
+@switch (dialogType) {
+  @case ('category') {
+    <div class="flex flex-column justify-content-between h-full py-2">
+      <p-dropdown [(ngModel)]="categoryId"
+        [options]="categories$ | async"
+      styleClass="border-top-none border-x-none border-noround w-full"></p-dropdown>
+      <button (click)="ref.close({submitted: true, categoryId})"
+        [label]="'commons.actions.save' | translate"
+        class="justify-content-center w-full p-button-secondary p-button-outlined" pButton>
+      </button>
+    </div>
+  }
+  @case ('priority') {
+    <div class="flex flex-column justify-content-between h-full py-2">
+      <p-dropdown [(ngModel)]="priority"
+        [options]="priorities"
+      styleClass="border-top-none border-x-none border-noround w-full"></p-dropdown>
+      <button (click)="ref.close({submitted: true, priority})"
+        [label]="'commons.actions.save' | translate"
+        class="justify-content-center w-full p-button-secondary p-button-outlined" pButton>
+      </button>
+    </div>
+  }
+  @case ('team') {
+    <div class="flex flex-column justify-content-between h-full py-2">
+      <div class="flex align-items-center gap-4">
+        <div class="p-fluid flex-1">
+          <p-autoComplete (completeMethod)="searchMember($event)"
+            [(ngModel)]="selectedMember"
+            [appendTo]="'body'"
+            [optionLabel]="'name'"
+            [placeholder]="'work-order.placeholder.search_team_member' | translate"
+          [suggestions]="suggestions"></p-autoComplete>
+        </div>
+        <p-button (onClick)="addMember(selectedMember)" [disabled]="!selectedMember?.id" [iconPos]="'right'"
+          [icon]="'isax isax-profile-tick'"
+        size="small"></p-button>
+      </div>
+      <div class="flex flex-column h-6rem overflow-auto py-2 gap-2">
+        @for (member of team; track member; let i = $index) {
+          <div class="flex align-items-center justify-content-between">
+            <div class="flex align-items-center">
+              @if (member.profileImage) {
+                <p-avatar
+                  [image]="imagePath+member.profileImage" [shape]="'circle'"
+                  size="normal"
+                styleClass="capitalize surface-300 mr-2"></p-avatar>
+              }
+              @if (!member.profileImage) {
+                <p-avatar [label]="member.name.at(0)" [shape]="'circle'" size="normal"
+                styleClass="capitalize surface-300 mr-2"></p-avatar>
+              }
+              <span class="font-bold">{{ member.name }}</span>
+            </div>
+            <p-button (onClick)="removeMember(i)"
+              [disabled]="team.length === 1"
+              [label]="'commons.actions.delete' | translate"
+              [text]="true" size="small"
+            styleClass="p-button-danger"></p-button>
+          </div>
+        }
+      </div>
+      <button (click)="ref.close({submitted: true, team})"
+        [label]="'commons.actions.save' | translate"
+        class="justify-content-center w-full p-button-secondary p-button-outlined" pButton>
+      </button>
+    </div>
+  }
+}
+

@@ -1,0 +1,14 @@
+---
+create_users:
+  - name: laurentiu
+    sudoer: true
+    docker_group: true
+    ssh_key_filename: laurentiu.pub
+  - name: ciprianm
+    sudoer: true
+    docker_group: true
+    ssh_key_filename: ciprianm.pub
+  - name: alex
+    sudoer: true
+    docker_group: true
+    ssh_key_filename: alex.pub

@@ -1,0 +1,699 @@
+{
+  "title": "Menteno",
+  "login": {
+    "title": "Login",
+    "description": "Please use your login credentials.",
+    "email": "Email Address",
+    "password": "Password",
+    "forgot_pwd": "Forgot Password",
+    "access_account": "Access Account",
+    "toast": {
+      "invalid_credentials": {
+        "summary": "Login failed",
+        "detail": "The credentials entered are not valid. Please check the information entered and try again."
+      }
+    },
+    "links": {
+      "terms": "Terms and Conditions",
+      "privacy": "Privacy",
+      "help": "Help"
+    }
+  },
+  "recovery": {
+    "title_reset": "Reset Password",
+    "title_set": "Set Password",
+    "description_reset": "Enter the email address associated with your account.",
+    "description_set": "Enter your new password.",
+    "reset_password": "Reset Password",
+    "set_password": "Set Password",
+    "toast": {
+      "forgot_password": {
+        "summary": "Password Reset Requested",
+        "detail": "A link to reset your password has been sent to your email address. Please check your inbox and follow the instructions to create a new password. The link will expire in 24 hours."
+      },
+      "reset_password": {
+        "summary": "Password Reset Successfully",
+        "detail": "Your password has been updated successfully. You can now log in with your new password."
+      }
+    }
+  },
+  "onboarding": {
+    "step_one": {
+      "title": "Welcome",
+      "description": "We still need a few details to set up your account."
+    },
+    "step_two": {
+      "title": "Define categories.",
+      "description": "We still need a few details to set up your account.",
+      "add_category": "Add category...",
+      "category_examples": "Ex: Electric, Carpentry, Housekeeping, Plumbing."
+    },
+    "step_three": {
+      "title": "My Unit",
+      "description": "We still need a few details to set up your account.",
+      "unit_name": "Unit Name",
+      "hotel_logo": "Hotel Logo",
+      "chose_other_file": "Choose another file",
+      "add_floor": "Add floor",
+      "save_property_and_continue": "Save property and continue"
+    },
+    "step_four": {
+      "title": "Team",
+      "description": "We still need a few details to set up your account.",
+      "added_users": "You have added {{number}} users.",
+      "no_users_placeholder": "No users added.",
+      "finish": "Finish"
+    },
+    "step_five": {
+      "title": "Congratulations, everything is ready!",
+      "description": "We've created the hotel, defined the work categories, and technicians. Your team will receive enrollment emails, and we'll notify each member.",
+      "explore_menteno": "Explore Menteno"
+    }
+  },
+  "account_confirmation": {
+    "title": "Account Details",
+    "success_title": "Congratulations! The account has been created",
+    "description": "First of all, we need some identification data.",
+    "success_description": "Menteno is a comprehensive solution designed specifically for the hotel hospitality industry, offering seamless issue tracking and management services. Menteno is a comprehensive solution designed",
+    "first_name": "First Name",
+    "last_name": "Last Name",
+    "email": "Email Address",
+    "password": "Password",
+    "confirm_password": "Confirm Password",
+    "phone_number": "Phone Number",
+    "create_account": "Create Account",
+    "access_account": "Access Account",
+    "hint_msg": {
+      "hint_1": "By clicking the",
+      "hint_2": " button, you agree to the ",
+      "terms_and_conditions": "Terms and Conditions"
+    }
+  },
+  "guest": {
+    "title": "How can we help you today?",
+    "subtitle": "Do you need an extra pillow or encountered a problem?",
+    "success": {
+      "title": "Success!",
+      "description": "Your request has been successfully submitted. It will be resolved as soon as possible."
+    },
+    "placeholder": {
+      "problem_description": "Please describe your request or problem encountered here..."
+    },
+    "loading": {
+      "title": "Contacting the technician..."
+    }
+  },
+  "work-order": {
+    "new_work_order": {
+      "title": "Create a New Work Order"
+    },
+    "placeholder": {
+      "automatically_assignation": "Automatically Assign",
+      "search_team_member": "Search member by name..."
+    },
+    "labels": {
+      "team": "Team",
+      "category": "Category"
+    },
+    "toaster": {
+      "team_member_err": {
+        "summary": "Error",
+        "detail": "{{member}} has already been added to the team."
+      },
+      "file_upload_err": {
+        "summary": "Error",
+        "detail": "The total size of the files exceeds 10MB."
+      },
+      "wo_updated": {
+        "summary": "Success",
+        "detail": "Work order update completed successfully."
+      },
+      "wo_delete": {
+        "summary": "Success",
+        "detail": "Work order deleted successfully."
+      }
+    },
+    "dialog": {
+      "delete_work_order": {
+        "header": "Confirm Work Order Deletion",
+        "message": "Are you sure you want to delete this work order?"
+      }
+    }
+  },
+  "dashboard": {
+    "title": "Dashboard",
+    "sub_title_1": "Statistics",
+    "sub_title_2": "Summary",
+    "qr_warning_message": " Kindly print the QR codes for your designated rooms. These QR codes will facilitate easy access and identification. If you want to do this later, you can also find them in "
+  },
+  "work-orders": {
+    "title": "Work Orders",
+    "no_data": "Currently there are no work orders available.",
+    "selected_work_orders": "{{number}} work orders selected",
+    "dialog": {
+      "change_priority_title": "Change Work Order Priorities",
+      "delete_header": "Delete Confirmation",
+      "delete_message": "Are you sure you want to delete the selected orders?",
+      "mark_finished_header": "Confirm Mark as Finished",
+      "mark_finished_message": "Are you sure you want to mark the selected orders as finished?",
+      "change_priority_header": "Confirm Change Priority",
+      "change_priority_message": "Are you sure you want to change the priority of the selected orders?"
+    }
+  },
+  "calendar": {
+    "title": "Calendar",
+    "labels": {
+      "works": "Works"
+    }
+  },
+  "users": {
+    "title": "Users",
+    "thead": {
+      "user": "User",
+      "status": "Status",
+      "phone": "Phone",
+      "email": "Email",
+      "productivity": "Productivity"
+    },
+    "table": {
+      "no_data": "No users available."
+    },
+    "labels": {
+      "selected_users": "selected users"
+    },
+    "add_user": "Add User",
+    "dialog": {
+      "delete_header": "Delete Confirmation",
+      "delete_msg": "Do you want to delete this user?",
+      "delete_msg_multiple": "Are you sure you want to delete these users?",
+      "confirm_summary": "Confirmation",
+      "confirm_detail": "User deleted successfully.",
+      "confirm_detail_multiple": "Users deleted successfully.",
+      "edit_detail": "User updated successfully",
+      "add_detail": "User added successfully",
+      "cancel_summary": "Cancelled",
+      "cancel_detail": "You canceled.",
+      "reject_summary": "Rejected",
+      "reject_detail": "You rejected."
+    },
+    "availability": {
+      "labels": {
+        "tomorrow": "Tomorrow",
+        "select_period": "Select period",
+        "chose_period": "Choose desired period:",
+        "period": "Period",
+        "unavailable": "Unavailable"
+      }
+    },
+    "work_order_details": {
+      "work_order_statistics": "Work Order Statistics",
+      "productivity": "Productivity",
+      "status": {
+        "solved": "Solved",
+        "waiting": "Waiting"
+      },
+      "state": {
+        "pickups": "Pickups",
+        "urgent": "Urgent",
+        "normal": "Normal"
+      }
+    }
+  },
+  "reports": {
+    "title": "Reports",
+    "title_1": "Improve decision-making process with customized reports.",
+    "title_2": "Filters",
+    "description": "With our intuitive filtering options,you can easily create customized reports that fit your unique preferences and streamline your decision-making process.",
+    "description_2": "Please use the filters on the right to generate the desired report.",
+    "labels": {
+      "users": "User(s)",
+      "departments": "Department(s)",
+      "calendar": "Calendar"
+    },
+    "placeholders": {
+      "chose_users": "Choose users",
+      "chose_department": "Choose department",
+      "all_users": "All users",
+      "all_departments": "All departments",
+      "chose_date": "Choose a date or date range"
+    },
+    "action": {
+      "generate_report": "Generate Report"
+    },
+    "toast": {
+      "error": {
+        "summary": "Error",
+        "detail": "Could not generate the report; please contact the administrator."
+      },
+      "success": {
+        "summary": "Success",
+        "detail": "Report generated successfully."
+      }
+    }
+  },
+  "settings": {
+    "title": "Settings",
+    "tabs": {
+      "my_account": "My Account",
+      "properties_qr": "Properties and QR",
+      "lang_translations": "Languages and translations"
+    },
+    "personal_info": "Personal Information",
+    "company_info": "Company Information",
+    "global_categories": "Global Categories",
+    "languages": "Languages",
+    "category_translation": "Category translation",
+    "location_info": "Location information",
+    "properties": "Properties",
+    "qr_codes": "QR Codes",
+    "translation_subtitle": "Languages and translations for the guest landing page",
+    "qr_dialog": {
+      "title": "Print QR Codes",
+      "description": "You can print one or more QR codes. Just enter the range below. If you want to print only one QR code, enter the same room number in the range.",
+      "print": "Download QR Codes",
+      "from": "From",
+      "to": "To"
+    },
+    "file_name_QR": "QR Codes_{{roomStartNumber}}-{{roomEndNumber}}-{{date}}",
+    "toast": {
+      "qr_error": {
+        "summary": "Error",
+        "detail": "Could not generate QR codes; please contact the administrator."
+      },
+      "loc_success": {
+        "summary": "Success",
+        "detail": "Location name was successfully updated."
+      },
+      "qr_success": {
+        "summary": "Success",
+        "detail": "QR codes generated successfully."
+      },
+      "cat_success": {
+        "summary": "Success",
+        "detail": "Category updated successfully."
+      },
+      "cat_translated_success": {
+        "summary": "Success",
+        "detail": "Categories are successfully updated."
+      },
+      "cat_error": {
+        "summary": "Error",
+        "detail": "Category could not be updated."
+      }
+    }
+  },
+  "admin": {
+    "title": "Client Management",
+    "hotel_chain": "Hotel Chain",
+    "personal_info": "Personal Information",
+    "placeholders": {
+      "hotel_name": "Hotel Name",
+      "allowed_location_number": "Allowed Location Number",
+      "allowed_rooms_number": "Allowed Rooms Number",
+      "select_language": "Select Language"
+    },
+    "thead": {
+      "client": "Client",
+      "locations": "Locations",
+      "rooms": "Rooms",
+      "last_name": "Last Name",
+      "first_name": "First Name",
+      "email": "Email",
+      "initial_password": "Initial Password",
+      "demo_account": "Demo Account",
+      "language": "Language",
+      "actions": "Actions"
+    },
+    "toast": {
+      "add_edit": {
+        "summary": "Success",
+        "add_detail": "Client added successfully.",
+        "update_detail": "Client updated successfully."
+      },
+      "toggle": {
+        "summary": "Success",
+        "enabled": "Client activated successfully.",
+        "disable": "Client deactivated successfully."
+      }
+    },
+    "dialog": {
+      "activate_client": {
+        "header": "Activate Client Confirmation",
+        "message": "Are you sure you want to activate this client?"
+      },
+      "deactivate_client": {
+        "header": "Deactivate Client Confirmation",
+        "message": "Are you sure you want to deactivate this client's contract?"
+      }
+    },
+    "no_data": "No clients available"
+  },
+  "profile": {
+    "title": "Your Profile",
+    "my_account": "My Account",
+    "personal_info": "Personal Information",
+    "add_profile_image": "Add Profile Picture",
+    "change_profile_image": "Change Profile Picture",
+    "toast": {
+      "profile_updated": "Your profile was updated successfully.",
+      "file_size_warning": "File size exceeds the limit of 10MB.",
+      "image_not_set": "The image could not be properly configured. Please try again.",
+      "image_changed": "Your profile image was successfully updated."
+    }
+  },
+  "worker": {
+    "title": {
+      "today": "Today you have ",
+      "works": "{{size}} new",
+      "end": "work orders. Good luck!"
+    }
+  },
+  "footer": {
+    "copyright": "&copy; {{date}} Menteno. All rights reserved."
+  },
+  "password_rules": {
+    "mandatory_characters": "The password must contain at least one upper and one lower case letter",
+    "medium": "Strength:  medium",
+    "password_length": "The password must be at least 8 characters long",
+    "passwords_match": "Password must match confirmation password",
+    "placeholder": "Enter a password",
+    "special_chars": "The password must contain at least one number and one special character: & ! ? \\' $ % : + - < = # . @ ; > /",
+    "strong": "Strength:  strong",
+    "title": "Rules for setting the password",
+    "weak": "Strength: weak "
+  },
+  "commons": {
+    "toast": {
+      "category_not_removable": "The category you are trying to delete is in use.",
+      "category_not_disabled": "The category you are trying to disable is in use."
+    },
+    "actions": {
+      "all": "All",
+      "assign": "Assign",
+      "apply_filters": "Apply filters",
+      "urgent": "Urgent",
+      "normal": "Normal",
+      "new_order": "New Work Order",
+      "create": "Create",
+      "download_qr": "Download QR's",
+      "add_location_category": "Add Location and Category",
+      "add_user": "Add User",
+      "add_colleague": "Add Colleague",
+      "add_client": "Add Client",
+      "add_floor": "Add Floor",
+      "add_comment": "Add comment",
+      "update_user": "Update User",
+      "update_client": "Update Client",
+      "cancel_edit": "Cancel Edit",
+      "cancel": "Cancel",
+      "change_priority": "Change Priority",
+      "change_category": "Change Category",
+      "clear_filters": "Clear filters",
+      "edit": "Edit",
+      "set_unavailability": "Set Unavailability",
+      "print_qr": "Print QR Codes",
+      "delete": "Delete",
+      "save": "Save",
+      "send": "Send",
+      "close": "Close",
+      "mark_as_done": "Mark as Done"
+    },
+    "labels": {
+      "24h": "24h",
+      "activity": "Activity",
+      "activate": "Activate Client",
+      "deactivate": "Deactivate Client",
+      "actions": "Actions",
+      "add": "Add",
+      "add_images": "Add Images",
+      "ant": "ant.",
+      "average_time": "Average Execution Time by Severity",
+      "billing_address": "Billing Address",
+      "category": "Category",
+      "categories": "Categories",
+      "change_category": "Change Category",
+      "change_priority": "Change Priority",
+      "chose_categories": "Select maintenance and cleaning categories",
+      "client": "Client",
+      "company_name": "Company Name",
+      "comments": "Comments",
+      "delete": "Delete",
+      "department": "Department",
+      "description": "Description",
+      "details": "Details",
+      "edit": "Edit",
+      "efficiency": "Efficiency",
+      "email_address": "Email Address",
+      "first_name": "First Name",
+      "filters": "Filters",
+      "finished_order": "Finished Work Order",
+      "floor": "Floor",
+      "hours": "hours",
+      "hello": "Hi {{name}},",
+      "in_progress": "In Progress",
+      "standard": "Standard",
+      "incident_photos": "Incident Photos",
+      "initial_password": "Initial Password",
+      "language": "Language",
+      "late": "Late",
+      "last_name": "Last Name",
+      "location": "Location",
+      "locations": "Locations",
+      "logo_recommendation": "We recommend a transparent PNG file, dimensions 512x512px.",
+      "wo": "WO{{woId}}",
+      "mark_as_urgent": "Mark as Urgent",
+      "monthly": "Monthly",
+      "my_unit": "My Unit",
+      "name": "Name",
+      "n/a": "n/a",
+      "no": "No",
+      "no_activity": "Currently no activity",
+      "no_work_orders": "Currently no work orders",
+      "notice_date_time": "Notice Date and Time",
+      "no_photo": "Currently no photos attached",
+      "photos": "Here we will show photos attached by user",
+      "normal": "Normal",
+      "phone": "Phone Number",
+      "problem_description": "Problem Description",
+      "start_date_time": "Start Date and Time",
+      "recent_work": "Here we will show the recent work.",
+      "resolved": "Resolved",
+      "registration_number_short": "CUI",
+      "registration_number": "Unique Registration Code",
+      "role": "Role",
+      "room": "Room",
+      "rooms": "Rooms",
+      "search": "Search",
+      "see_all": "See All",
+      "see_team": "See Team",
+      "severity": "Severity",
+      "statistics": "Statistics",
+      "status_time": "Status / Time",
+      "status": "Status",
+      "suspend_contract": "Suspend Contract",
+      "tags": "Tags",
+      "team": "Team",
+      "unavailability": "Unavailability",
+      "user": "User",
+      "urgent": "Urgent",
+      "vs": "vs",
+      "view": "View",
+      "waiting": "Waiting",
+      "welcome": "Welcome",
+      "weekly": "Weekly",
+      "work": "work",
+      "work_in_progress": "Work in progress",
+      "work_order_details": "Work Order Details",
+      "yes": "Yes"
+    },
+    "thead": {
+      "category": "Category",
+      "work_order": "Work Order",
+      "assigned": "Assigned",
+      "report_date": "Report Date",
+      "pickup_date": "Pickup Date",
+      "work_time": "Work Time",
+      "details": "Details",
+      "actions": "Actions"
+    },
+    "placeholders": {
+      "all_users": "All users",
+      "all_departments": "All departments",
+      "chose_location": "Choose location",
+      "chose_category": "Choose category"
+    },
+    "role": {
+      "admin": "Administrator",
+      "super_user": "Super user",
+      "reception": "Reception",
+      "user": "User",
+      "team_lead": "Team Lead",
+      "not_found": "Role not found"
+    },
+    "status": {
+      "inactive": "Inactive",
+      "busy": "Busy",
+      "available": "Available",
+      "not_found": "Status not found"
+    },
+    "tooltips": {
+      "urgent": "Urgent: {{number}}",
+      "finished": "Finished: {{number}}",
+      "waiting": "Waiting: {{number}}",
+      "resolved": "Resolved Work Orders",
+      "in_progress": "Work orders initiated by the technician and currently in progress",
+      "late_wo": "Work orders that have exceeded 24 hours",
+      "waiting_wo": "Work orders not assigned but not yet started"
+    },
+    "work_order_status": {
+      "assigned": "Work order assigned",
+      "started": "Work order started",
+      "resolved": "Work order resolved",
+      "late": "Work order late"
+    },
+    "work_order_action": {
+      "assigned": "assigned the work order",
+      "started": "started the work order",
+      "resolved": "resolved the work order",
+      "late": ""
+    },
+    "language": {
+      "short_ro": "RO",
+      "short_en": "EN",
+      "short_tr": "TR",
+      "ro": "Romanian",
+      "en": "English",
+      "tr": "Turkish"
+    }
+  },
+  "primeng":{
+    "accept": "Yes",
+    "addRule": "Add Rule",
+    "am": "AM",
+    "apply": "Apply",
+    "cancel": "Cancel",
+    "choose": "Choose",
+    "chooseDate": "Choose Date",
+    "chooseMonth": "Choose Month",
+    "chooseYear": "Choose Year",
+    "clear": "Clear",
+    "completed": "Completed",
+    "contains": "Contains",
+    "custom": "Custom",
+    "dateAfter": "Date is after",
+    "dateBefore": "Date is before",
+    "dateFormat": "mm/dd/yy",
+    "dateIs": "Date is",
+    "dateIsNot": "Date is not",
+    "dayNames": ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
+    "dayNamesMin": ["Su", "Mo", "Tu", "We", "Th", "Fr", "Sa"],
+    "dayNamesShort": ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"],
+    "emptyFilterMessage": "No results found",
+    "emptyMessage": "No available options",
+    "emptySearchMessage": "No results found",
+    "emptySelectionMessage": "No selected item",
+    "endsWith": "Ends with",
+    "equals": "Equals",
+    "fileSizeTypes": ["B", "KB", "MB", "GB", "TB", "PB", "EB", "ZB", "YB"],
+    "filter": "Filter",
+    "firstDayOfWeek": 0,
+    "gt": "Greater than",
+    "gte": "Greater than or equal to",
+    "lt": "Less than",
+    "lte": "Less than or equal to",
+    "matchAll": "Match All",
+    "matchAny": "Match Any",
+    "medium": "Medium",
+    "monthNames": ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"],
+    "monthNamesShort": ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"],
+    "nextDecade": "Next Decade",
+    "nextHour": "Next Hour",
+    "nextMinute": "Next Minute",
+    "nextMonth": "Next Month",
+    "nextSecond": "Next Second",
+    "nextYear": "Next Year",
+    "noFilter": "No Filter",
+    "notContains": "Not contains",
+    "notEquals": "Not equals",
+    "now": "Now",
+    "passwordPrompt": "Enter a password",
+    "pending": "Pending",
+    "pm": "PM",
+    "prevDecade": "Previous Decade",
+    "prevHour": "Previous Hour",
+    "prevMinute": "Previous Minute",
+    "prevMonth": "Previous Month",
+    "prevSecond": "Previous Second",
+    "prevYear": "Previous Year",
+    "reject": "No",
+    "removeRule": "Remove Rule",
+    "searchMessage": "{0} results are available",
+    "selectionMessage": "{0} items selected",
+    "showMonthAfterYear": false,
+    "startsWith": "Starts with",
+    "strong": "Strong",
+    "today": "Today",
+    "upload": "Upload",
+    "weak": "Weak",
+    "weekHeader": "Wk",
+    "aria": {
+      "cancelEdit": "Cancel Edit",
+      "close": "Close",
+      "collapseLabel": "Collapse",
+      "collapseRow": "Row Collapsed",
+      "editRow": "Edit Row",
+      "expandLabel": "Expand",
+      "expandRow": "Row Expanded",
+      "falseLabel": "False",
+      "filterConstraint": "Filter Constraint",
+      "filterOperator": "Filter Operator",
+      "firstPageLabel": "First Page",
+      "gridView": "Grid View",
+      "hideFilterMenu": "Hide Filter Menu",
+      "jumpToPageDropdownLabel": "Jump to Page Dropdown",
+      "jumpToPageInputLabel": "Jump to Page Input",
+      "lastPageLabel": "Last Page",
+      "listView": "List View",
+      "moveAllToSource": "Move All to Source",
+      "moveAllToTarget": "Move All to Target",
+      "moveBottom": "Move Bottom",
+      "moveDown": "Move Down",
+      "moveToSource": "Move to Source",
+      "moveToTarget": "Move to Target",
+      "moveTop": "Move Top",
+      "moveUp": "Move Up",
+      "navigation": "Navigation",
+      "next": "Next",
+      "nextPageLabel": "Next Page",
+      "nullLabel": "Not Selected",
+      "otpLabel": "Please enter one time password character {0}",
+      "pageLabel": "Page {page}",
+      "passwordHide": "Hide Password",
+      "passwordShow": "Show Password",
+      "previous": "Previous",
+      "previousPageLabel": "Previous Page",
+      "removeLabel": "Remove",
+      "rotateLeft": "Rotate Left",
+      "rotateRight": "Rotate Right",
+      "rowsPerPageLabel": "Rows per page",
+      "saveEdit": "Save Edit",
+      "scrollTop": "Scroll Top",
+      "selectAll": "All items selected",
+      "selectLabel": "Select",
+      "selectRow": "Row Selected",
+      "showFilterMenu": "Show Filter Menu",
+      "slide": "Slide",
+      "slideNumber": "{slideNumber}",
+      "star": "1 star",
+      "stars": "{star} stars",
+      "trueLabel": "True",
+      "unselectAll": "All items unselected",
+      "unselectLabel": "Unselect",
+      "unselectRow": "Row Unselected",
+      "zoomImage": "Zoom Image",
+      "zoomIn": "Zoom In",
+      "zoomOut": "Zoom Out"
+
+    }
+  }
+}

@@ -1,0 +1,40 @@
+<form [formGroup]="qrFormControl"
+      class="flex flex-column align-items-center justify-content-center px-6 pb-4 p-input-filled">
+
+  <h1 class="w-full text-left mt-0" translate>settings.qr_dialog.title</h1>
+  <p class="m-0 text-left text-xs" translate>settings.qr_dialog.description</p>
+
+
+  <div class="my-4 flex  align-items-center justify-content-between gap-5 w-full">
+    <div class="p-fluid">
+      <label translate>settings.qr_dialog.from</label>
+      <p-inputMask
+        formControlName="roomStartNumber" mask="9999"
+        placeholder="0000"
+        styleClass="text-left text-xl"></p-inputMask>
+    </div>
+
+    <div class="p-fluid">
+      <label translate>settings.qr_dialog.to</label>
+      <p-inputMask
+        formControlName="roomEndNumber" mask="9999"
+        placeholder="0000"
+        styleClass="text-left text-xl "></p-inputMask>
+    </div>
+  </div>
+  <div class="mb-4 w-full">
+    <label translate>commons.labels.language</label>
+    <p-dropdown [options]="languages" [placeholder]="'commons.labels.language' | translate"
+                appendTo="body" formControlName="language"
+                styleClass="w-full"></p-dropdown>
+  </div>
+  <button  type="button" (click)="printCodes(qrFormControl)" [disabled]="!qrFormControl.valid"
+          class="justify-content-center w-full p-button-secondary p-button-outlined" pButton>
+    <div class="flex align-items-center gap-2">
+      <i class="isax isax-printer"></i>
+      <span translate>settings.qr_dialog.print</span>
+    </div>
+  </button>
+
+
+</form>

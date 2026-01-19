@@ -1,0 +1,39 @@
+<div class="auth-wrapper">
+  <p-toast styleClass="w-12 md:w-30rem" position="top-center" [key]="'auth'"></p-toast>
+  <div class="grid grid-nogutter h-full">
+    <div class="col-12 md:col-4">
+      <div class="flex flex-column bg-white h-full p-5">
+        <div class="flex flex-column justify-content-center flex-1">
+          <a href="/">
+            <img [src]="'/assets/img/logo_vertical.svg'" [alt]="'title'| translate">
+          </a>
+        </div>
+        <div class="flex-1">
+          <router-outlet></router-outlet>
+        </div>
+
+        <div class="flex flex-column justify-content-end flex-1">
+<!--          <div class="flex align-items-center md:mb-0 mb-3">-->
+<!--            <a class="text-700 cursor-pointer mr-4" translate>login.links.terms</a>-->
+<!--            <a class="text-700 cursor-pointer mr-4" translate>login.links.privacy</a>-->
+<!--            <a class="text-700 cursor-pointer" translate>login.links.help</a></div>-->
+          <div class="md:hidden flex w-full justify-content-center">
+            <span>v1.2.2.30724</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="hidden md:block md:col-8">
+      <div class="flex flex-column  align-items-end justify-content-center h-full">
+        <div class="pl-8 py-8 relative">
+          <div class="ipad-container">
+            <img src='assets/img/login_ipad.png' class="ipad-img" alt=""  />
+          </div>
+          <div class="iphone-container absolute left-0 bottom-0 right-50">
+            <img src='assets/img/login_iphone.png' class="iphone-img"  alt="" >
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

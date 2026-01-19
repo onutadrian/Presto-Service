@@ -1,0 +1,35 @@
+stages:
+  - build
+  - deploy
+
+variables:
+  APP_PORT: "4200"
+  ANGULAR_CLI_VERSION: "17.3.3"
+
+build:
+  image: node:20.10
+  before_script:
+    - npm install -g @angular/cli@$ANGULAR_CLI_VERSION
+  stage: build
+  script:
+    - npm install
+    - ng build --configuration=production
+  artifacts:
+    paths:
+      - dist/
+  tags:
+    - docker-java-builds-production
+
+deploy:
+  image: docker:stable
+  stage: deploy
+  script:
+    - |
+      if docker ps -a --format '{{.Names}}' | grep -q "^menteno-ui$"; then
+        docker stop menteno-ui
+        docker rm menteno-ui
+      fi
+    - docker build -t menteno-ui:$CI_COMMIT_SHA .
+    - docker run -d --network caddy -p 127.0.0.1:$APP_PORT:$APP_PORT -v /srv/menteno/public:/public --name menteno-ui menteno-ui:$CI_COMMIT_SHA
+  tags:
+    - docker-java-builds-production

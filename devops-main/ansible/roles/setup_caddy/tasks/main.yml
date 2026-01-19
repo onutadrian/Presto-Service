@@ -1,0 +1,42 @@
+---
+- name: Pull caddy image
+  docker_image:
+    name: caddy:{{ image_tag }}
+    source: pull
+    state: present
+
+- name: ensures {{data_volume}} dir exists
+  file: 
+    path: "{{data_volume}}"
+    state: directory
+
+- name: Create Caddyfile
+  template:
+    src: "{{ caddyfile_template }}"
+    dest: "{{ data_volume }}/Caddyfile"
+  vars:
+    caddyfile_template: "{{ 'templates/Caddyfile.production.j2' if 'production' in group_names else 'templates/Caddyfile.development.j2' }}"
+
+- name: Create Docker network "caddy"
+  docker_network:
+    name: caddy
+
+- name: run caddy as reverse proxy
+  docker_container:
+    name: "{{ container_name }}"
+    image: caddy:{{ image_tag }}
+    state: started
+    recreate: yes
+    detach: yes
+    restart_policy: always
+    networks:
+      - name: caddy
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - "{{data_volume}}/config:/config:rw"
+      - "{{data_volume}}/data:/data:rw"
+      - "{{data_volume}}/Caddyfile:/etc/caddy/Caddyfile:rw"
+      - "{{menteno_volume}}:/public/images"
+    

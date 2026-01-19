@@ -1,0 +1,15 @@
+stages:
+  - redeploy
+
+deploy:
+  image: docker:stable
+  stage: deploy
+  script:
+    - |
+      if docker ps -a --format '{{.Names}}' | grep -q "^menteno-postgres$"; then
+        docker stop menteno-postgres
+        docker rm menteno-postgres
+      fi
+    - docker run -d --name menteno-postgres --network caddy -v /srv/menteno-postgres:/var/lib/postgresql/data -e POSTGRES_USER=postgres -e POSTGRES_PASSWORD=qvqkng0h -e POSTGRES_DB=menteno -p 127.0.0.1:5432:5432 postgres:latest
+  tags:
+    - docker-java-builds-production

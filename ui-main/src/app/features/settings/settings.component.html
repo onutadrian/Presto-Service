@@ -1,0 +1,254 @@
+<p-toast styleClass="w-12 md:w-30rem" position="top-center" [key]="'settings'"></p-toast>
+<div class="h-full flex flex-column">
+  <div class="surface-section flex flex-column border-round-lg md:p-5 h-full overflow-auto">
+    <p-tabView>
+      <p-tabPanel [header]="'settings.tabs.my_account' | translate">
+
+        <form [formGroup]="tenantFormCtrl" class="formgrid grid">
+          <div class="col-12 md:col-6">
+            <h3 translate>settings.personal_info</h3>
+            <div class="p-fluid mb-4">
+              <label translate>commons.labels.last_name</label>
+              <input formControlName="contactLastName" pInputText type="text"/>
+            </div>
+            <div class="p-fluid mb-4">
+              <label translate>commons.labels.first_name</label>
+              <input formControlName="contactFirstName" pInputText type="text"/>
+            </div>
+            <div class="p-fluid mb-4">
+              <label translate>commons.labels.email_address</label>
+              <input formControlName="contactEmail" pInputText type="email"/>
+            </div>
+            <div class="p-fluid mb-4">
+              <label translate>commons.labels.phone</label>
+              <input formControlName="contactPhone" pInputText/>
+            </div>
+          </div>
+          <div class="col-12 md:col-6">
+            <h3 translate>settings.company_info</h3>
+            <div class="p-fluid mb-4">
+              <label translate>commons.labels.company_name</label>
+              <input formControlName="name" pInputText type="text"/>
+            </div>
+            <div class="p-fluid mb-4">
+              <label translate>commons.labels.registration_number</label>
+              <input formControlName="vatId" pInputText type="text"/>
+            </div>
+            <div class="p-fluid mb-4">
+              <label translate>commons.labels.billing_address</label>
+              <textarea [autoResize]="true" cols="30" formControlName="billingAddress" pInputTextarea
+                        rows="5"></textarea>
+            </div>
+          </div>
+        </form>
+
+      </p-tabPanel>
+      <p-tabPanel [header]="'settings.tabs.properties_qr' | translate">
+
+        <div class="flex flex-column">
+          <h3 translate>settings.global_categories</h3>
+
+          <div class="flex flex-column gap-4">
+            <div class="flex flex-wrap align-items-center gap-2 w-12 md:w-6">
+              @for (category of categories; track category) {
+                <div
+                  class="mtn-category">
+                  <div class="w-full uppercase text-center">{{ category.name }}</div>
+                  @if (category.removable) {
+                    <i (click)="removeCategory(category)"
+                       class="isax isax-trash text-lg hover:text-red-500 cursor-pointer"></i>
+                  }
+                </div>
+              }
+            </div>
+            <div class="flex flex-column gap-2 w-12 md:w-6">
+              <div class="flex align-items-center border-bottom-1">
+                <input [(ngModel)]="tempCategory" [placeholder]="'onboarding.step_two.add_category' | translate"
+                       class="flex-1 border-none"
+                       pInputText>
+                @if (tempCategory) {
+                  <button (click)="addCategories()"
+                          [disabled]="isCategoriesLoading"
+                          [icon]="'isax isax-add-square text-2xl text-green-500'" class="p-button-text"
+                          pButton></button>
+                }
+              </div>
+
+              <span class="text-primary" translate>onboarding.step_two.category_examples</span>
+            </div>
+          </div>
+
+
+          <p-divider layout="horizontal"></p-divider>
+
+          <h3 translate>settings.properties</h3>
+          <p-tabView [activeIndex]="0">
+
+            @for (location of locations; track location.id; let i = $index) {
+              <p-tabPanel [header]="location.name">
+                <div class="property-layout">
+                  <div class="grid">
+                    <div class="col-12">
+                      <h4 translate>settings.location_info</h4>
+                      <div class="flex flex-column gap-3">
+                        <div class="flex align-items-center gap-2">
+                          <input type="text" [(ngModel)]="location.name" pInputText/>
+                          <p-button (onClick)="saveLocationName(location)"
+                                    size="small"
+                                    [outlined]="false"
+                                    [text]="true"
+                                    [rounded]="false"
+                                    [disabled]="!location.name"
+                                    icon="pi pi-save text-green-500"
+                                    styleClass="h-2rem w-2rem"></p-button>
+                        </div>
+
+                        <div class="mb-2">
+                          <div class="flex align-items-center gap-2">
+                            @if (!location.logo) {
+                              <p-avatar [label]="location.name[0]"
+                                        size="xlarge" styleClass="surface-300"></p-avatar>
+                            }
+                            @if (location.logo) {
+                              <p-avatar
+                                [image]="location.logo" size="xlarge"
+                                styleClass="surface-300"></p-avatar>
+                            }
+                            <div class="flex flex-column justify-content-between gap-2">
+                            <span (click)="fileInputRef.click()"
+                                  class="text-primary underline cursor-pointer" translate>onboarding.step_three.chose_other_file
+                            </span>
+                              <input #fileInputRef (change)="onLogoUpdate($event, location)" class="hidden"
+                                     type="file"/>
+                              <button [icon]="'isax isax-trash text-red-500 text-lg'"
+                                      class="p-button-text p-button-sm"
+                                      (click)="deleteLogo(location)"
+                                      pButton></button>
+                            </div>
+                          </div>
+                          <p class="my-1 font-italic text-gray-400" translate>
+                            commons.labels.logo_recommendation</p>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div class="col-12 md:col-4">
+                      <h4 translate>settings.qr_codes</h4>
+                      @for (floor of location.floors; track floor; let florIndex = $index) {
+                        <div class="grid">
+                          <div class="col-4 md:col-6">
+                            <label translate>commons.labels.floor</label>
+                            <input [(ngModel)]="floor.name" [disabled]="florIndex < location.floors.length-1"
+                                   class="w-full text-lg md:text-xl" pInputText type="text"/>
+                          </div>
+                          <div class="col-8 md:col-6">
+                            <div class="p-fluid">
+                              <label translate>commons.labels.rooms</label>
+                              <div [ngClass]="{'border-primary-200': florIndex < location.floors.length-1,
+                              'border-primary':florIndex === location.floors.length-1
+                             } "
+                                   class="flex align-items-center border-bottom-1">
+                                <p-inputMask
+                                  [(ngModel)]="floor.roomStartNumber" [disabled]="florIndex < location.floors.length-1"
+                                  mask="9999"
+                                  styleClass="text-left text-lg md:text-xl border-none"></p-inputMask>
+                                <i class="isax isax-minus text-xl p-text-secondary"></i>
+                                <p-inputMask
+                                  [(ngModel)]="floor.roomEndNumber" [disabled]="florIndex < location.floors.length-1"
+                                  mask="9999"
+                                  styleClass="text-right text-lg md:text-xl border-none"></p-inputMask>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                      }
+                      <div class="flex flex-column gap-2 mt-5">
+                        <button (click)="saveFloor(location.id,i)"
+                                [disabled]="isLastFloorValid(i)"
+                                class="p-button-secondary w-full p-button-sm justify-content-center" pButton translate>
+                          commons.actions.save
+                        </button>
+                        <button (click)="onPrintQrCodes(location.id)"
+                                class="justify-content-center w-full p-button-secondary p-button-sm p-button-outlined"
+                                pButton>
+                          <div class="flex align-items-center gap-2">
+                            <i class="isax isax-printer"></i>
+                            <span class="text-color font-bold" translate>commons.actions.print_qr</span>
+                          </div>
+                        </button>
+                      </div>
+                    </div>
+                    <div class="col-12 md:col-7 md:col-offset-1">
+                      <h4 translate>commons.labels.categories</h4>
+                      <p translate>commons.labels.chose_categories</p>
+                      <p-selectButton [(ngModel)]="selectedCategories[i]"
+                                      [multiple]="true"
+                                      (onOptionClick)="onCategoryClick($event, location.id, location.categories, i)"
+                                      [optionValue]="'id'"
+                                      [options]="categories"
+                                      optionLabel="name"
+                                      styleClass="flex align-items-center gap-2 my-2 flex-wrap mtn-categories  uppercase">
+                      </p-selectButton>
+                    </div>
+                  </div>
+                </div>
+              </p-tabPanel>
+            }
+          </p-tabView>
+
+        </div>
+
+      </p-tabPanel>
+      <p-tabPanel [header]="'settings.tabs.lang_translations' | translate">
+        <div class="flex flex-column">
+          <h3 translate>settings.languages</h3>
+          <p class="m-0" translate>settings.translation_subtitle</p>
+
+          <p-divider layout="horizontal"></p-divider>
+          <h3 translate>settings.category_translation</h3>
+        </div>
+
+        <form [formGroup]="categoriesTranslationsFormCtrl"
+              (ngSubmit)="saveCategoriesTranslations(categoriesTranslationsFormCtrl)">
+          @for (ct of categoriesFormArr.controls; track ct; let catIndex = $index) {
+            <ng-container formArrayName="categories">
+              <div class="grid" [formGroupName]="catIndex">
+                <div class="col-6 md:col-3">
+                  <div class="flex flex-column py-2">
+                    <div class="p-fluid">
+                      <label translate>commons.language.en</label>
+                      <input formControlName="en" pInputText type="text"/>
+                    </div>
+                  </div>
+                </div>
+                <div class="col-6 md:col-3">
+                  <div class="flex flex-column py-2">
+                    <div class="p-fluid">
+                      <label translate>commons.language.ro</label>
+                      <input formControlName="ro" pInputText type="text"/>
+                    </div>
+                  </div>
+                </div>
+                <div class="col-6 md:col-3">
+                  <div class="flex flex-column py-2">
+                    <div class="p-fluid">
+                      <label translate>commons.language.tr</label>
+                      <input formControlName="tr" pInputText type="text"/>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </ng-container>
+          }
+
+          <div class="col-12">
+            <button [disabled]="!categoriesTranslationsFormCtrl.valid"
+                    class="p-button-secondary w-full md:w-2 p-button-sm justify-content-center" pButton translate>
+              commons.actions.save
+            </button>
+          </div>
+        </form>
+      </p-tabPanel>
+    </p-tabView>
+  </div>
+</div>

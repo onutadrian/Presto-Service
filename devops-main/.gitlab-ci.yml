@@ -1,0 +1,11 @@
+# .gitlab-ci.yml
+
+stages:
+  - test
+
+test_job:
+  stage: test
+  script:
+    - echo "gitlab runner working"
+  tags:
+    - docker-java-builds

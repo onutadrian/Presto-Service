@@ -1,0 +1,58 @@
+<p-toast styleClass="w-12 md:w-30rem" position="top-center" key="work-order"></p-toast>
+<form [formGroup]="workOrderFormCtrl" class="flex flex-column p-input-filled" (ngSubmit)="createWorkOrder()">
+  <div class="mb-4">
+    <label class="block" translate>commons.labels.floor</label>
+    <p-dropdown formControlName="floor"
+    [options]="floors$ | async" (onChange)="onFloorSelect($event)" appendTo="body"  styleClass="w-full"></p-dropdown>
+  </div>
+  <div class="mb-4">
+    <label class="block" translate>commons.labels.room</label>
+    <p-dropdown formControlName="room"
+    [options]="rooms$ | async" (onChange)="onRoomSelect($event)" appendTo="body"  styleClass="w-full"></p-dropdown>
+  </div>
+  <div class="mb-4">
+    <label class="block" translate>commons.labels.department</label>
+    <p-dropdown formControlName="category"
+    [options]="categories$ | async" (onChange)="onCategorySelect($event)" appendTo="body" styleClass="w-full"></p-dropdown>
+  </div>
+  <div class="mb-4">
+    <label class="block" translate>commons.labels.team</label>
+    <p-multiSelect formControlName="team" [filter]="false"
+      [options]="users$ | async" appendTo="body"  styleClass="w-full"
+    [placeholder]="'work-order.placeholder.automatically_assignation' | translate"></p-multiSelect>
+  </div>
+  <div class="mb-4">
+    <label class="block" translate>commons.labels.description</label>
+    <input formControlName="description" class="w-full" pInputText type="text"/>
+  </div>
+  <div class="mb-4">
+    <p-checkbox formControlName="urgent" class="mr-3" [binary]="true"></p-checkbox>
+    <label translate>commons.labels.mark_as_urgent</label>
+  </div>
+  <div class="flex flex-wrap gap-2 mb-4">
+    @for (file of imageFiles; track file; let i = $index) {
+      <div class="relative p-2">
+        <i (click)="removeSelectedFile(i)" class="pi pi-times absolute top-0 right-0 bg-white cursor-pointer border-circle text-lg p-2 shadow-2"></i>
+        <img [src]="file.url" alt="{{ file.file.name }}" height="125" width="125"/>
+      </div>
+    }
+  </div>
+  <div
+    class="flex flex-column align-items-center justify-content-center mb-4 h-3rem w-full border-1 border-primary-100  border-dashed">
+    <div class="flex align-items-center gap-2 text-primary">
+      <i class="isax isax-camera"></i>
+      <span (click)="fileInputRef.click()"
+      class="underline cursor-pointer" translate>commons.labels.add_images</span>
+    </div>
+
+    <input #fileInputRef (change)="onFileSelected($event)" class="hidden"
+      type="file"/>
+    </div>
+
+
+    <p-button type="submit" [label]="'commons.actions.create' | translate"
+      [disabled]="!workOrderFormCtrl.valid"
+      size="small"
+    [loading]="isLoading" [loadingIcon]="'pi pi-spin pi-spinner'" styleClass="bg-menteno-brown-500 w-full"></p-button>
+
+  </form>

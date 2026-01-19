@@ -1,0 +1,8 @@
+@mixin generate-bg-classes {
+  @each $name, $color in $menteno-bg-colors {
+    .bg-#{$name} {
+      background-color: $color;
+    }
+  }
+}
+@include generate-bg-classes;

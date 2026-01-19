@@ -1,0 +1,22 @@
+<form class="flex flex-column justify-content-between h-25rem" [formGroup]="loginFormCtrl" (ngSubmit)="onLogin(loginFormCtrl)">
+  <div class="header">
+  <h2 class="my-0 font-normal" translate>login.title</h2>
+  <p class="my-0 text-black-alpha-50" translate>login.description</p>
+  </div>
+  <div class="fields">
+    <div class="mb-3">
+      <label translate class="block text-black-alpha-50">login.email</label>
+      <input type="text" formControlName='username' class="w-full" pInputText/>
+    </div>
+    <div class="mb-3">
+      <label translate class="block text-black-alpha-50">login.password</label>
+      <p-password autocomplete="current-password" id="password" formControlName='password' [toggleMask]="true" [feedback]="false"
+                  class="w-full" styleClass="p-password p-component p-input-icon-right w-full"></p-password>
+    </div>
+    <a [routerLink]="'/auth/recovery'" class="block mb-6 underline text-black-alpha-70 cursor-pointer" translate>login.forgot_pwd</a>
+  </div>
+
+
+  <button class="w-full " [disabled]="!loginFormCtrl.valid" pButton [label]="'login.access_account' | translate"></button>
+
+</form>

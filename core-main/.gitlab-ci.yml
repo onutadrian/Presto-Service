@@ -1,0 +1,37 @@
+stages:
+  - build
+  - deploy
+
+variables:
+  APP_PORT: "8080"
+  MAVEN_OPTS: "-Dmaven.repo.local=.m2/repository"
+
+maven-build:
+  image: maven:3.9.4-amazoncorretto-20
+  stage: build
+  script:
+    - sed -i 's|spring.datasource.url=jdbc:postgresql://localhost:5432/menteno|spring.datasource.url=jdbc:postgresql://menteno-postgres:5432/menteno|' src/main/resources/application-prod.properties
+    - mvn clean install -P prod
+  artifacts:
+    paths:
+      - target/
+  cache:
+    paths:
+      - .m2/repository
+  tags:
+    - docker-java-builds-production
+
+deploy:
+  image: docker:stable
+  stage: deploy
+  script:
+    - |
+      if docker ps -a --format '{{.Names}}' | grep -q "^menteno-core$"; then
+        docker stop menteno-core
+        docker rm menteno-core
+      fi
+    - docker build -t menteno-core:$CI_COMMIT_SHA .
+    - docker run -d --network caddy -p 127.0.0.1:$APP_PORT:$APP_PORT -v /srv/menteno/public:/public --name menteno-core menteno-core:$CI_COMMIT_SHA
+  tags:
+    - docker-java-builds-production
+

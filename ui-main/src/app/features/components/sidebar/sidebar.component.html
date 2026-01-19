@@ -1,0 +1,65 @@
+<aside
+  class="surface-section h-screen border-primary shadow-2 hidden md:shadow-none lg:block flex-shrink-0 absolute lg:static left-0 top-0 z-5 select-none w-20rem"
+  id="menteno-sidebar">
+  <div class="flex flex-column align-items-center w-full h-full">
+    <button class="p-button-rounded p-button-text p-button-plain md:hidden absolute right-0" icon="pi pi-times"
+      leaveActiveClass="fadeoutleft" leaveToClass="hidden"
+    pButton pRipple pStyleClass="#menteno-sidebar"></button>
+    <div class="flex justify-content-center align-items-center p-5 flex-shrink-0">
+      <img alt="Menteno" src="assets/img/logo_vertical.svg">
+    </div>
+    @if (locations$ | async; as locations) {
+      <div class="p-fluid w-full px-7">
+        @if (locations.length > 1) {
+          <p-dropdown (onChange)="onLocationChange($event)"
+            [(ngModel)]="selectedLocationId"
+            [options]="locations"
+            [placeholder]="'commons.placeholders.chose_location' | translate"
+          styleClass="border-top-none border-x-none border-noround "></p-dropdown>
+        }
+      </div>
+    }
+
+    <div class="overflow-y-auto w-full">
+      <ul class="list-none p-4 m-0 overflow-hidden">
+        @for (navItem of navItems; track navItem) {
+          @if (navItem.display) {
+            <li>
+              <a [routerLinkActive]="'bg-menteno-brown-500 text-white'"
+                [routerLink]="navItem.url"
+                class="flex align-items-center cursor-pointer p-3 border-round text-700 hover:menteno-brown-200 transition-duration-150 transition-colors no-underline"
+                pRipple>
+                <i [ngClass]="navItem.icon" class="mr-2"></i>
+                <span class="font-medium" translate>{{ navItem.label }}</span>
+                <i class="pi pi-chevron-right ml-auto"></i>
+              </a>
+            </li>
+          }
+        }
+      </ul>
+    </div>
+
+    @if (userProfile) {
+      <a
+        class="no-underline p-4 mt-auto flex justify-content-left w-full align-items-start cursor-pointer p-3 border-round text-700"
+        pRipple routerLink="/profile">
+        @if (userProfile.profileImage) {
+          <p-avatar
+            [image]='imagePath+userProfile.profileImage'
+            [shape]="'circle'"
+            size="large"
+          styleClass="capitalize surface-300 mr-2"></p-avatar>
+        }
+        @if (!userProfile.profileImage) {
+<p-avatar [label]="userProfile.firstName.at(0)+
+         '' +userProfile.lastName.at(0)" [shape]="'circle'" size="large"
+          styleClass="capitalize surface-300 mr-2"></p-avatar>
+        }
+        <div class="flex flex-column align-items-start">
+          <span class="font-bold">{{ userProfile.firstName }} {{ userProfile.lastName!.charAt(0) }}.</span>
+          <span class="text-black-alpha-30 text-xs">{{ userProfile.roles![0] | role }}</span>
+        </div>
+      </a>
+    }
+  </div>
+</aside>

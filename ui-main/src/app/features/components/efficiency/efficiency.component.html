@@ -1,0 +1,35 @@
+<div class="flex flex-column align-items-center justify-content-between md:h-20rem">
+  <div class="grid md:grid-nogutter w-full">
+    <div class="col-12 md:col-6">
+      <div class="flex align-items-center  mr-2">
+        <div
+          class="flex w-full align-items-center justify-content-between border-round-lg p-5 border-1 border-gray-200">
+          <div class="flex flex-column">
+            <span class="text-2xl uppercase efficiency-label"  translate>commons.labels.urgent</span>
+            <span class="text-5xl font-bold">{{ efficiency?.timeToSolveUrgent }} <sup>min</sup></span>
+          </div>
+          <div class="flex align-items-center gap-2 text-green-500">
+            <i class="pi pi-arrow-up-right"></i>
+            <span class="add-percentage">{{ efficiency?.urgentPercent }}</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="col-12 md:col-6">
+      <div class="flex align-items-center md:ml-2">
+        <div
+          class="flex w-full align-items-center justify-content-between border-round-lg p-5 border-1 border-gray-200">
+          <div class="flex flex-column">
+            <span class="text-2xl uppercase efficiency-label" translate>commons.labels.normal</span>
+            <span class="text-5xl font-bold">{{ efficiency?.timeToSolveNormal }} <sup translate>commons.labels.hours</sup></span>
+          </div>
+          <div class="flex align-items-center gap-2 text-green-500">
+            <i class="pi pi-arrow-up-right"></i>
+            <span class="add-percentage">{{efficiency?.normalPercent}}</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <p class="text-center font-italic text-gray-400" translate>commons.labels.average_time</p>
+</div>

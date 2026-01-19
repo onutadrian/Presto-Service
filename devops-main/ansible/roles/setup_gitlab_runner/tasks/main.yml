@@ -1,0 +1,52 @@
+---
+- name: Include defaults based on inventory group
+  include_vars:
+    file: "{{ 'production' if 'production' in group_names else 'development' }}.yml"
+
+- name: Pull gitlab-runner image
+  docker_image:
+    name: gitlab/gitlab-runner:{{ image_tag }}
+    source: pull
+    state: present
+
+- name: run GitLab CI runner container
+  docker_container:
+    name: "{{ container_name }}"
+    image: gitlab/gitlab-runner:{{ image_tag }}
+    state: started
+    recreate: yes
+    detach: yes
+    restart_policy: always
+    volumes:
+      - "{{data_volume}}:/etc/gitlab-runner"
+      - /var/run/docker.sock:/var/run/docker.sock
+    log_driver: json-file
+    log_options:
+      max-size: "10m"
+      max-file: "3"
+
+
+- name: unregister any existing runner
+  shell: docker exec -t {{ container_name }} gitlab-runner unregister --all-runners
+  when: unregister_all
+
+- name: register the runner with GitLab
+  shell: >
+    docker exec --tty
+    {{ container_name }}
+    gitlab-runner register
+    --non-interactive
+    --url={{ gitlab_url }}
+    --registration-token={{ registration_token }}
+    --executor=docker
+    --docker-image={{ default_image }}
+    --name={{ runner_name }}
+    --limit={{ limit }}
+    --request-concurrency={{ request_concurrency }}
+    --tag-list={{ runner_tags }}
+    --locked={{ locked_to_project}}
+    --run-untagged={{ run_untagged }}
+    --docker-privileged
+    --docker-disable-cache=false
+    --docker-volumes=/var/run/docker.sock:/var/run/docker.sock
+    --clone-url={{ gitlab_url }}

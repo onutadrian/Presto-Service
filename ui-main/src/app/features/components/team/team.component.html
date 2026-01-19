@@ -1,0 +1,24 @@
+<div class="flex align-items-center justify-content-between">
+  <h3 class="font-normal" translate>commons.labels.team</h3>
+  <a class="text-color text-sm" *appIsGranted="[UserRole.Administrator, UserRole.TeamLead]" routerLink="/users" translate>commons.labels.see_team</a>
+</div>
+<div class="flex align-items-center flex-wrap gap-3">
+  @for (member of team; track member) {
+    <div class="flex flex-column align-items-center relative">
+      @if (member.profileImage) {
+        <p-avatar
+          [image]="imagePath+member.profileImage" [shape]="'circle'"
+          size="large"
+        styleClass="capitalize surface-300 mr-2"></p-avatar>
+      }
+      @if (!member.profileImage) {
+        <p-avatar [label]="member.name.at(0)" [shape]="'circle'" size="large"
+        styleClass="capitalize surface-300 mr-2"></p-avatar>
+      }
+      <p-badge
+        [severity]="member.status === UserStatus.Available ? 'success' : member.status === UserStatus.Inactive ? 'warning' : 'danger'"
+      styleClass="absolute top-0 right-0"></p-badge>
+      <span class="text-sm">{{ member.name }}</span>
+    </div>
+  }
+</div>

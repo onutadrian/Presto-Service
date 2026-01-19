@@ -1,0 +1,36 @@
+<h3 class="font-normal" translate>commons.labels.activity</h3>
+
+@for (activity of activities; track activity) {
+  <div class="flex align-items-start mb-5">
+    @if (activity.profileImage) {
+      <p-avatar
+        [image]="imagePath+activity.profileImage" [shape]="'circle'"
+        size="large"
+      styleClass="capitalize surface-300 mr-2"></p-avatar>
+    }
+    @if (!activity.profileImage) {
+      <p-avatar [label]="activity.userName.at(0)" [shape]="'circle'" size="large"
+      styleClass="capitalize surface-300 mr-2"></p-avatar>
+    }
+    <div class="flex flex-column">
+      <span class="font-normal">{{ activity.workOrderStatus | woStatus: false }}</span>
+      <span class="text-black-alpha-50 mt-2 mb-2 text-sm">{{ activity.userName }}
+        <span class="text-black-alpha-90"> {{ activity.workOrderStatus | woStatus: true }}</span>
+        <span (click)="onDisplayWorkOrder(activity.workOrderId)"
+          class="text-purple-800 underline cursor-pointer">
+          {{ 'commons.labels.wo' | translate: {woId: activity.workOrderId} }}
+        </span>
+      </span>
+      <span class="text-black-alpha-50 text-xs">
+        <span class="capitalize">{{ activity.date | date: 'MMM dd, yyyy' }}</span>
+        <span> la {{ activity.date | date: 'HH:mm' }}</span>
+      </span>
+    </div>
+  </div>
+}
+
+@if (!activities.length) {
+  <div class="flex flex-column justify-content-center h-full">
+    <app-no-data-card [title]="'commons.labels.no_activity' | translate"></app-no-data-card>
+  </div>
+}

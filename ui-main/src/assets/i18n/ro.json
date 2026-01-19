@@ -1,0 +1,758 @@
+{
+  "title": "Menteno",
+  "login": {
+    "title": "Autentificare",
+    "description": "Vă rugăm să folosiți credențialele de autentificare.",
+    "email": "Adresă de email",
+    "password": "Parola",
+    "forgot_pwd": "Am uitat parola",
+    "access_account": "Intrați în cont",
+    "toast": {
+      "invalid_credentials": {
+        "summary": "Autentificare eșuată",
+        "detail": "Credențialele introduse nu sunt valide. Te rugăm să verifici informațiile introduse și să încerci din nou."
+      }
+    },
+    "links": {
+      "terms": "Termeni și condiții",
+      "privacy": "Confidențialitate",
+      "help": "Ajutor"
+    }
+  },
+  "recovery": {
+    "title_reset": "Reseteaza parola",
+    "title_set": "Seteaza parola",
+    "description_reset": "Introdu adresa de email asociata contului tau.",
+    "description_set": "Introdu parola ta noua.",
+    "reset_password": "Reseteaza parola",
+    "set_password": "Seteaza parola",
+    "toast": {
+      "forgot_password": {
+        "summary": "Cerere de resetare a parolei",
+        "detail": "Un link pentru resetarea parolei a fost trimis pe adresa ta de email. Te rugăm să verifici inbox-ul și să urmezi instrucțiunile pentru a crea o nouă parolă. Link-ul va expira în 24 de ore."
+      },
+      "reset_password": {
+        "summary": "Parola a fost resetată cu succes",
+        "detail": "Parola ta a fost actualizată cu succes. Acum te poți autentifica cu noua parolă"
+      }
+    }
+  },
+  "onboarding": {
+    "step_one": {
+      "title": "Bine ai venit",
+      "description": "Mai avem nevoie de câteva detalii pentru a configura contul dumneavoastră."
+    },
+    "step_two": {
+      "title": "Definește categoriile.",
+      "description": "Mai avem nevoie de câteva detalii pentru a configura contul dumneavoastră",
+      "add_category": "Adaugă categorie...",
+      "category_examples": "Ex: Electric, Tâmplărie, Housekeeping, Instalații."
+    },
+    "step_three": {
+      "title": "Unitatea mea",
+      "description": "Mai avem nevoie de câteva detalii pentru a configura contul dumneavoastră.",
+      "unit_name": "Numele Unității",
+      "hotel_logo": "Logo hotel",
+      "chose_other_file": "Încarcă alt fișier",
+      "add_floor": "Adaugă etaj",
+      "save_property_and_continue": "Salvează proprietate și continuă"
+    },
+    "step_four": {
+      "title": "Echipa",
+      "description": "Mai avem nevoie de câteva detalii pentru a configura contul dumneavoastră.",
+      "added_users": "Ai adăugat {{number}} utilizatori.",
+      "no_users_placeholder": "Nu există utilizatori adăugați.",
+      "finish": "Finalizare"
+    },
+    "step_five": {
+      "title": "Felicitări, totul este gata!",
+      "description": "Am creat hotelul, am definit categoriile de lucru și tehnicienii. Echipa dumneavoastră va primi email-uri de înrolare și vă vom anunța la fiecare membru.",
+      "explore_menteno": "Explorează Menteno"
+    }
+  },
+  "account_confirmation": {
+    "title": "Detalii cont",
+    "success_title": "Felicitări! Contul a fost creat",
+    "description": "Înainte de toate, avem nevoie de câteva date de identificare.",
+    "success_description": "Menteno este o soluție cuprinzătoare concepută special pentru industria ospitalității hoteliere, oferind servicii fără sudură de urmărire și gestionare a problemelor. Menteno este o soluție cuprinzătoare concepută",
+    "first_name": "Prenume",
+    "last_name": "Nume",
+    "email": "Adresă de email",
+    "password": "Parolă",
+    "confirm_password": "Confirmare parolă",
+    "phone_number": "Număr de telefon",
+    "create_account": "Creează cont",
+    "access_account": "Intrați în cont",
+    "hint_msg": {
+      "hint_1": "Prin apăsarea butonului",
+      "hint_2": " sunteți de acord cu ",
+      "terms_and_conditions": "Termenii și condițiile"
+    }
+  },
+  "guest": {
+    "title": "Cu ce te putem ajuta astăzi?",
+    "subtitle": "Ai nevoie de un prosop sau ai întâmpinat o problemă?",
+    "success": {
+      "title": "Succes!",
+      "description": "Cererea ta a fost trimisă cu succes. Va fi rezolvată în cel mai scurt timp posibil."
+    },
+    "placeholder": {
+      "problem_description": "Descrie aici nevoia sau problema întâmpinata..."
+    },
+    "loading": {
+      "title": "Contactam tehnicianul..."
+    }
+  },
+  "work-order": {
+    "new_work_order": {
+      "title": "Creează o nouă comandă de lucru"
+    },
+    "placeholder": {
+      "automatically_assignation": "Atribuire automată",
+      "search_team_member": "Caută membru după nume..."
+    },
+    "labels": {
+      "team": "Echipa",
+      "category": "Categorie"
+    },
+    "toaster": {
+      "team_member_err": {
+        "summary": "Eroare",
+        "detail": "{{member}} a fost adăugat deja în echipă."
+      },
+      "file_upload_err": {
+        "summary": "Eroare",
+        "detail": "Totalul dimensiunii fișierelor depășește 10MB."
+      },
+      "wo_updated": {
+        "summary": "Succes",
+        "detail": "Actualizarea ordinului de lucru a fost finalizată cu succes."
+      },
+      "wo_delete": {
+        "summary": "Succes",
+        "detail": "Ordinul de lucru a fost șters cu succes."
+      }
+    },
+    "dialog": {
+      "delete_work_order": {
+        "header": "Confirmare stergere ordin de lucru",
+        "message": "Sunteți sigur că doriți să ștergeți acest ordin de lucru?"
+      }
+    }
+  },
+  "dashboard": {
+    "title": "Panou de comandă",
+    "sub_title_1": "Statistici",
+    "sub_title_2": "Sumar",
+    "qr_warning_message": "Vă rugăm să imprimați codurile QR pentru sălile desemnate. Aceste coduri QR vor facilita accesul ușor și identificarea. Dacă doriți să faceți acest lucru mai târziu, le puteți găsi și pe pagina de "
+  },
+  "work-orders": {
+    "title": "Ordine de lucru",
+    "no_data": "Momentan nu există ordine de lucru disponibile.",
+    "selected_work_orders": "{{number}} ordine de lucru selectate",
+    "dialog": {
+      "change_priority_title": "Schimbă prioritatea ordinelor de lucru",
+      "delete_header": "Confirmare ștergere",
+      "delete_message": "Sunteți sigur ca doriți  să ștergeți ordinele selectate ?",
+      "mark_finished_header": "Confirmare marcare finalizate",
+      "mark_finished_message": "Sunteți sigur ca doriți să marcati ca și finalizate ordinele selectate ?",
+      "change_priority_header": "Confirmare schimbare prioritate",
+      "change_priority_message": "Sunteți sigur ca doriți să schimbați prioritatea ordinelor selectate ?"
+    }
+  },
+  "calendar": {
+    "title": "Calendar",
+    "labels": {
+      "works": "Lucrări"
+    }
+  },
+  "users": {
+    "title": "Utilizatori",
+    "thead": {
+      "user": "Utilizator",
+      "status": "Status",
+      "phone": "Telefon",
+      "email": "Email",
+      "productivity": "Productivitate"
+    },
+    "table": {
+      "no_data": "Nu sunt utilizatori disponibile."
+    },
+    "labels": {
+      "selected_users": "utilizatori selectați"
+    },
+    "add_user": "Adaugă utilizator",
+    "dialog": {
+      "delete_header": "Confirmare ștergere",
+      "delete_msg": "Vrei să ștergi acest utilizator?",
+      "delete_msg_multiple": "Sunteți sigur ca doriți  să ștergeți acești utilizatori? ",
+      "confirm_summary": "Confirmare",
+      "confirm_detail": "Utilizatorul a fost ștears cu succes.",
+      "confirm_detail_multiple": "Utilizatorii au fost ștearsi cu succes.",
+      "edit_detail": "Utilizatorul a fost actualizat cu succes",
+      "add_detail": "Utilizatorul a fost adăugat cu succes",
+      "cancel_summary": "Anulat",
+      "cancel_detail": "Ai anulat.",
+      "reject_summary": "Respins",
+      "reject_detail": "Ai respins."
+    },
+    "availability": {
+      "labels": {
+        "tomorrow": "Mâine",
+        "select_period": "Selectează perioada",
+        "chose_period": "Alege perioada dorită:",
+        "period": "Perioada",
+        "unavailable": "Indisponibil"
+      }
+    },
+    "work_order_details": {
+      "work_order_statistics": "Statistici pentru lucrări",
+      "productivity": "Productivitate",
+      "status": {
+        "solved": "Rezolvate",
+        "waiting": "În așteptare"
+      },
+      "state": {
+        "pickups": "Preluări",
+        "urgent": "Urgente",
+        "normal": "Normale"
+      }
+    }
+  },
+  "reports": {
+    "title": "Rapoarte",
+    "title_1": "Îmbunătățiți procesul decizional cu rapoarte personalizate.",
+    "title_2": "Filtre",
+    "description": "Cu opțiunile noastre intuitive de filtrare, puteți crea cu ușurință rapoarte personalizate care se potrivesc preferințelor dvs. unice și simplifică procesul dvs. decizional.",
+    "description_2": "Vă rugăm să utilizați filtrele din dreapta pentru a genera raportul dorit.",
+    "labels": {
+      "users": "Utilizator(i)",
+      "departments": "Departament(e)",
+      "calendar": "Calendar"
+    },
+    "placeholders": {
+      "chose_users": "Alege utilizatori",
+      "chose_department": "Alege departament",
+      "all_users": "Toti utilizatorii",
+      "all_departments": "Toate departamentele",
+      "chose_date": "Alegeți o dată sau un interval de date"
+    },
+    "action": {
+      "generate_report": "Generează raport"
+    },
+    "toast": {
+      "error": {
+        "summary": "Eroare",
+        "detail": "Nu s-a putut genera raportul; vă rugăm să contactați administratorul."
+      },
+      "success": {
+        "summary": "Succes",
+        "detail": "Raportul a fost generat cu succes."
+      }
+    }
+  },
+  "settings": {
+    "title": "Setări",
+    "tabs": {
+      "my_account": "Contul meu",
+      "properties_qr": "Proprietăți și QR",
+      "lang_translations": "Limbi și traduceri"
+    },
+    "personal_info": "Informații personale",
+    "company_info": "Informații companie",
+    "global_categories": "Categoriile globale",
+    "languages": "Limbi",
+    "category_translation": "Traducere categorii",
+    "location_info": "Informații locație",
+    "properties": "Proprietăți",
+    "qr_codes": "Coduri QR",
+    "translation_subtitle": "Limbi și traduceri pentru pagina de aterizare a oaspeților",
+    "qr_dialog": {
+      "title": "Imprimare coduri QR",
+      "description": " Puteți imprima unul sau mai multe coduri QR. Doar introduceți intervalul mai jos. Dacă doriți să imprimați doar un cod QR, introduceți același număr de cameră în interval.",
+      "print": "Descarcă coduri QR",
+      "from": "De la",
+      "to": "La"
+    },
+    "file_name_QR": "Coduri_QR_{{roomStartNumber}}-{{roomEndNumber}}-{{date}}",
+    "toast": {
+      "qr_error": {
+        "summary": "Eroare",
+        "detail": "Nu s-au putut genera codurile QR; vă rugăm să contactați administratorul."
+      },
+      "loc_success": {
+        "summary": "Succes",
+        "detail": "Numele locației a fost actualizat cu succes."
+      },
+      "qr_success": {
+        "summary": "Succes",
+        "detail": "Codurile QR au fost generate cu succes."
+      },
+      "cat_success": {
+        "summary": "Succes",
+        "detail": "Categoria a fost actualizată cu succes."
+      },
+      "cat_translated_success": {
+        "summary": "Succes",
+        "detail": "Categoriile au fost actualizate cu succes."
+      },
+      "cat_error": {
+        "summary": "Eroare",
+        "detail": "Categoria nu a putut fi actualizată."
+      }
+    }
+  },
+  "admin": {
+    "title": "Administrare clienti",
+    "hotel_chain": "Lanț hotelier",
+    "personal_info": "Informații personale",
+    "placeholders": {
+      "hotel_name": "Nume hotel",
+      "allowed_location_number": "Număr locații permise",
+      "allowed_rooms_number": "Număr camere permise",
+      "select_language": "Selectează limba"
+    },
+    "thead": {
+      "client": "Client",
+      "locations": "Locații",
+      "rooms": "Camere",
+      "last_name": "Nume",
+      "first_name": "Prenume",
+      "email": "Email",
+      "initial_password": "Parola inițiala",
+      "demo_account": "Cont demo",
+      "language": "Limba",
+      "actions": "Acțiuni"
+    },
+    "toast": {
+      "add_edit": {
+        "summary": "Succes",
+        "add_detail": "Clientul a fost adăugat cu succes.",
+        "update_detail": "Clientul a fost actualizat cu succes."
+      },
+      "toggle": {
+        "summary": "Succes",
+        "enabled": "Clientul a fost activat cu succes.",
+        "disable": "Clientul a fost dezactivat cu succes."
+      }
+    },
+    "dialog": {
+      "activate_client": {
+        "header": "Confirmare activare client",
+        "message": "Sunteți sigur că doriți să activați acest client?"
+      },
+      "deactivate_client": {
+        "header": "Confirmare dezactivare client",
+        "message": "Sunteți sigur că doriți să dezactivați contractul acestui client?"
+      }
+    },
+    "no_data": "Nu exista clienți"
+  },
+  "profile": {
+    "title": "Profilul dumneavoastră",
+    "my_account": "Contul meu",
+    "personal_info": "Informații personale",
+    "add_profile_image": "Adaugă fotografia de profil",
+    "change_profile_image": "Schimbă fotografia de profil",
+    "toast": {
+      "profile_updated": "Profilul dvs. a fost actualizat cu succes.",
+      "file_size_warning": "Dimensiunea fișierului depășește limita de 10MB.",
+      "image_not_set": "Imaginea nu a putut fi configurată  corespunzator. Vă rugăm încercați din nou.",
+      "image_changed": "Imaginea de profil a fost actualizată cu succes."
+    }
+  },
+  "worker": {
+    "title": {
+      "today": "Astăzi ai ",
+      "works": "{{size}} lucrări",
+      "end": "noi. Spor la treabă!"
+    }
+  },
+  "footer": {
+    "copyright": "&copy; {{date}} Menteno. Toate drepturile rezervate."
+  },
+  "password_rules": {
+    "mandatory_characters": "Parola trebuie să conțină cel puțin o literă majusculă și una minusculă",
+    "medium": "Securitate: medie",
+    "password_length": "Parola trebuie să aibă minim 8 caractere.",
+    "passwords_match": "Parola trebuie să se potrivească cu parola de confirmare",
+    "placeholder": "Adaugă o parolă",
+    "special_chars": "Parola trebuie să conțină cel puțin un număr și un caracter special: & ! ? \\' $ % : + - < = # . @ ; > /",
+    "strong": "Securitate: puternică",
+    "title": "Reguli pentru setarea parolei",
+    "weak": "Securitate: slabă"
+  },
+  "commons": {
+    "toast": {
+      "category_not_removable": "Categoria pe care doriți să o ștergeți este folosită.",
+      "category_not_disabled": "Categoria pe care doriți să o dezactivați este folosită."
+    },
+    "actions": {
+      "all": "Toate",
+      "assign": "Assignați",
+      "apply_filters": "Aplică filtrarea",
+      "urgent": "Urgent",
+      "normal": "Normal",
+      "new_order": "Ordin de lucru nou",
+      "create": "Creează",
+      "download_qr": "Descarca coduri QR",
+      "add_location_category": "Adaugă locație și categorie",
+      "add_user": "Adaugă utilizator",
+      "add_client": "Adaugă client",
+      "add_colleague": "Adaugă coleg",
+      "add_floor": "Adaugă etaj",
+      "add_comment": "Adaugă mențune",
+      "update_user": "Actualizează utilizator",
+      "update_client": "Actualizează client",
+      "cancel_edit": "Anulează editare",
+      "cancel": "Anulează",
+      "change_priority": "Schimbă prioritatea",
+      "change_category": "Schimbă categoria",
+      "clear_filters": "Șterge filtre",
+      "edit": "Editează",
+      "set_unavailability": "Setează indisponibilitatea",
+      "print_qr": "Printează codurile QR",
+      "delete": "Șterge",
+      "save": "Salvează",
+      "send": "Trimite",
+      "close": "Închide",
+      "mark_as_done": "Marchează ca finalizate"
+    },
+    "labels": {
+      "24h": "24h",
+      "activity": "Activitate",
+      "activate": "Activează client",
+      "deactivate": "Dezactivează client",
+      "actions": "Acțiuni",
+      "add": "Adaugă",
+      "add_images": "Adaugă imagini",
+      "ant": "ant.",
+      "average_time": "Timpul mediu de executie în funcție de severitate",
+      "billing_address": "Adresa de facturare",
+      "category": "Categorie",
+      "categories": "Categorii",
+      "change_category": "Schimbă categoria",
+      "change_priority": "Schimbă prioritatea",
+      "chose_categories": "Selectați categoriile de întreținere și curățenie",
+      "client": "Client",
+      "company_name": "Numele companiei",
+      "comments": "Mențiuni",
+      "delete": "Șterge",
+      "department": "Departament",
+      "description": "Descriere",
+      "details": "Detalii",
+      "edit": "Editează",
+      "efficiency": "Eficiență",
+      "email_address": "Adresa de email",
+      "first_name": "Prenume",
+      "filters": "Filtre",
+      "finished_order": "Lucrare finalizată",
+      "floor": "Etaj",
+      "hours": "ore",
+      "hello": "Salut {{name}},",
+      "in_progress": "În Curs",
+      "standard": "Standard",
+      "incident_photos": "Imagini incident",
+      "initial_password": "Parola inițială",
+      "language": "Limba",
+      "late": "Întârziate",
+      "last_name": "Nume",
+      "location": "Locație",
+      "locations": "Locații",
+      "logo_recommendation": "Recomandăm fișier PNG transparent, dimensiuni 512x512px",
+      "wo": "OL{{woId}}",
+      "mark_as_urgent": "Marchează ca urgent",
+      "monthly": "Lunar",
+      "my_unit": "Unitatea mea",
+      "name": "Nume",
+      "n/a": "n/a",
+      "no": "Nu",
+      "no_activity": "Momentan nu există activitate",
+      "no_work_orders": "Momentan nu există lucrari",
+      "notice_date_time": "Data și ora sesizare",
+      "no_photo": "Momentan nu exista poze",
+      "photos": "Aici o să arătăm pozele atasate de utilizator",
+      "normal": "Normal",
+      "phone": "Numar de telefon",
+      "problem_description": "Descrierea problemei",
+      "start_date_time": "Data și ora de începere",
+      "recent_work": "Aici o să arătăm ultimele lucrări.",
+      "resolved": "Rezolvate",
+      "registration_number_short": "CUI",
+      "registration_number": "Codul unic de înregistrare",
+      "role": "Rol",
+      "room": "Cameră",
+      "rooms": "Camere",
+      "search": "Caută",
+      "see_all": "Vezi toate",
+      "see_team": "Vezi echipa",
+      "severity": "Severitate",
+      "statistics": "Statistici",
+      "status_time": "Stare / Timp",
+      "status": "Stare",
+      "suspend_contract": "Suspendă contractul",
+      "tags": "Etichete",
+      "team": "Echipă",
+      "unavailability": "Indisponibilitate",
+      "user": "Utilizator",
+      "urgent": "Urgent",
+      "vs": "vs",
+      "view": "Vedere",
+      "waiting": "În Așteptare",
+      "welcome": "Bine ai venit",
+      "weekly": "Săptamanal",
+      "work": "lucrarea",
+      "work_in_progress": "Lucrare în progres",
+      "work_order_details": "Ordine de lucru",
+      "yes": "Da"
+    },
+    "thead": {
+      "category": "Categorie",
+      "work_order": "Ordin de lucru",
+      "assigned": "Alocat",
+      "report_date": "Data sesizării",
+      "pickup_date": "Data preluării",
+      "work_time": "Timp de lucru",
+      "details": "Detalii",
+      "actions": "Acțiuni"
+    },
+    "placeholders": {
+      "all_users": "Toti utilizatorii",
+      "all_departments": "Toate departamentele",
+      "chose_location": "Alege locație",
+      "chose_category": "Alege categorie"
+    },
+    "role": {
+      "admin": "Administrator",
+      "super_user": "Super user",
+      "reception": "Recepție",
+      "user": "Utilizator",
+      "team_lead": "Team Lead",
+      "not_found": "Rolul nu a fost gasit"
+    },
+    "status": {
+      "inactive": "Inactiv",
+      "busy": "Ocupat",
+      "available": "Disponibil",
+      "not_found": "Status inexistent"
+    },
+    "tooltips": {
+      "urgent": "Urgente: {{number}}",
+      "finished": "Terminate: {{number}}",
+      "waiting": "În așteptare: {{number}}",
+      "resolved": "Lucrări terminate",
+      "in_progress": "Lucrări ce au fost pornite de către tehnician și sunt în curs de rezolvare",
+      "late_wo": "Lucrări care au depașit 24 de ore",
+      "waiting_wo": "Lucrări ce nu au fost desemnate dar nu au fost pornite înca"
+    },
+    "work_order_status": {
+      "assigned": "Lucrare desementa",
+      "started": "Lucrare inceputa",
+      "resolved": "Lucrare terminata",
+      "late": "Lucrare intarziata"
+    },
+    "work_order_action": {
+      "assigned": "a desemnat lucrarea",
+      "started": "a inceput lucrarea",
+      "resolved": "a terminat lucrarea",
+      "late": ""
+    },
+    "language": {
+      "short_ro": "RO",
+      "short_en": "EN",
+      "short_tr": "TR",
+      "ro": "Română",
+      "en": "Engleză",
+      "tr": "Turcă"
+    }
+  },
+  "primeng": {
+    "accept": "Da",
+    "addRule": "Adăugă o regulă",
+    "am": "înainte de amiază",
+    "apply": "Aplică",
+    "cancel": "Anulează",
+    "choose": "Alege",
+    "chooseDate": "Alege data",
+    "chooseMonth": "Alege luna",
+    "chooseYear": "Alege anul",
+    "clear": "Curăță",
+    "completed": "Terminat",
+    "contains": "Conține",
+    "custom": "Personalizat",
+    "dateAfter": "Data este după",
+    "dateBefore": "Data este înainte",
+    "dateFormat": "dd.mm.yy",
+    "dateIs": "Data este",
+    "dateIsNot": "Data nu este",
+    "dayNames": [
+      "Duminică",
+      "Luni",
+      "Marți",
+      "Miercuri",
+      "Joi",
+      "Vineri",
+      "Sâmbătă"
+    ],
+    "dayNamesMin": [
+      "Du",
+      "Lu",
+      "Ma",
+      "Mi",
+      "Jo",
+      "Vi",
+      "Sâ"
+    ],
+    "dayNamesShort": [
+      "Dum",
+      "Lun",
+      "Mar",
+      "Mie",
+      "Joi",
+      "Vin",
+      "Sâm"
+    ],
+    "emptyFilterMessage": "Nu s-au găsite rezultate",
+    "emptyMessage": "Nu există opțiuni disponibile",
+    "emptySearchMessage": "Nu s-au găsite rezultate",
+    "emptySelectionMessage": "Niciun element selectat",
+    "endsWith": "Se termină cu",
+    "equals": "Este egal",
+    "fileSizeTypes": [
+      "B",
+      "KB",
+      "MB",
+      "GB",
+      "TB",
+      "PB",
+      "EB",
+      "ZB",
+      "YB"
+    ],
+    "filter": "Filtru",
+    "firstDayOfWeek": 1,
+    "gt": "Mai mare decât",
+    "gte": "Mai mare sau egal cu",
+    "lt": "Mai mic decât",
+    "lte": "Mai mic sau egal cu",
+    "matchAll": "Potrivește cu toate",
+    "matchAny": "Potrivește cu orice",
+    "medium": "Medie",
+    "monthNames": [
+      "Ianuarie",
+      "Februarie",
+      "Martie",
+      "Aprilie",
+      "Mai",
+      "Iunie",
+      "Iulie",
+      "August",
+      "Septembrie",
+      "Octombrie",
+      "Noiembrie",
+      "Decembrie"
+    ],
+    "monthNamesShort": [
+      "Ian",
+      "Feb",
+      "Mar",
+      "Apr",
+      "Mai",
+      "Iun",
+      "Iul",
+      "Aug",
+      "Sep",
+      "Oct",
+      "Noi",
+      "Dec"
+    ],
+    "nextDecade": "Deceniul următor",
+    "nextHour": "Ora următoare",
+    "nextMinute": "Minutul următor",
+    "nextMonth": "Luna următoare",
+    "nextSecond": "Secunda anterioară",
+    "nextYear": "Anul următor",
+    "noFilter": "Fără filtru",
+    "notContains": "Nu conține",
+    "notEquals": "Nu este egal",
+    "now": "Acum",
+    "passwordPrompt": "Introduceți parola",
+    "pending": "În așteptare",
+    "pm": "după amiază",
+    "prevDecade": "Deceniul precedent",
+    "prevHour": "Ora precedentă",
+    "prevMinute": "Minutul precedent",
+    "prevMonth": "Luna precedentă",
+    "prevSecond": "Secunda precedentă",
+    "prevYear": "Anul precedent",
+    "reject": "Nu",
+    "removeRule": "Elimină regula",
+    "searchMessage": "{0} rezultate sunt disponibile",
+    "selectionMessage": "{0} elemente selectate",
+    "showMonthAfterYear": false,
+    "startsWith": "Începe cu",
+    "strong": "Puternică",
+    "today": "Astăzi",
+    "upload": "Încarcă",
+    "weak": "Slabă",
+    "weekHeader": "Săpt",
+    "aria": {
+      "cancelEdit": "Anulați editarea",
+      "close": "Închide",
+      "collapseLabel": "Colaps",
+      "collapseRow": "Rând restrâns",
+      "editRow": "Editați rândul",
+      "expandLabel": "Extinde",
+      "expandRow": "Rând extins",
+      "falseLabel": "Fals",
+      "filterConstraint": "Constrângere de filtrare",
+      "filterOperator": "Operator de filtrare",
+      "firstPageLabel": "Prima pagină",
+      "gridView": "Vizualizare grilă",
+      "hideFilterMenu": "Ascundeți meniul filtrului",
+      "jumpToPageDropdownLabel": "Treceți la meniul derulant al paginii",
+      "jumpToPageInputLabel": "Treceți la pagina de intrare",
+      "lastPageLabel": "Ultima pagină",
+      "listView": "Vizualizare listă",
+      "moveAllToSource": "Mutați totul la sursă",
+      "moveAllToTarget": "Mutați totul la țintă",
+      "moveBottom": "Mutați la sfârșit",
+      "moveDown": "Mutați în jos",
+      "moveTop": "Mutați la început",
+      "moveToSource": "Mutați la sursă",
+      "moveToTarget": "Mutați la țintă",
+      "moveUp": "Mutați în sus",
+      "navigation": "Navigare",
+      "next": "Următor",
+      "nextPageLabel": "Pagina următoare",
+      "nullLabel": "Neselectat",
+      "otpLabel": "Vă rugăm să introduceți caracterul de parolă unică {0}",
+      "pageLabel": "Pagina {page}",
+      "passwordHide": "Ascundeți parola",
+      "passwordShow": "Arata parola",
+      "previous": "Precedent",
+      "previousPageLabel": "Pagina precedentă",
+      "removeLabel": "Elimina",
+      "rotateLeft": "Rotiți la stânga",
+      "rotateRight": "Rotiți la dreapta",
+      "rowsPerPageLabel": "Rânduri pe pagină",
+      "saveEdit": "Salvați editarea",
+      "scrollTop": "Derulați la început",
+      "selectAll": "Toate elementele selectate",
+      "selectLabel": "Selectați",
+      "selectRow": "Rând selectat",
+      "showFilterMenu": "Afișați meniul filtrului",
+      "slide": "Slide",
+      "slideNumber": "{slideNumber}",
+      "star": "1 stea",
+      "stars": "{star} stele",
+      "trueLabel": "Adevărat",
+      "unselectAll": "Toate elementele neselectate",
+      "unselectLabel": "Deselectați",
+      "unselectRow": "Rând neselectat",
+      "zoomImage": "Măriți imaginea",
+      "zoomIn": "Măriți",
+      "zoomOut": "Micșorați"
+    }
+  }
+}

@@ -1,0 +1,19 @@
+:host {
+  .auth-wrapper {
+    height: 100dvh;
+
+    .ipad-container {
+      height: 47.75rem;
+    }
+
+    .iphone-container {
+      width: 19.5rem;
+    }
+
+    .ipad-img,
+    .iphone-img {
+      width: 100%;
+      height: 100%;
+    }
+  }
+}

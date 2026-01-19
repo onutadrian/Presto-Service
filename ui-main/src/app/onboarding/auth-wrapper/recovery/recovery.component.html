@@ -1,0 +1,55 @@
+<form class="flex flex-column justify-content-between h-25rem" [formGroup]="recoveryFormCtrl" (ngSubmit)="onRecovery(recoveryFormCtrl)">
+  <div class="title">
+    <h2 class="my-0 font-normal" translate>{{ token ? 'recovery.title_set' : 'recovery.title_reset' }}</h2>
+    <p class="my-0 text-black-alpha-50"
+    translate>{{ token ? 'recovery.description_set' : 'recovery.description_reset' }}</p>
+  </div>
+
+  <div class="fields">
+    @if (!token) {
+      <div class="field">
+        <label translate class="block text-black-alpha-50">login.email</label>
+        <input type="text" formControlName='email' class="w-full" pInputText/>
+      </div>
+    }
+    @if (token) {
+      <div class="field">
+        <label class="block text-black-alpha-50 " translate>account_confirmation.password</label>
+        <p-password [feedback]="true" [toggleMask]="true" class="w-full" formControlName="password"
+          [promptLabel]="'password_rules.placeholder' | translate"
+          [weakLabel]="'password_rules.weak' | translate"
+          [mediumLabel]="'password_rules.medium' | translate"
+          [strongLabel]="'password_rules.strong' | translate"
+          id="password" styleClass="p-password p-component p-input-icon-right w-full">
+          <ng-template pTemplate="footer">
+            <app-password-rules [passwordConfirmation]="passwordConfirmation.value"
+                                [password]="password.value"
+                                [showMatch]="false"
+            ></app-password-rules>
+          </ng-template>
+        </p-password>
+      </div>
+      <div class="field">
+        <label class="block text-black-alpha-50 " translate>account_confirmation.confirm_password</label>
+        <p-password [feedback]="true" [toggleMask]="true" class="w-full" formControlName="passwordConfirmation"
+          [promptLabel]="'password_rules.placeholder' | translate"
+          [weakLabel]="'password_rules.weak' | translate"
+          [mediumLabel]="'password_rules.medium' | translate"
+          [strongLabel]="'password_rules.strong' | translate"
+          id="confirmPassword" styleClass="p-password p-component p-input-icon-right w-full">
+          <ng-template pTemplate="footer">
+            <app-password-rules [passwordConfirmation]="passwordConfirmation.value"
+                                [password]="password.value"
+            ></app-password-rules>
+          </ng-template>
+        </p-password>
+      </div>
+    }
+  </div>
+
+
+  <button class="w-full" [disabled]="!recoveryFormCtrl.valid" pButton
+  [label]="token ? ('recovery.set_password' | translate) :  ('recovery.reset_password' | translate)"></button>
+
+
+</form>

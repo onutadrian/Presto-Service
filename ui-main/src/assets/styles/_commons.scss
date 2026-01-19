@@ -1,0 +1,67 @@
+html {
+  scroll-behavior: smooth;
+  height: 100%;
+  font-family: Satoshi-Variable, Arial, Verdana, sans-serif;
+}
+
+body {
+  margin: 0 auto;
+  max-width: 1920px;
+  min-height: 100%;
+  font-size: 14px;
+  background: var(--surface-100);
+}
+
+html, body {
+  font-family: Satoshi-Variable, Arial, Verdana, sans-serif;
+}
+
+// will be moved.
+.hover\:menteno-brown-200:hover {
+  background-color: var(--menteno-brown-primay-400) !important;
+}
+
+// remove this after a few tests
+.main-layout {
+  padding: 1.5rem 1rem;
+}
+
+.add-percentage::after {
+  content: '%';
+}
+
+.add-colon::after {
+  content: ':';
+}
+
+p-tabview .worker-tabview {
+  width: 100%;
+
+  .p-tabview-panels {
+    display: flex;
+    flex-direction: column;
+    overflow-y: auto;
+  }
+
+  .partial-height-content {
+    height: calc(100dvh - 19.6rem);
+  }
+
+
+  .full-height-content {
+    height: calc(100dvh - 10rem);
+  }
+
+  @media screen and (min-width: 400px) {
+
+    .partial-height-content {
+      height: calc(100dvh - 16.6rem);
+    }
+  }
+}
+
+@media screen and (max-width: 500px) {
+  .main-layout {
+    padding: 0.5rem 1rem;
+  }
+}

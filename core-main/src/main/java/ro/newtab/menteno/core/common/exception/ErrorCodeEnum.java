@@ -1,0 +1,29 @@
+package ro.newtab.menteno.core.common.exception;
+
+import lombok.Getter;
+
+@Getter
+public enum ErrorCodeEnum {
+    ANOTHER_WORK_ORDER_IN_PROGRESS(100),
+    USER_NOT_ASSIGNED_TO_WORK_ORDER(101),
+    NUMBER_OF_ALLOWED_ROOMS_EXCEEDED(103),
+    NO_AVAILABLE_TEAM_MEMBERS(104),
+    CATEGORY_IN_USE(105),
+    OVERLAPPING_UNAVAILABILITY(106),
+    MISSING_FILE_FOR_UPLOAD(107),
+    ERROR_UPLOADING_FILE(108),
+    INVALID_REQUEST_PARAMETER(200),
+    INVALID_CONFIRMATION_TOKEN(201),
+    INVALID_OLD_PASSWORD(202),
+    INVALID_TOKEN(203),
+    MFA_ALREADY_ACTIVE(204),
+    USER_ALREADY_EXISTS(205),
+    NO_DEFINED_ROLE_FOR_USER(206);
+
+    private final int value;
+
+    ErrorCodeEnum(int value) {
+        this.value = value;
+    }
+
+}

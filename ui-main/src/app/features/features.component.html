@@ -1,0 +1,17 @@
+<p-toast styleClass="w-12 md:w-30rem" position="top-center" [key]="'feat'"></p-toast>
+<div class="dvh-min-screen flex relative w-full">
+  <app-sidebar></app-sidebar>
+
+  <div class="dvh-screen flex flex-column flex-auto w-full">
+
+    <app-header></app-header>
+
+    <div class="main-layout flex-grow-1 overflow-y-auto">
+      <router-outlet></router-outlet>
+    </div>
+
+  </div>
+</div>
+<ng-template #workOrderDetailsContainer></ng-template>
+<ng-template #notificationContainer></ng-template>
+<p-confirmDialog [style]="{width: '30vw'}"></p-confirmDialog>

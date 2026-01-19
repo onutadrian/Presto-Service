@@ -1,0 +1,9 @@
+---
+container_name: caddy
+# path on docker host where to mount the image's /etc/gitlab-runner volume
+data_volume: /srv/caddy
+menteno_volume: /srv/menteno/public
+
+
+# the tag of the GitLab runner docker image to be run, see https://hub.docker.com/r/gitlab/gitlab-runner/tags/
+image_tag: latest

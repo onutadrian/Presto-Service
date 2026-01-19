@@ -1,0 +1,23 @@
+:host {
+  .mobile-max-height {
+    height: calc(100dvh - 15.5rem);
+  }
+
+  .lane-max-height {
+    height: calc(100vh - 26rem);
+  }
+
+  .table-max-height {
+    height: calc(100vh - 22rem);
+  }
+
+  ::ng-deep {
+    .work-orders-tabview {
+      .p-tabview-panels {
+        padding-bottom: 0;
+        background: var(--surface-100);
+      }
+    }
+  }
+
+}

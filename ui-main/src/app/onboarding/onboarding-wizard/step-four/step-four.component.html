@@ -1,0 +1,123 @@
+<div class="flex flex-column justify-content-around align-items-center h-full">
+  <div class="flex flex-column w-full align-items-center">
+    <h1 class="m-0" translate>onboarding.step_four.title</h1>
+    <p translate>onboarding.step_four.description</p>
+  </div>
+
+  <form [formGroup]="userFormCtrl" class="formgrid grid my-2 w-full">
+    <div class="col-6">
+      <div class="mb-4 p-fluid flex align-items-center justify-content-between gap-4">
+        <div class="p-fluid">
+          <label translate>commons.labels.last_name</label>
+          <input formControlName="lastName" pInputText type="text"/>
+        </div>
+        <div class="p-fluid">
+          <label translate>commons.labels.first_name</label>
+          <input formControlName="firstName" pInputText type="text"/>
+        </div>
+      </div>
+      <div class="mb-4 p-fluid">
+        <label translate>commons.labels.email_address</label>
+        <input formControlName="email" pInputText type="email"/>
+      </div>
+      <div class="mb-4 p-fluid">
+        <label translate>commons.labels.role</label>
+        <p-dropdown [optionValue]="'value'" [options]="roles"
+        formControlName="role" styleClass="border-top-none border-x-none border-noround"></p-dropdown>
+      </div>
+      @for (location of locationsFormArr.controls; track location; let locIndex = $index) {
+        <ng-container formArrayName="locations">
+          <div [formGroupName]="locIndex" class="mb-4 p-fluid flex align-items-center gap-2">
+            <div class="p-fluid flex-1">
+              <label translate>commons.labels.location</label>
+              <p-dropdown (onChange)="onLocationChange($event, locIndex)"
+                [options]="getLocationOptions(locIndex)"
+                formControlName="locationId"
+                [placeholder]="'commons.placeholders.chose_location' | translate"
+              styleClass="border-top-none border-x-none border-noround"></p-dropdown>
+            </div>
+            <i class="isax isax-link-3 text-xl"></i>
+            <div class="p-fluid flex-1">
+              <label translate>commons.labels.category</label>
+              <p-dropdown [options]="categories[locIndex]"
+                formControlName="categoryId"
+                [placeholder]="'commons.placeholders.chose_category' | translate"
+              styleClass="border-top-none border-x-none border-noround w-full"></p-dropdown>
+            </div>
+            <button (click)="removeLocation(locIndex)" [disabled]='locIndex === 0' class="p-button-sm p-button-text"
+            icon="isax isax-trash text-xl" pButton></button>
+          </div>
+        </ng-container>
+      }
+
+
+      <button (click)="addLocation()"
+        [disabled]="locations.length === locationsFormArr.controls.length"
+        [icon]="'isax isax-add-square'"
+        [label]="'commons.actions.add_location_category' | translate" class="p-button-secondary p-button-outlined font-bold w-full"
+      pButton></button>
+    </div>
+    <div class="col-6">
+      <p class="mt-0">{{ 'onboarding.step_four.added_users' | translate: {number: users.length} }}</p>
+      @if (users.length) {
+        <ul class="list-none p-0 pr-2 m-0 gap-2 flex flex-column max-h-22rem overflow-auto">
+          @for (user of users; track user) {
+            <li
+            [ngClass]="{'bg-green-100': user.id === userFormCtrl.value.id,
+             'bg-menteno-beige-200': user.id !== userFormCtrl.value.id }"
+              class="flex align-items-center justify-content-between pl-3 pr-1 py-3  border-round-lg">
+              <span class="font-bold flex-1">{{ user.lastName }} {{ user.firstName }}</span>
+              <span class="text-gray-500 flex-1">{{ user.role | role }}</span>
+              <div class="flex align-items-center justify-content-end flex-1 gap-1">
+                <button (click)="editUser(user)"
+                  [disabled]="user.id === userFormCtrl.value.id"
+                  [ngClass]="{'opacity-50': user.id === userFormCtrl.value.id }"
+                  class="p-button-sm p-button-text text-black-alpha-90" icon="isax isax-edit-2 text-xl"
+                pButton></button>
+                <button (click)="deleteUser(user)"
+                  [disabled]="user.id === userFormCtrl.value.id"
+                  [ngClass]="{'opacity-50': user.id === userFormCtrl.value.id }"
+                  class="p-button-sm p-button-text text-black-alpha-90" icon="isax isax-trash text-xl"
+                pButton></button>
+              </div>
+            </li>
+          }
+        </ul>
+      }
+      @if (!users.length) {
+        <div class="flex flex-column h-full justify-content-center align-items-center" translate>
+          onboarding.step_four.no_users_placeholder
+        </div>
+      }
+
+    </div>
+    <div class="col-12 flex align-items-center justify-content-center pt-5 gap-5">
+      @if (!userFormCtrl.get('id')!.value) {
+        <button (click)="addUser(userFormCtrl)"
+          [disabled]="!userFormCtrl.valid"
+          [icon]="'isax isax-user-add'" [label]="'commons.actions.add_user' | translate"
+          class="p-button-secondary p-button-outlined"
+        pButton></button>
+      }
+      @if (userFormCtrl.get('id')!.value) {
+        <button (click)="cancelEditUser()" [disabled]="!userFormCtrl.valid"
+          [label]="'commons.actions.cancel_edit' | translate"
+          class="p-button-danger p-button-text"
+        pButton></button>
+        <button (click)="updateUser(userFormCtrl)"
+          [disabled]="!userFormCtrl.valid"
+          [icon]="'isax isax-user-edit'" [label]="'commons.actions.update_user' | translate"
+          class="p-button-secondary p-button-outlined"
+        pButton></button>
+      }
+
+      @if (!userFormCtrl.get('id')!.value) {
+        <button (click)="finishWizard()"
+          [disabled]="!users.length"
+          [label]="'onboarding.step_four.finish' | translate"
+        class="w-12rem p-button-secondary" pButton></button>
+      }
+    </div>
+  </form>
+
+</div>

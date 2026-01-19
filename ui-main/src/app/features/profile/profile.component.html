@@ -1,0 +1,83 @@
+<p-toast styleClass="w-12 md:w-30rem" position="top-center" [key]="'profile'"></p-toast>
+<div class="h-full flex flex-column">
+  <div class="surface-section flex flex-column border-round-lg md:p-5 h-full overflow-auto">
+    <p-tabView>
+      <p-tabPanel [header]="'profile.my_account' | translate">
+        <form [formGroup]="profileFormCtrl" class="formgrid grid p-input-filled">
+          <div class="col-12 md:col-6">
+            <h3 translate>settings.personal_info</h3>
+            <div class="p-fluid mb-4">
+              <label translate>commons.labels.last_name</label>
+              <input formControlName="lastName" pInputText type="text"/>
+            </div>
+            <div class="p-fluid mb-4">
+              <label translate>commons.labels.first_name</label>
+              <input formControlName="firstName" pInputText type="text"/>
+            </div>
+            <div class="p-fluid mb-4">
+              <label translate>commons.labels.email_address</label>
+              <input formControlName="email" pInputText type="text"/>
+            </div>
+            <div class="p-fluid mb-4">
+              <label translate>commons.labels.phone</label>
+              <input formControlName="phone" pInputText type="text"/>
+            </div>
+            <div class="p-fluid mb-4">
+              <label translate>commons.labels.language</label>
+              <p-dropdown [options]="languages" [placeholder]="'commons.labels.language' | translate"
+                appendTo="body" formControlName="language"
+              styleClass="w-full"></p-dropdown>
+            </div>
+
+            <div
+              class="flex flex-column align-items-center justify-content-center mb-4 h-8rem w-full border-1 border-primary-100  border-dashed">
+              @if (!isLoadingProfile) {
+                <div >
+                  @if (userProfile?.profileImage) {
+                    <p-avatar
+                      [image]="imagePath+userProfile?.profileImage"
+                      [shape]="'circle'"
+                      size="xlarge"
+                    styleClass="capitalize surface-300 mr-2"></p-avatar>
+                  }
+                  @if (!userProfile?.profileImage) {
+<p-avatar [label]="userProfile?.firstName?.at(0)+
+         '' +userProfile?.lastName?.at(0)" [shape]="'circle'" size="xlarge"
+                    styleClass="capitalize surface-300 mr-2"></p-avatar>
+                  }
+                </div>
+              }
+              @if (isLoadingProfile) {
+                <p-skeleton width="5rem" height="5rem"  borderRadius="5rem"></p-skeleton>
+              }
+              @if (!isLoadingProfile) {
+                <div class="flex align-items-center gap-2 text-primary">
+                  <i class="isax isax-camera"></i>
+                  @if (!userProfile?.profileImage) {
+                    <span (click)="fileInputRef.click()"
+                    class="underline cursor-pointer" translate>profile.add_profile_image</span>
+                  }
+                  @if (userProfile?.profileImage) {
+                    <span (click)="fileInputRef.click()"
+                    class="underline cursor-pointer" translate>profile.change_profile_image</span>
+                  }
+                </div>
+              }
+
+              <input #fileInputRef (change)="onFileSelected($event)" class="hidden"
+                type="file"/>
+              </div>
+            </div>
+            <div class="col-12">
+              <div class="flex justify-content-center md:justify-content-start align-items-center">
+                <button (click)="updateProfile(profileFormCtrl)" [disabled]="!profileFormCtrl.valid || isLoadingProfile"
+                  [label]="'commons.actions.save' | translate"
+                  class="p-button-secondary w-full md:w-10rem justify-content-center" pButton>
+                </button>
+              </div>
+            </div>
+          </form>
+        </p-tabPanel>
+      </p-tabView>
+    </div>
+  </div>

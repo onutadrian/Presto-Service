@@ -1,0 +1,299 @@
+<div class="h-full flex flex-column">
+  <div class="surface-section flex flex-column border-round-lg p-3 h-full overflow-auto">
+    @if (!currentSelectedWorkOrders.length) {
+      <div class="toolbox hidden md:flex align-items-center justify-content-between my-4">
+        <form [formGroup]="filtersFormCtrl" class="left-side flex flex-wrap align-items-center gap-3 p-input-filled">
+          <p-multiSelect (onChange)="onSelectUsers($event)"
+                         formControlName="team"
+                         [maxSelectedLabels]="5"
+                         styleClass="w-15rem"
+                         (onPanelHide)="onUsersPanelHide()"
+                         [options]="users"
+                         [placeholder]="'commons.placeholders.all_users' | translate"
+                         [showHeader]="false"></p-multiSelect>
+
+          <p-multiSelect (onChange)="onSelectCategories($event)"
+                         formControlName="category"
+                         [placeholder]="'commons.placeholders.all_departments' | translate"
+                         [showHeader]="false"
+                         styleClass="w-15rem"
+                         [options]="categories"
+                         appendTo="body"></p-multiSelect>
+
+          <div class="flex align-items-center flex-wrap mc-header-severity gap-3">
+            <span class="mr-2 font-bold add-colon" translate>commons.labels.severity</span>
+            <div class="flex align-items-center gap-2">
+              <button (click)="filterWorkOrderByPriority()"
+                      class="p-button-danger uppercase p-button-sm"
+                      [ngClass]="{'p-button-outlined': priority}" pButton translate>
+                commons.actions.all
+              </button>
+              <button (click)="filterWorkOrderByPriority(Priority.Urgent)"
+                      class="p-button-danger uppercase p-button-sm"
+                      [ngClass]="{'p-button-outlined': priority !== Priority.Urgent}" pButton translate>
+                commons.actions.urgent
+              </button>
+              <button (click)="filterWorkOrderByPriority(Priority.Normal)"
+                      class="p-button-info p-button-outlined uppercase p-button-sm"
+                      [ngClass]="{'p-button-outlined': priority !== Priority.Normal}"
+                      pButton translate>
+                commons.actions.normal
+              </button>
+            </div>
+          </div>
+          <p-button *ngIf="hasFilterValues()" [icon]="'isax isax-filter-remove text-lg'"
+                    [text]="true"
+                    [label]="'commons.actions.clear_filters' | translate"
+                    [outlined]="true"
+                    (onClick)="clearFilters()"
+                    size="small"></p-button>
+        </form>
+
+        <div class="right-side flex align-items-center gap-4 ">
+          <div class="hidden md:flex align-items-center gap-3">
+            <span class="font-bold" translate>commons.labels.view</span>
+            <i (click)="displayType = 'grid'"
+               [ngClass]="{'text-black-alpha-20': displayType !== 'grid'}"
+               class="isax isax-row-vertical cursor-pointer"></i>
+            <i (click)="displayType = 'table'"
+               [ngClass]="{'text-black-alpha-20': displayType !== 'table'}"
+               class="isax isax-category cursor-pointer"></i>
+          </div>
+          <p-button (click)="onNewWorkOrder()" [icon]="'isax isax-clipboard-text '" size="small"
+                    [label]="'commons.actions.new_order' | translate"
+                    styleClass="bg-menteno-brown-500"></p-button>
+        </div>
+      </div>
+    }
+
+    @if (currentSelectedWorkOrders.length) {
+      <div
+        class="hidden md:flex align-items-center justify-content-between w-full surface-200 pl-3 my-4">
+        <span
+          class="text-sm">{{ 'work-orders.selected_work_orders' | translate: {number: currentSelectedWorkOrders.length} }}</span>
+        <div class="flex align-items-center">
+          @if (markAsDoneAction) {
+            <button (click)="markAsDone(currentSelectedWorkOrders)"
+                    class="p-button-sm surface-200 hover:surface-400 text-900 gap-2 justify-content-center border-noround"
+                    pButton>
+              <span translate>commons.actions.mark_as_done</span>
+              <i class="isax isax-clipboard-tick"></i>
+            </button>
+          }
+          @if (changePriorityAction) {
+            <button (click)="changePriority(currentSelectedWorkOrders)"
+                    class="p-button-sm surface-200 hover:surface-400 text-900 gap-2 justify-content-center border-noround"
+                    pButton>
+              <span translate>commons.actions.change_priority</span>
+              <i class="isax isax-edit"></i>
+            </button>
+          }
+          @if (deleteAction) {
+            <button (click)="deleteWorkOrders(currentSelectedWorkOrders)"
+                    class="p-button-sm surface-200 hover:surface-400 text-900 gap-2 justify-content-center border-noround"
+                    pButton>
+              <span translate>commons.actions.delete</span>
+              <i class="isax isax-clipboard-close"></i>
+            </button>
+          }
+          <button (click)="currentSelectedWorkOrders = []"
+                  class="p-button-sm border-0 p-button-danger justify-content-center border-noround" pButton>
+            <span translate>commons.actions.cancel</span>
+          </button>
+        </div>
+      </div>
+    }
+
+
+    @if (displayType === 'grid') {
+      <div class="grid flex-grow-1 hidden md:flex">
+        <div class="col-12 md:col-3">
+          <div class="flex flex-column surface-100 h-full p-3">
+            <div class="flex align-items-center justify-content-between text-900 font-semibold mb-3  text-lg">
+              <span translate>commons.labels.resolved</span>
+              <i [pTooltip]="'commons.tooltips.resolved' | translate" [tooltipPosition]="'top'"
+                 class="pi pi-info-circle"></i>
+            </div>
+            @if (workOrders['woResolved'].items; as woResolved) {
+              <div (scroll)="onScroll($event, WorkOrderStatus.Resolved, 'woResolved')"
+                   class="flex flex-column flex-grow-1 overflow-x-auto pr-2 lane-max-height">
+                @for (woRes of woResolved; track woRes) {
+                  <app-work-order-card [workOrder]="woRes"></app-work-order-card>
+                }
+              </div>
+            }
+          </div>
+        </div>
+        <div class="col-12 md:col-3">
+          <div class="flex flex-column surface-100 h-full p-3">
+            <div class="flex align-items-center justify-content-between text-900 font-semibold mb-3  text-lg">
+              <span translate>commons.labels.in_progress</span>
+              <i [pTooltip]="'commons.tooltips.in_progress' | translate" [tooltipPosition]="'top'"
+                 class="pi pi-info-circle"></i>
+            </div>
+            @if (workOrders['woStarted'].items; as woStarted) {
+              <div (scroll)="onScroll($event, WorkOrderStatus.Started, 'woStarted')"
+                   class="flex flex-column flex-grow-1 overflow-x-auto pr-2 lane-max-height relative">
+                @for (woStart of woStarted; track woStart) {
+                  <app-work-order-card [workOrder]="woStart"></app-work-order-card>
+                }
+              </div>
+            }
+          </div>
+        </div>
+        <div class="col-12 md:col-3">
+          <div class="flex flex-column surface-100 h-full p-3">
+            <div class="flex align-items-center justify-content-between text-900 font-semibold mb-3  text-lg">
+              <span translate>commons.labels.late</span>
+              <i [pTooltip]="'commons.tooltips.late_wo' | translate" [tooltipPosition]="'top'"
+                 class="pi pi-info-circle"></i>
+            </div>
+            @if (workOrders['woLate'].items; as woLate) {
+              <div (scroll)="onScroll($event, WorkOrderStatus.Late, 'woLate')"
+                   class="flex flex-column flex-grow-1 overflow-x-auto pr-2 lane-max-height">
+                @for (woLate of woLate; track woLate) {
+                  <app-work-order-card [workOrder]="woLate"></app-work-order-card>
+                }
+              </div>
+            }
+          </div>
+        </div>
+        <div class="col-12 md:col-3">
+          <div class="flex flex-column surface-100 h-full p-3">
+            <div class="flex align-items-center justify-content-between text-900 font-semibold mb-3 text-lg">
+              <span translate>commons.labels.waiting</span>
+              <i [pTooltip]="'commons.tooltips.waiting_wo' | translate" [tooltipPosition]="'top'"
+                 class="pi pi-info-circle"></i>
+            </div>
+            @if (workOrders['woAssigned'].items; as woAssigned) {
+              <div (scroll)="onScroll($event, WorkOrderStatus.Assigned, 'woAssigned')"
+                   class="flex flex-column flex-grow-1 overflow-x-auto pr-2 lane-max-height">
+                @for (woAssigned of woAssigned; track woAssigned) {
+                  <app-work-order-card
+                    [workOrder]="woAssigned"></app-work-order-card>
+                }
+              </div>
+            }
+          </div>
+        </div>
+      </div>
+      <div class="flex flex-column flex md:hidden gap-3">
+        <div class="flex align-items-center gap-2">
+          <div class="w-full">
+            <p-button (click)="onNewWorkOrder()"
+                      [icon]="'isax isax-clipboard-text '"
+                      size="small"
+                      [label]="'commons.actions.new_order' | translate"
+                      styleClass="bg-menteno-brown-500 w-full"></p-button>
+          </div>
+
+          <p-button [outlined]="true"
+                    [size]="'small'"
+                    (onClick)="openFilters()"
+                    styleClass="flex align-items-center justify-content-center">
+            <i *ngIf="hasFilterValues()" class="isax isax-filter-tick text-lg" pBadge severity="danger"></i>
+            <i *ngIf="!hasFilterValues()" class="isax isax-filter text-lg"></i>
+
+          </p-button>
+
+
+        </div>
+        <p-tabView (onChange)="currentSelectedWorkOrders = []" [(activeIndex)]="tabActiveIndex"
+                   styleClass="work-orders-tabview">
+          @for (tab of tabPanels; track tab; let i = $index) {
+            <p-tabPanel [header]="tab.header">
+              @if (tabActiveIndex === i) {
+                @if (workOrders[tab.woKey].items; as workOrders) {
+                  <div (scroll)="onScroll($event, tab.status, tab.woKey)"
+                       class="flex flex-column flex-grow-1 overflow-x-auto pr-2 mobile-max-height">
+                    @for (wo of workOrders; track wo) {
+                      <app-work-order-card [workOrder]="wo"></app-work-order-card>
+                    }
+                  </div>
+                }
+              }
+            </p-tabPanel>
+          }
+        </p-tabView>
+      </div>
+
+    }
+    @if (displayType === 'table') {
+      <div class="flex-grow-1">
+        <p-tabView (onChange)="currentSelectedWorkOrders = []" [(activeIndex)]="tabActiveIndex"
+                   styleClass="pb-0">
+          @for (tab of tabPanels; track tab; let i = $index) {
+            <p-tabPanel [header]="tab.header">
+              @if (tabActiveIndex === i) {
+                <div class="table-max-height">
+                  <app-work-orders-table (onSelectWorkOrder)="onWorkOrderSelect($event)"
+                                         [refreshWorkOrders]="refreshWorkOrders"
+                                         [params]="filtersFormCtrl.value"
+                                         [selectedWorkOrders]="currentSelectedWorkOrders"
+                                         [showWorkTimeColumn]="tab.showWorkTimeColumn"
+                                         [workOrdersStatus]="tab.status"></app-work-orders-table>
+                </div>
+              }
+            </p-tabPanel>
+          }
+        </p-tabView>
+      </div>
+    }
+  </div>
+</div>
+<p-confirmDialog [style]="{width: '30vw'}"></p-confirmDialog>
+<p-sidebar [(visible)]="displayFilters"
+           [dismissible]=true
+           [showCloseIcon]=true
+           position='right'
+           styleClass="w-10 md:w-4">
+  <ng-template pTemplate="content">
+    <form [formGroup]="filtersFormCtrl" class="flex flex-column w-full gap-5 px-2 p-input-filled">
+      <p-multiSelect (onChange)="onSelectUsers($event)"
+                     formControlName="team"
+                     [maxSelectedLabels]="5"
+                     styleClass="w-full"
+                     [options]="users"
+                     [placeholder]="'commons.placeholders.all_users' | translate"
+                     [showHeader]="false"></p-multiSelect>
+
+      <p-multiSelect (onChange)="onSelectCategories($event)"
+                     formControlName="category"
+                     styleClass="w-full"
+                     [placeholder]="'commons.placeholders.all_departments' | translate"
+                     [showHeader]="false"
+                     [options]="categories"
+                     appendTo="body"></p-multiSelect>
+
+      <div class="flex align-items-center flex-wrap mc-header-severity gap-3">
+        <span class="mr-2 font-bold add-colon" translate>commons.labels.severity</span>
+        <div class="flex align-items-center gap-2">
+          <button (click)="filterWorkOrderByPriority()"
+                  class="p-button-danger uppercase p-button-sm"
+                  [ngClass]="{'p-button-outlined': priority}" pButton translate>
+            commons.actions.all
+          </button>
+          <button (click)="filterWorkOrderByPriority(Priority.Urgent)"
+                  class="p-button-danger uppercase p-button-sm"
+                  [ngClass]="{'p-button-outlined': priority !== Priority.Urgent}" pButton translate>
+            commons.actions.urgent
+          </button>
+          <button (click)="filterWorkOrderByPriority(Priority.Normal)"
+                  class="p-button-info p-button-outlined uppercase p-button-sm"
+                  [ngClass]="{'p-button-outlined': priority !== Priority.Normal}"
+                  pButton translate>
+            commons.actions.normal
+          </button>
+        </div>
+      </div>
+
+      <p-button [icon]="'isax isax-filter-remove text-lg'"
+                [text]="true"
+                [label]="'commons.actions.clear_filters' | translate"
+                [outlined]="true"
+                styleClass="w-full"
+                (onClick)="clearFilters()"
+                size="small"></p-button>
+    </form>
+  </ng-template>
+</p-sidebar>

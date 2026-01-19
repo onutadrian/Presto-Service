@@ -1,0 +1,29 @@
+dev.menteno.com {
+    tls devops@dev.menteno.com
+
+    # Handle OPTIONS requests globally
+    @options {
+        method OPTIONS
+    }
+
+
+    # Headers for CORS
+    header {
+        Access-Control-Allow-Origin *
+        Access-Control-Allow-Credentials true
+        Access-Control-Allow-Methods *
+        Access-Control-Allow-Headers *
+        defer
+    }
+    respond @options 204
+
+
+    handle_path /public/images* {
+        root * /public/images
+        file_server
+    }
+
+    reverse_proxy  /core* menteno-core:8080
+    reverse_proxy menteno-ui:80
+
+}

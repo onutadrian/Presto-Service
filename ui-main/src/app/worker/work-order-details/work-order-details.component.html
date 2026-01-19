@@ -1,0 +1,155 @@
+<div class="flex flex-column w-full bg-gray-300">
+  <div class="flex h-4rem justify-content-between align-items-center px-3">
+    <p-button (onClick)="backToDashboard()" [icon]="'isax isax-arrow-left text-2xl'" [text]="true"
+    styleClass="h-2rem w-2rem"></p-button>
+    <p-button (onClick)="menu.toggle($event)" [icon]="'isax isax-more text-2xl'" [text]="true"
+    styleClass="h-2rem w-2rem"></p-button>
+  </div>
+  <div class="flex flex-column w-full px-3">
+    <p-tag [severity]="workOrderDetails?.priority === priority.Urgent ? 'danger' : 'info'"
+    [value]="workOrderDetails?.priority"></p-tag>
+    <h1 class="my-2 font-normal text-6xl
+  mtn-details-title mtn-worker-title">{{ workOrderDetails?.description }}</h1>
+  </div>
+
+  <div class="flex align-items-center gap-2 font-medium location-container px-3 pb-3">
+    <span>{{ workOrderDetails?.createdDate | date: 'HH:mm' }}</span>
+    <div class="flex gap-1 align-items-center">
+      <i class="pi pi-circle-fill text-primary-500"></i>
+      <span>{{ workOrderDetails?.locationName }}</span>
+    </div>
+    <div class="flex gap-1 align-items-center">
+      <i class="pi pi-circle-fill text-primary-500"></i>
+      <span>{{ workOrderDetails?.room?.floor?.name }}</span>
+    </div>
+    <div class="flex gap-1 align-items-center">
+      <i class="pi pi-circle-fill text-primary-500"></i>
+      <span>Camera {{ workOrderDetails?.room?.name }}</span>
+    </div>
+  </div>
+</div>
+<div class="flex flex-column justify-content-between flex-grow-1 p-3 pt-2 pb-5">
+  <div class="flex flex-column">
+    <h2 class="text-primary font-medium mb-0" translate>commons.labels.problem_description</h2>
+    <p>{{ workOrderDetails?.description }}</p>
+  </div>
+  @if (thumbnails.length) {
+    <p-carousel [numScroll]="1" [numVisible]="1" [showIndicators]=true [showNavigators]="true"
+      [value]="thumbnails">
+      <ng-template let-photo pTemplate="item">
+        <div class="flex align-items-center justify-content-center">
+          <img (click)="onImageClick(photo)" [alt]="photo.name" class="cursor-pointer max-w-full h-auto" loading="lazy"
+            src="{{photo.url}}"/>
+          </div>
+        </ng-template>
+      </p-carousel>
+    }
+    @if (thumbnails.length) {
+      <p-galleria
+        [(activeIndex)]="activeIndex"
+        [(visible)]="displayCustom"
+        [circular]="true"
+        [fullScreen]="true"
+        [numVisible]="7"
+        [showIndicatorsOnItem]="true"
+        [showItemNavigators]="true"
+        [showThumbnails]="false"
+        [value]="images">
+        <ng-template let-item pTemplate="item">
+          <img [src]="item.url" class="w-full" alt=""/>
+        </ng-template>
+      </p-galleria>
+    }
+    @if (!thumbnails.length) {
+      <app-no-data-card
+        [description]="'commons.labels.photos' | translate"
+      [title]="'commons.labels.no_photo' | translate"></app-no-data-card>
+    }
+
+    @if (workOrderDetails?.status === WorkOrderStatus.Started || workOrderDetails?.status === WorkOrderStatus.Resolved) {
+      <div
+        class="flex flex-column gap-4">
+        <h2 class="text-primary font-normal mb-0" translate>commons.labels.comments</h2>
+        <div class="flex align-items-start gap-2">
+          @if (userProfile?.profileImage) {
+            <p-avatar
+              [image]='imagePath+userProfile!.profileImage'
+              [shape]="'circle'"
+              size="large"
+            styleClass="capitalize surface-300 mr-2"></p-avatar>
+          }
+          @if (!userProfile?.profileImage) {
+<p-avatar [label]="userProfile?.firstName!.at(0)+
+         '' +userProfile?.lastName!.at(0)" [shape]="'circle'" size="large"
+            styleClass="capitalize surface-300 mr-2"></p-avatar>
+          }
+          @if (workOrderDetails?.status === WorkOrderStatus.Resolved) {
+            <div class="flex flex-column w-full py-2">
+              <div class="flex align-items-center justify-content-between">
+                <span class="font-bold">{{ workOrderDetails?.lastModifiedBy }}</span>
+                <span class="text-black-alpha-40">{{ workOrderDetails?.lastModified | date: 'dd MMM HH:mm' }}</span>
+              </div>
+              <p>{{ workOrderDetails?.comment }}</p>
+            </div>
+          }
+          @if (workOrderDetails?.status !== WorkOrderStatus.Resolved) {
+            <div class="flex flex-column w-full py-2 mb-4">
+              <div class="p-fluid ">
+                <label class="mb-2 font-bold">{{ userProfile?.firstName }}</label>
+                <textarea [(ngModel)]="comment"
+                  [autoResize]="true"
+                  class="bg-transparent" cols="30"
+                  pInputTextarea
+                rows="4"></textarea>
+              </div>
+            </div>
+          }
+        </div>
+      </div>
+    }
+    @if (workOrderDetails?.status === WorkOrderStatus.Resolved) {
+      <div
+        class="flex flex-column align-items-center justify-content-center">
+        <div class="flex align-items-center text-green-500 text-lg gap-2">
+          <i class="isax isax-clipboard-tick"></i>
+          <span translate>commons.labels.finished_order</span>
+        </div>
+        <div class="flex align-items-center gap-2 text-black-alpha-50">
+          <span class="capitalize">{{ workOrderDetails?.lastModified | date: 'dd MMM yyyy' }}</span>
+          |
+          <span>{{ workOrderDetails?.lastModified | date: 'HH:mm' }}</span>
+        </div>
+      </div>
+    }
+
+    @if (workOrderDetails?.status !== WorkOrderStatus.Resolved) {
+      <div
+        class="flex  align-items-center w-full">
+        <div (mouseleave)="onDragEnd()" (mouseup)="onDragEnd()" (touchend)="onDragEnd()" class="slider-container">
+          <div
+        [ngClass]="{
+        'border-primary-500': workOrderDetails?.status !== WorkOrderStatus.Started,
+         'border-red-300': workOrderDetails?.status === WorkOrderStatus.Started
+         }"
+            class="flex align-items-center justify-content-end border-1 bg-white w-full h-full relative border-round-xl px-5">
+            <button (mousedown)="onDragStart($event)"
+              (mousemove)="onDrag($event)"
+              (touchmove)="onDrag($event)"
+              (touchstart)="onDragStart($event)"
+              [icon]="'isax isax-arrow-right text-xl'"
+              [ngClass]="{'bg-red-300': workOrderDetails?.status === WorkOrderStatus.Started}"
+              [style.left]="buttonPosition + 'px'"
+              class="absolute h-4rem w-5rem border-round-xl"
+            pButton></button>
+            @if (workOrderDetails?.status !== WorkOrderStatus.Started) {
+              <span class="p-text-secondary">Gliseaza pentru a incepe lucrarea</span>
+            }
+            @if (workOrderDetails?.status === WorkOrderStatus.Started) {
+              <span class="p-text-secondary">Gliseaza pentru a finaliza lucrarea</span>
+            }
+          </div>
+        </div>
+      </div>
+    }
+  </div>
+  <p-tieredMenu #menu [model]="menuItems" [popup]="true" appendTo="body"></p-tieredMenu>

@@ -1,0 +1,92 @@
+<p-toast styleClass="w-12 md:w-30rem" position="top-center" [key]="'acc-confirmation'"></p-toast>
+<div class="flex flex-column h-screen bg-white overflow-auto">
+  <div class="flex justify-content-around align-items-center p-2 border-bottom-1 border-gray-300">
+    <a href="/">
+      <img [alt]="'title'| translate" [src]="'/assets/img/logo_vertical.svg'">
+    </a>
+    <p-dropdown [options]="languages"
+      [(ngModel)]="selectedLanguage"
+      (onChange)="changeLanguage($event)"
+      [placeholder]="'commons.labels.language' | translate"
+      appendTo="body"
+    styleClass="w-full border-none font-bold"></p-dropdown>
+  </div>
+  <div class="flex flex-column align-items-center justify-content-center flex-grow-1">
+    <div [ngClass]="{'w-12 md:w-6':!accountCreated , 'w-12 md:w-3': accountCreated}" class="flex flex-column  align-items-center">
+      @if (!accountCreated) {
+        <div class="flex flex-column text-center">
+          <h1 class="md:m-0" translate>account_confirmation.title</h1>
+          <p class="m-0 text-center p-text-secondary" translate>account_confirmation.description</p>
+        </div>
+        <form [formGroup]="accountDetailsFormCtrl" class="formgrid grid w-full my-5 md:my-7">
+          <div class="col-12 md:col-6 field">
+            <label class="block text-black-alpha-50 " translate>account_confirmation.last_name</label>
+            <input class="w-full" formControlName="lastName" pInputText type="text"/>
+          </div>
+          <div class="col-12 md:col-6 field">
+            <label class="block text-black-alpha-50 " translate>account_confirmation.first_name</label>
+            <input class="w-full" formControlName="firstName" pInputText type="text"/>
+          </div>
+          <div class="col-12 md:col-6 field">
+            <label class="block text-black-alpha-50 " translate>account_confirmation.email</label>
+            <input class="w-full" formControlName="email" pInputText type="text"/>
+          </div>
+          <div class="col-12 md:col-6 field">
+            <label class="block text-black-alpha-50 " translate>account_confirmation.phone_number</label>
+            <input class="w-full" formControlName="phone" pInputText type="text"/>
+          </div>
+          <div class="col-12 md:col-6 field">
+            <label class="block text-black-alpha-50 " translate>account_confirmation.password</label>
+            <p-password [feedback]="true" [toggleMask]="true" class="w-full" formControlName="password"
+              [promptLabel]="'password_rules.placeholder' | translate"
+              [weakLabel]="'password_rules.weak' | translate"
+              [mediumLabel]="'password_rules.medium' | translate"
+              [strongLabel]="'password_rules.strong' | translate"
+              id="password" styleClass="p-password p-component p-input-icon-right w-full">
+              <ng-template pTemplate="footer">
+                <app-password-rules [passwordConfirmation]="passwordConfirmation.value"
+                                    [password]="password.value"
+                ></app-password-rules>
+              </ng-template>
+            </p-password>
+          </div>
+          <div class="col-12 md:col-6 field">
+            <label class="block text-black-alpha-50 " translate>account_confirmation.confirm_password</label>
+            <p-password [feedback]="true" [toggleMask]="true" class="w-full" formControlName="passwordConfirmation"
+              [promptLabel]="'password_rules.placeholder' | translate"
+              [weakLabel]="'password_rules.weak' | translate"
+              [mediumLabel]="'password_rules.medium' | translate"
+              [strongLabel]="'password_rules.strong' | translate"
+              id="confirmPassword" styleClass="p-password p-component p-input-icon-right w-full">
+              <ng-template pTemplate="footer">
+                <app-password-rules [passwordConfirmation]="passwordConfirmation.value"
+                                    [password]="password.value"
+                                    [showMatch]="true"
+                ></app-password-rules>
+              </ng-template>
+            </p-password>
+          </div>
+        </form>
+        <button (click)="completeUserRegistration(accountDetailsFormCtrl)" [disabled]="!accountDetailsFormCtrl.valid"
+          [label]="'account_confirmation.create_account' | translate"
+          [loadingIcon]="'pi pi-spin pi-spinner'"
+          [loading]="loadingAccountCreation"
+        pButton></button>
+        <p class="text-center" translate>
+          account_confirmation.hint_msg.hint_1
+          <span class="font-bold" translate>account_confirmation.create_account</span>
+          <span translate>account_confirmation.hint_msg.hint_2</span>
+          <a href="/" translate>account_confirmation.hint_msg.terms_and_conditions</a>
+        </p>
+      }
+      @if (accountCreated) {
+        <h1 class="md:m-0" translate>account_confirmation.success_title</h1>
+        <p class="text-center p-text-secondary" translate>account_confirmation.success_description</p>
+        <button (click)="accessAccount()" [label]="'account_confirmation.access_account' | translate" pButton></button>
+      }
+    </div>
+  </div>
+  <div class="flex justify-content-center p-5 border-top-1 border-gray-400">
+    <span [innerHTML]="'footer.copyright' | translate: {date: currentDate}"></span>
+  </div>
+</div>

@@ -1,0 +1,43 @@
+---
+container_name: gitlab-ci-runner-production
+# path on docker host where to mount the image's /etc/gitlab-runner volume
+data_volume: /srv/gitlab-runner
+
+# the name of the runner as displayed in gitlab server
+runner_name: "docker-java-builds-production"
+
+# the URL of the CI server (GitLab)
+gitlab_url: https://gitlab.com/
+
+# registration token provided by the gitlab server
+registration_token: "GR1348941bXsR1Y6jqzFSo9o8JBfg"
+
+# the tag of the GitLab runner docker image to be run, see https://hub.docker.com/r/gitlab/gitlab-runner/tags/
+image_tag: latest
+
+# limits how many jobs globally can be run concurrently. The most upper limit of jobs using all defined runners. 0 does not mean unlimited
+concurrent: 1
+
+# limit how many jobs can be handled concurrently by this token. 0 simply means don't limit
+limit: 0
+
+# limit number of concurrent requests for new jobs from GitLab
+request_concurrency: 1
+
+# comma seperated list of tags used by gitlab-ci jobs to select an appropriate runnner
+runner_tags: docker-java-builds-production
+
+# by default the runner shall not be triggered to run untagged jobs
+run_untagged: false
+
+# by default the runner shall not be locked to a particular project
+locked_to_project: false
+
+# the default docker image to use when not specified in .gitlab-ci.yml
+default_image: ubuntu:latest
+
+# whether existing runners should be first unregistered from any gitlab instance/project
+unregister_all: true
+
+# expose Prometheus metrics on the listen address and the /metrics path. Setting an empty string or leaving default value will disable the /metrics endpoint. See https://docs.gitlab.com/runner/monitoring/
+metrics_listen_address: ""

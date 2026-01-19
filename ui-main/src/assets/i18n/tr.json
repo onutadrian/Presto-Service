@@ -1,0 +1,758 @@
+{
+  "title": "Menteno",
+  "login": {
+    "title": "Giriş",
+    "description": "Lütfen giriş bilgilerinizi kullanın.",
+    "email": "E-posta Adresi",
+    "password": "Şifre",
+    "forgot_pwd": "Şifremi Unuttum",
+    "access_account": "Hesaba Eriş",
+    "toast": {
+      "invalid_credentials": {
+        "summary": "Giriş başarısız",
+        "detail": "Girilen kimlik bilgileri geçerli değil. Lütfen girilen bilgileri kontrol edin ve tekrar deneyin."
+      }
+    },
+    "links": {
+      "terms": "Şartlar ve Koşullar",
+      "privacy": "Gizlilik",
+      "help": "Yardım"
+    }
+  },
+  "recovery": {
+    "title_reset": "Şifreyi Sıfırla",
+    "title_set": "Şifre Belirle",
+    "description_reset": "Hesabınızla ilişkili e-posta adresini girin.",
+    "description_set": "Yeni şifrenizi girin.",
+    "reset_password": "Şifreyi Sıfırla",
+    "set_password": "Şifre Belirle",
+    "toast": {
+      "forgot_password": {
+        "summary": "Şifre Sıfırlama Talebi Gönderildi",
+        "detail": "Şifrenizi sıfırlamak için bir bağlantı e-posta adresinize gönderildi. Lütfen gelen kutunuzu kontrol edin ve yeni bir şifre oluşturmak için talimatları izleyin. Bağlantı 24 saat içinde sona erecektir."
+      },
+      "reset_password": {
+        "summary": "Şifre Başarıyla Sıfırlandı",
+        "detail": "Şifreniz başarıyla güncellendi. Artık yeni şifrenizle giriş yapabilirsiniz."
+      }
+    }
+  },
+  "onboarding": {
+    "step_one": {
+      "title": "Hoş Geldiniz",
+      "description": "Hesabınızı kurmak için hala birkaç detaya ihtiyacımız var."
+    },
+    "step_two": {
+      "title": "Kategorileri tanımlayın.",
+      "description": "Hesabınızı kurmak için hala birkaç detaya ihtiyacımız var.",
+      "add_category": "Kategori ekle...",
+      "category_examples": "Örn: Elektrik, Marangozluk, Temizlik, Sıhhi Tesisat."
+    },
+    "step_three": {
+      "title": "Birimim",
+      "description": "Hesabınızı kurmak için hala birkaç detaya ihtiyacımız var.",
+      "unit_name": "Birim Adı",
+      "hotel_logo": "Otel Logosu",
+      "chose_other_file": "Başka bir dosya seç",
+      "add_floor": "Kat ekle",
+      "save_property_and_continue": "Mülkü kaydet ve devam et"
+    },
+    "step_four": {
+      "title": "Ekip",
+      "description": "Hesabınızı kurmak için hala birkaç detaya ihtiyacımız var.",
+      "added_users": "{{number}} kullanıcı eklediniz.",
+      "no_users_placeholder": "Kullanıcı eklenmedi.",
+      "finish": "Bitir"
+    },
+    "step_five": {
+      "title": "Tebrikler, her şey hazır!",
+      "description": "Oteli oluşturduk, iş kategorilerini ve teknisyenleri tanımladık. Ekibiniz kayıt e-postaları alacak ve her üyeyi bilgilendireceğiz.",
+      "explore_menteno": "Menteno'yu Keşfet"
+    }
+  },
+  "account_confirmation": {
+    "title": "Hesap Detayları",
+    "success_title": "Tebrikler! Hesap oluşturuldu",
+    "description": "Öncelikle, bazı kimlik bilgilerine ihtiyacımız var.",
+    "success_description": "Menteno, otel konaklama endüstrisi için özel olarak tasarlanmış, sorunsuz sorun takibi ve yönetim hizmetleri sunan kapsamlı bir çözümdür. Menteno kapsamlı bir çözümdür",
+    "first_name": "Ad",
+    "last_name": "Soyad",
+    "email": "E-posta Adresi",
+    "password": "Şifre",
+    "confirm_password": "Şifreyi Onayla",
+    "phone_number": "Telefon Numarası",
+    "create_account": "Hesap Oluştur",
+    "access_account": "Hesaba Eriş",
+    "hint_msg": {
+      "hint_1": "Tıklayarak",
+      "hint_2": " düğmesine, kabul etmiş olursunuz ",
+      "terms_and_conditions": "Şartlar ve Koşullar"
+    }
+  },
+  "guest": {
+    "title": "Bugün size nasıl yardımcı olabiliriz?",
+    "subtitle": "Ekstra bir yastığa mı ihtiyacınız var yoksa bir sorunla mı karşılaştınız?",
+    "success": {
+      "title": "Başarılı!",
+      "description": "Talebiniz başarıyla gönderildi. En kısa sürede çözülecektir."
+    },
+    "placeholder": {
+      "problem_description": "Lütfen talebinizi veya karşılaştığınız sorunu burada açıklayın..."
+    },
+    "loading": {
+      "title": "Teknisyenle iletişime geçiliyor..."
+    }
+  },
+  "work-order": {
+    "new_work_order": {
+      "title": "Yeni İş Emri Oluştur"
+    },
+    "placeholder": {
+      "automatically_assignation": "Otomatik Ata",
+      "search_team_member": "İsme göre üye ara..."
+    },
+    "labels": {
+      "team": "Ekip",
+      "category": "Kategori"
+    },
+    "toaster": {
+      "team_member_err": {
+        "summary": "Hata",
+        "detail": "{{member}} zaten ekibe eklenmiş."
+      },
+      "file_upload_err": {
+        "summary": "Hata",
+        "detail": "Dosyaların toplam boyutu 10MB'ı aşıyor."
+      },
+      "wo_updated": {
+        "summary": "Başarılı",
+        "detail": "İş emri güncellemesi başarıyla tamamlandı."
+      },
+      "wo_delete": {
+        "summary": "Başarılı",
+        "detail": "İş emri başarıyla silindi."
+      }
+    },
+    "dialog": {
+      "delete_work_order": {
+        "header": "İş Emri Silme Onayı",
+        "message": "Bu iş emrini silmek istediğinizden emin misiniz?"
+      }
+    }
+  },
+  "dashboard": {
+    "title": "Gösterge Paneli",
+    "sub_title_1": "İstatistikler",
+    "sub_title_2": "Özet",
+    "qr_warning_message": " Lütfen belirlenmiş odalarınız için QR kodlarını yazdırın. Bu QR kodları kolay erişim ve tanımlama sağlayacaktır. Bunu daha sonra yapmak isterseniz, bunları şurada da bulabilirsiniz: "
+  },
+  "work-orders": {
+    "title": "İş Emirleri",
+    "no_data": "Şu anda mevcut iş emri bulunmamaktadır.",
+    "selected_work_orders": "{{number}} iş emri seçildi",
+    "dialog": {
+      "change_priority_title": "İş Emri Önceliklerini Değiştir",
+      "delete_header": "Silme Onayı",
+      "delete_message": "Seçili emirleri silmek istediğinizden emin misiniz?",
+      "mark_finished_header": "Tamamlandı Olarak İşaretlemeyi Onayla",
+      "mark_finished_message": "Seçili emirleri tamamlandı olarak işaretlemek istediğinizden emin misiniz?",
+      "change_priority_header": "Öncelik Değişikliğini Onayla",
+      "change_priority_message": "Seçili emirlerin önceliğini değiştirmek istediğinizden emin misiniz?"
+    }
+  },
+  "calendar": {
+    "title": "Takvim",
+    "labels": {
+      "works": "İşler"
+    }
+  },
+  "users": {
+    "title": "Kullanıcılar",
+    "thead": {
+      "user": "Kullanıcı",
+      "status": "Durum",
+      "phone": "Telefon",
+      "email": "E-posta",
+      "productivity": "Verimlilik"
+    },
+    "table": {
+      "no_data": "Kullanıcı bulunmamaktadır."
+    },
+    "labels": {
+      "selected_users": "seçili kullanıcı"
+    },
+    "add_user": "Kullanıcı Ekle",
+    "dialog": {
+      "delete_header": "Silme Onayı",
+      "delete_msg": "Bu kullanıcıyı silmek istiyor musunuz?",
+      "delete_msg_multiple": "Bu kullanıcıları silmek istediğinizden emin misiniz?",
+      "confirm_summary": "Onay",
+      "confirm_detail": "Kullanıcı başarıyla silindi.",
+      "confirm_detail_multiple": "Kullanıcılar başarıyla silindi.",
+      "edit_detail": "Kullanıcı başarıyla güncellendi",
+      "add_detail": "Kullanıcı başarıyla eklendi",
+      "cancel_summary": "İptal Edildi",
+      "cancel_detail": "İptal ettiniz.",
+      "reject_summary": "Reddedildi",
+      "reject_detail": "Reddettiniz."
+    },
+    "availability": {
+      "labels": {
+        "tomorrow": "Yarın",
+        "select_period": "Dönem seçin",
+        "chose_period": "İstediğiniz dönemi seçin:",
+        "period": "Dönem",
+        "unavailable": "Müsait Değil"
+      }
+    },
+    "work_order_details": {
+      "work_order_statistics": "İş Emri İstatistikleri",
+      "productivity": "Verimlilik",
+      "status": {
+        "solved": "Çözüldü",
+        "waiting": "Bekliyor"
+      },
+      "state": {
+        "pickups": "Teslim Alınanlar",
+        "urgent": "Acil",
+        "normal": "Normal"
+      }
+    }
+  },
+  "reports": {
+    "title": "Raporlar",
+    "title_1": "Özelleştirilmiş raporlarla karar verme sürecini iyileştirin.",
+    "title_2": "Filtreler",
+    "description": "Sezgisel filtreleme seçeneklerimizle, benzersiz tercihlerinize uyan ve karar verme sürecinizi kolaylaştıran özelleştirilmiş raporlar kolayca oluşturabilirsiniz.",
+    "description_2": "İstediğiniz raporu oluşturmak için lütfen sağdaki filtreleri kullanın.",
+    "labels": {
+      "users": "Kullanıcı(lar)",
+      "departments": "Departman(lar)",
+      "calendar": "Takvim"
+    },
+    "placeholders": {
+      "chose_users": "Kullanıcıları seçin",
+      "chose_department": "Departman seçin",
+      "all_users": "Tüm kullanıcılar",
+      "all_departments": "Tüm departmanlar",
+      "chose_date": "Bir tarih veya tarih aralığı seçin"
+    },
+    "action": {
+      "generate_report": "Rapor Oluştur"
+    },
+    "toast": {
+      "error": {
+        "summary": "Hata",
+        "detail": "Rapor oluşturulamadı; lütfen yönetici ile iletişime geçin."
+      },
+      "success": {
+        "summary": "Başarılı",
+        "detail": "Rapor başarıyla oluşturuldu."
+      }
+    }
+  },
+  "settings": {
+    "title": "Ayarlar",
+    "tabs": {
+      "my_account": "Hesabım",
+      "properties_qr": "Mülkler ve QR",
+      "lang_translations": "Diller ve çeviriler"
+    },
+    "personal_info": "Kişisel Bilgiler",
+    "company_info": "Şirket Bilgileri",
+    "global_categories": "Genel Kategoriler",
+    "languages": "Diller",
+    "category_translation": "Kategori çevirisi",
+    "location_info": "Konum bilgisi",
+    "properties": "Mülkler",
+    "qr_codes": "QR Kodları",
+    "translation_subtitle": "Misafir karşılama sayfası için diller ve çeviriler",
+    "qr_dialog": {
+      "title": "QR Kodlarını Yazdır",
+      "description": "Bir veya daha fazla QR kodu yazdırabilirsiniz. Aşağıya aralığı girin. Yalnızca bir QR kodu yazdırmak istiyorsanız, aralığa aynı oda numarasını girin.",
+      "print": "QR Kodlarını İndir",
+      "from": "Başlangıç",
+      "to": "Bitiş"
+    },
+    "file_name_QR": "QR Kodları_{{roomStartNumber}}-{{roomEndNumber}}-{{date}}",
+    "toast": {
+      "qr_error": {
+        "summary": "Hata",
+        "detail": "QR kodları oluşturulamadı; lütfen yönetici ile iletişime geçin."
+      },
+      "loc_success": {
+        "summary": "Başarılı",
+        "detail": "Konum adı başarıyla güncellendi."
+      },
+      "qr_success": {
+        "summary": "Başarılı",
+        "detail": "QR kodları başarıyla oluşturuldu."
+      },
+      "cat_success": {
+        "summary": "Başarılı",
+        "detail": "Kategori başarıyla güncellendi."
+      },
+      "cat_translated_success": {
+        "summary": "Başarılı",
+        "detail": "Kategoriler başarıyla güncellendi."
+      },
+      "cat_error": {
+        "summary": "Hata",
+        "detail": "Kategori güncellenemedi."
+      }
+    }
+  },
+  "admin": {
+    "title": "Müşteri Yönetimi",
+    "hotel_chain": "Otel Zinciri",
+    "personal_info": "Kişisel Bilgiler",
+    "placeholders": {
+      "hotel_name": "Otel Adı",
+      "allowed_location_number": "İzin Verilen Konum Sayısı",
+      "allowed_rooms_number": "İzin Verilen Oda Sayısı",
+      "select_language": "Dil Seçin"
+    },
+    "thead": {
+      "client": "Müşteri",
+      "locations": "Konumlar",
+      "rooms": "Odalar",
+      "last_name": "Soyad",
+      "first_name": "Ad",
+      "email": "E-posta",
+      "initial_password": "İlk Şifre",
+      "demo_account": "Demo Hesabı",
+      "language": "Dil",
+      "actions": "İşlemler"
+    },
+    "toast": {
+      "add_edit": {
+        "summary": "Başarılı",
+        "add_detail": "Müşteri başarıyla eklendi.",
+        "update_detail": "Müşteri başarıyla güncellendi."
+      },
+      "toggle": {
+        "summary": "Başarılı",
+        "enabled": "Müşteri başarıyla etkinleştirildi.",
+        "disable": "Müşteri başarıyla devre dışı bırakıldı."
+      }
+    },
+    "dialog": {
+      "activate_client": {
+        "header": "Müşteri Etkinleştirme Onayı",
+        "message": "Bu müşteriyi etkinleştirmek istediğinizden emin misiniz?"
+      },
+      "deactivate_client": {
+        "header": "Müşteri Devre Dışı Bırakma Onayı",
+        "message": "Bu müşterinin sözleşmesini devre dışı bırakmak istediğinizden emin misiniz?"
+      }
+    },
+    "no_data": "Mevcut müşteri bulunmamaktadır"
+  },
+  "profile": {
+    "title": "Profiliniz",
+    "my_account": "Hesabım",
+    "personal_info": "Kişisel Bilgiler",
+    "add_profile_image": "Profil Resmi Ekle",
+    "change_profile_image": "Profil Resmini Değiştir",
+    "toast": {
+      "profile_updated": "Profiliniz başarıyla güncellendi.",
+      "file_size_warning": "Dosya boyutu 10MB sınırını aşıyor.",
+      "image_not_set": "Resim düzgün şekilde ayarlanamadı. Lütfen tekrar deneyin.",
+      "image_changed": "Profil resminiz başarıyla güncellendi."
+    }
+  },
+  "worker": {
+    "title": {
+      "today": "Bugün ",
+      "works": "{{size}} yeni",
+      "end": "emriniz var. İyi şanslar!"
+    }
+  },
+  "footer": {
+    "copyright": "&copy; {{date}} Menteno. Tüm hakları saklıdır."
+  },
+  "password_rules": {
+    "mandatory_characters": "Şifre en az bir büyük ve bir küçük harf içermelidir",
+    "medium": "Güç: orta",
+    "password_length": "Şifre en az 8 karakter uzunluğunda olmalıdır",
+    "passwords_match": "Şifre, onay şifresi ile eşleşmelidir",
+    "placeholder": "Bir şifre girin",
+    "special_chars": "Şifre en az bir rakam ve bir özel karakter içermelidir: & ! ? \\' $ % : + - < = # . @ ; > /",
+    "strong": "Güç: güçlü",
+    "title": "Şifre belirleme kuralları",
+    "weak": "Güç: zayıf"
+  },
+  "commons": {
+    "toast": {
+      "category_not_removable": "Silmeye çalıştığınız kategori kullanımda.",
+      "category_not_disabled": "Devre dışı bırakmak istediğiniz kategori kullanılır."
+    },
+    "actions": {
+      "all": "Tümü",
+      "assign": "Ata",
+      "apply_filters": "Filtreleri Uygula",
+      "urgent": "Acil",
+      "normal": "Normal",
+      "new_order": "Yeni İş Emri",
+      "create": "Oluştur",
+      "download_qr": "QR'ları İndir",
+      "add_location_category": "Konum ve Kategori Ekle",
+      "add_user": "Kullanıcı Ekle",
+      "add_colleague": "Meslektaş Ekle",
+      "add_client": "Müşteri Ekle",
+      "add_floor": "Kat Ekle",
+      "add_comment": "Yorum Ekle",
+      "update_user": "Kullanıcıyı Güncelle",
+      "update_client": "Müşteriyi Güncelle",
+      "cancel_edit": "Düzenlemeyi İptal Et",
+      "cancel": "İptal",
+      "change_priority": "Önceliği Değiştir",
+      "change_category": "Kategoriyi Değiştir",
+      "clear_filters": "Filtreleri Temizle",
+      "edit": "Düzenle",
+      "set_unavailability": "Müsait Olmama Durumunu Ayarla",
+      "print_qr": "QR Kodlarını Yazdır",
+      "delete": "Sil",
+      "save": "Kaydet",
+      "send": "Gönder",
+      "close": "Kapat",
+      "mark_as_done": "Tamamlandı Olarak İşaretle"
+    },
+    "labels": {
+      "24h": "24 saat",
+      "activity": "Aktivite",
+      "activate": "Müşteriyi Etkinleştir",
+      "deactivate": "Müşteriyi Devre Dışı Bırak",
+      "actions": "İşlemler",
+      "add": "Ekle",
+      "add_images": "Resim Ekle",
+      "ant": "önceki.",
+      "average_time": "Önem Derecesine Göre Ortalama Yürütme Süresi",
+      "billing_address": "Fatura Adresi",
+      "category": "Kategori",
+      "categories": "Kategoriler",
+      "change_category": "Kategoriyi Değiştir",
+      "change_priority": "Önceliği Değiştir",
+      "chose_categories": "Bakım ve temizlik kategorilerini seçin",
+      "client": "Müşteri",
+      "company_name": "Şirket Adı",
+      "comments": "Yorumlar",
+      "delete": "Sil",
+      "department": "Departman",
+      "description": "Açıklama",
+      "details": "Detaylar",
+      "edit": "Düzenle",
+      "efficiency": "Verimlilik",
+      "email_address": "E-posta Adresi",
+      "first_name": "Ad",
+      "filters": "Filtreler",
+      "finished_order": "Tamamlanan İş Emri",
+      "floor": "Kat",
+      "hours": "saat",
+      "hello": "Merhaba {{name}},",
+      "in_progress": "Devam Ediyor",
+      "standard": "Standart",
+      "incident_photos": "Olay Fotoğrafları",
+      "initial_password": "İlk Şifre",
+      "language": "Dil",
+      "late": "Geç",
+      "last_name": "Soyad",
+      "location": "Konum",
+      "locations": "Konumlar",
+      "logo_recommendation": "512x512px boyutlarında şeffaf bir PNG dosyası öneririz.",
+      "wo": "İE{{woId}}",
+      "mark_as_urgent": "Acil Olarak İşaretle",
+      "monthly": "Aylık",
+      "my_unit": "Birimim",
+      "name": "Ad",
+      "n/a": "Mevcut değil",
+      "no": "Hayır",
+      "no_activity": "Şu anda aktivite yok",
+      "no_work_orders": "Şu anda iş emri yok",
+      "notice_date_time": "Bildirim Tarihi ve Saati",
+      "no_photo": "Şu anda ekli fotoğraf yok",
+      "photos": "Burada kullanıcının eklediği fotoğrafları göstereceğiz",
+      "normal": "Normal",
+      "phone": "Telefon Numarası",
+      "problem_description": "Sorun Açıklaması",
+      "start_date_time": "Başlangıç Tarihi ve Saati",
+      "recent_work": "Burada son çalışmaları göstereceğiz.",
+      "resolved": "Çözüldü",
+      "registration_number_short": "VKN",
+      "registration_number": "Vergi Kimlik Numarası",
+      "role": "Rol",
+      "room": "Oda",
+      "rooms": "Odalar",
+      "search": "Ara",
+      "see_all": "Tümünü Gör",
+      "see_team": "Ekibi Gör",
+      "severity": "Önem Derecesi",
+      "statistics": "İstatistikler",
+      "status_time": "Durum / Zaman",
+      "status": "Durum",
+      "suspend_contract": "Sözleşmeyi Askıya Al",
+      "tags": "Etiketler",
+      "team": "Ekip",
+      "unavailability": "Müsait Olmama Durumu",
+      "user": "Kullanıcı",
+      "urgent": "Acil",
+      "vs": "karşı",
+      "view": "Görüntüle",
+      "waiting": "Bekliyor",
+      "welcome": "Hoş Geldiniz",
+      "weekly": "Haftalık",
+      "work": "iş",
+      "work_in_progress": "Devam Eden İş",
+      "work_order_details": "İş Emri Detayları",
+      "yes": "Evet"
+    },
+    "thead": {
+      "category": "Kategori",
+      "work_order": "İş Emri",
+      "assigned": "Atanan",
+      "report_date": "Rapor Tarihi",
+      "pickup_date": "Alım Tarihi",
+      "work_time": "Çalışma Süresi",
+      "details": "Detaylar",
+      "actions": "İşlemler"
+    },
+    "placeholders": {
+      "all_users": "Tüm kullanıcılar",
+      "all_departments": "Tüm departmanlar",
+      "chose_location": "Konum seçin",
+      "chose_category": "Kategori seçin"
+    },
+    "role": {
+      "admin": "Yönetici",
+      "super_user": "Süper kullanıcı",
+      "reception": "Resepsiyon",
+      "user": "Kullanıcı",
+      "team_lead": "Takım Lideri",
+      "not_found": "Rol bulunamadı"
+    },
+    "status": {
+      "inactive": "Pasif",
+      "busy": "Meşgul",
+      "available": "Müsait",
+      "not_found": "Durum bulunamadı"
+    },
+    "tooltips": {
+      "urgent": "Acil: {{number}}",
+      "finished": "Tamamlanan: {{number}}",
+      "waiting": "Bekleyen: {{number}}",
+      "resolved": "Çözülen İş Emirleri",
+      "in_progress": "Teknisyen tarafından başlatılan ve şu anda devam eden iş emirleri",
+      "late_wo": "24 saati aşan iş emirleri",
+      "waiting_wo": "Atanmış ancak henüz başlamamış iş emirleri"
+    },
+    "work_order_status": {
+      "assigned": "İş emri atandı",
+      "started": "İş emri başladı",
+      "resolved": "İş emri çözüldü",
+      "late": "İş emri gecikti"
+    },
+    "work_order_action": {
+      "assigned": "iş emrini atadı",
+      "started": "iş emrini başlattı",
+      "resolved": "iş emrini çözdü",
+      "late": ""
+    },
+    "language": {
+      "short_ro": "RO",
+      "short_en": "EN",
+      "short_tr": "TR",
+      "ro": "Romence",
+      "en": "İngilizce",
+      "tr": "Türkçe"
+    }
+  },
+  "primeng": {
+    "accept": "Tamam",
+    "addRule": "Kural Ekle",
+    "am": "ÖÖ",
+    "apply": "Uygula",
+    "cancel": "Vazgeç",
+    "choose": "Seç",
+    "chooseDate": "Tarih Seçiniz",
+    "chooseMonth": "Ay Seçiniz",
+    "chooseYear": "Yıl Seçiniz",
+    "clear": "Temiz",
+    "completed": "Tamamlandı",
+    "contains": "Barındırır",
+    "custom": "Özel",
+    "dateAfter": "Tarihten sonra",
+    "dateBefore": "Tarihten önce",
+    "dateFormat": "dd.mm.yy",
+    "dateIs": "Tarih",
+    "dateIsNot": "Tarih değildir",
+    "dayNames": [
+      "Pazar",
+      "Pazartesi",
+      "Salı",
+      "Çarşamba",
+      "Perşembe",
+      "Cuma",
+      "Cumartesi"
+    ],
+    "dayNamesMin": [
+      "Pz",
+      "Pt",
+      "Sa",
+      "Ça",
+      "Pe",
+      "Cu",
+      "Ct"
+    ],
+    "dayNamesShort": [
+      "Paz",
+      "Pzt",
+      "Sal",
+      "Çar",
+      "Per",
+      "Cum",
+      "Cmt"
+    ],
+    "emptyFilterMessage": "Kullanılabilir seçenek yok",
+    "emptyMessage": "Sonuç bulunamadı",
+    "emptySearchMessage": "Sonuç bulunmadı",
+    "emptySelectionMessage": "Öge seçilmedi",
+    "endsWith": "Bitiş",
+    "equals": "Eşittir",
+    "fileSizeTypes": [
+      "B",
+      "KB",
+      "MB",
+      "GB",
+      "TB",
+      "PB",
+      "EB",
+      "ZB",
+      "YB"
+    ],
+    "filter": "Filtre",
+    "firstDayOfWeek": 1,
+    "gt": "Daha Fazla",
+    "gte": "Daha fazla veya Eşit",
+    "lt": "Daha az",
+    "lte": "Daha az veya Eşit",
+    "matchAll": "Tümüyle eşleşir",
+    "matchAny": "Herhangi birine eşleşir",
+    "medium": "Orta",
+    "monthNames": [
+      "Ocak",
+      "Şubat",
+      "Mart",
+      "Nisan",
+      "Mayıs",
+      "Haziran",
+      "Temmuz",
+      "Ağustos",
+      "Eylül",
+      "Ekim",
+      "Kasım",
+      "Aralık"
+    ],
+    "monthNamesShort": [
+      "Oca",
+      "Şub",
+      "Mar",
+      "Nis",
+      "May",
+      "Haz",
+      "Tem",
+      "Ağu",
+      "Eyl",
+      "Eki",
+      "Kas",
+      "Ara"
+    ],
+    "nextDecade": "Gelecek On Yıl",
+    "nextHour": "Gelecek Saat",
+    "nextMinute": "Gelecek Dakika",
+    "nextMonth": "Gelecek Ay",
+    "nextSecond": "Gelecek Saniye",
+    "nextYear": "Gelecek Yıl",
+    "noFilter": "Filtresiz",
+    "notContains": "İçinde Barındırmaz",
+    "notEquals": "Eşit Değildir",
+    "now": "Şimdi",
+    "passwordPrompt": "Parola Giriniz",
+    "pending": "Askıda",
+    "pm": "ÖS",
+    "prevDecade": "Önceki On Yıl",
+    "prevHour": "Geçen Saat",
+    "prevMinute": "Geçen Dakika",
+    "prevMonth": "Geçen Ay",
+    "prevSecond": "Geçen Saniye",
+    "prevYear": "Geçen Yıl",
+    "reject": "İptal",
+    "removeRule": "Kuralı Sil",
+    "searchMessage": "{0} sonuç bulundu",
+    "selectionMessage": "{0} öge seçildi",
+    "showMonthAfterYear": false,
+    "startsWith": "Başlangıç",
+    "strong": "Güçlü",
+    "today": "Bugün",
+    "upload": "Yükle",
+    "weak": "Zayıf",
+    "weekHeader": "Hf",
+    "aria": {
+      "cancelEdit": "Düzenlemeyi İptal Et",
+      "close": "Kapat",
+      "collapseLabel": "Yıkılmak",
+      "collapseRow": "Satır Daraltıldı",
+      "editRow": "Satırı Düzenle",
+      "expandLabel": "Genişletmek",
+      "expandRow": "Satır Genişletildi",
+      "falseLabel": "Yanlış",
+      "filterConstraint": "Filter Constraint",
+      "filterOperator": "Filtre Araçları",
+      "firstPageLabel": "İlk Sayfa",
+      "gridView": "Izgara Görünümü",
+      "hideFilterMenu": "Filtre Menüsünü Gizle",
+      "jumpToPageDropdownLabel": "Açılan Sayfaya Git",
+      "jumpToPageInputLabel": "Giriş Yapılan Sayfaya git",
+      "lastPageLabel": "Son Sayfa",
+      "listView": "Liste Görünümü",
+      "moveAllToSource": "Tümünü kaynağa taşı",
+      "moveAllToTarget": "Tümünü hedefe taşı",
+      "moveBottom": "En aşağıya taşı",
+      "moveDown": "Aşağıya taşı",
+      "moveTop": "En üste taşı",
+      "moveToSource": "Kaynağa taşı",
+      "moveToTarget": "Hedefe taşı",
+      "moveUp": "Üste taşı",
+      "navigation": "Navigasyon",
+      "next": "Sonraki",
+      "nextPageLabel": "Sonraki Sayfa",
+      "nullLabel": "Seçilmedi",
+      "otpLabel": "Lütfen tek kullanımlık şifre karakteri {0} girin",
+      "pageLabel": "Sayfa {page}",
+      "passwordHide": "Şifreyi gizle",
+      "passwordShow": "Şifreyi göster",
+      "previous": "Önceki",
+      "previousPageLabel": "Önceki Sayfa",
+      "removeLabel": "Sil",
+      "rotateLeft": "Sola Döndür",
+      "rotateRight": "Sağa Döndür",
+      "rowsPerPageLabel": "Sayfa başına satır",
+      "saveEdit": "Düzenlemeyi Kaydet",
+      "scrollTop": "Yukarı çık",
+      "selectAll": "Tüm ögeler seçildi",
+      "selectLabel": "Seçme",
+      "selectRow": "Satır Seçildi",
+      "showFilterMenu": "Filtre Menüsünü Göster",
+      "slide": "Slayt",
+      "slideNumber": "{slideNumber}",
+      "star": "1 yıldız",
+      "stars": "{star} yıldız",
+      "trueLabel": "Doğru",
+      "unselectAll": "Tüm ögelerden seçim kaldırıldı",
+      "unselectLabel": "Seçimi kaldır",
+      "unselectRow": "Satır Seçilmedi",
+      "zoomImage": "Görüntüyü Yakınlaştır",
+      "zoomIn": "Yakınlaştır",
+      "zoomOut": "Uzaklaştır"
+    }
+  }
+}

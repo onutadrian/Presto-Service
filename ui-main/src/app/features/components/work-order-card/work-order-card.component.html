@@ -1,0 +1,47 @@
+<div class="flex flex-column p-4 bg-white shadow-1 cursor-pointer mb-3 border-round" (click)="displayWorkOrderDetails(workOrder)">
+  <div class="flex flex-wrap gap-2">
+    <p-tag [severity]="workOrder?.priority === priority.Urgent ? 'danger' : 'info'"
+           [value]="workOrder?.priority"></p-tag>
+    <p-tag [value]="workOrder?.category" class="uppercase"></p-tag>
+  </div>
+  <div>
+    <p class="mtn-card-description text-base font-medium">{{ workOrder?.description }}</p>
+  </div>
+  <div class="flex align-items-center justify-content-between">
+    <p-avatarGroup>
+      @for (member of workOrder?.team; track member) {
+        @if (member.profileImage) {
+          <p-avatar
+            styleClass="custom-avatar-size"
+            [image]="imagePath+member.profileImage"
+            [pTooltip]="member.name"
+            [shape]="'circle'"
+            size="normal"></p-avatar>
+        }
+        @if (!member.profileImage) {
+          <p-avatar [label]="member.name.at(0)" [pTooltip]="member.name"
+                    [shape]="'circle'" size="normal" styleClass="capitalize text-sm surface-300 custom-avatar-size"
+                    tooltipPosition="left"></p-avatar>
+        }
+      }
+    </p-avatarGroup>
+    @switch (workOrder?.status) {
+      @case (workOrderStatus.Assigned) {
+        <span>
+            </span>
+      }
+      @case (workOrderStatus.Resolved) {
+        <span>
+              <span class="font-medium">{{ workOrder?.resolutionTime }}</span>
+            </span>
+      }
+      @case (workOrderStatus.Started || workOrderStatus.Late) {
+        <span>
+              <i class="pi pi-circle-fill text-xs text-red-300 mr-2"></i>
+              <span class="font-medium">{{ workOrder?.currentWorkTime }}</span>
+            </span>
+      }
+    }
+  </div>
+</div>
+

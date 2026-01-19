@@ -1,0 +1,163 @@
+<p-sidebar [(visible)]="displayWorkOrder" [dismissible]=true [showCloseIcon]=false position='right'
+  styleClass="w-11 md:w-4 px-5">
+  <ng-template pTemplate="header">
+    <div
+      class="flex w-full align-items-center justify-content-end">
+      @if (workOrderDetails?.status !== WorkOrderStatus.Resolved) {
+        @if (!isEditMode) {
+          <p-button (click)="menu.toggle($event)" [label]="'commons.labels.actions' | translate"
+            icon="pi pi-ellipsis-h" iconPos="right"
+          size="small"></p-button>
+        }
+      }
+
+      @if (workOrderDetails?.status === WorkOrderStatus.Resolved && !isEditMode) {
+        <p-button (onClick)="displayWorkOrder = false"
+          [label]="'commons.actions.close' | translate"
+        size="small"></p-button>
+      }
+      <p-tieredMenu #menu [model]="menuItems" [popup]="true" appendTo="body"></p-tieredMenu>
+      @if (isEditMode) {
+        <p-button (click)="saveWorkOrder()" [label]="'commons.actions.save' | translate"
+          icon="pi pi-check"
+          iconPos="right"
+        size="small"></p-button>
+      }
+    </div>
+
+  </ng-template>
+  <ng-template pTemplate="content">
+
+    <h2 class="mtn-details-title">{{ workOrderDetails?.description }}</h2>
+
+    <label class='font-bold' translate>commons.labels.problem_description</label>
+    <p>
+      {{ workOrderDetails?.description }}
+    </p>
+
+    <label class='font-bold' translate>commons.labels.details</label>
+
+    @if (workOrderDetails) {
+      <ul class="list-none p-0 mb-4">
+        <li class="flex justify-content-between align-items-center">
+          <label class="add-colon" translate>commons.labels.status</label>
+          @if (!isEditMode) {
+            <span class="font-medium">{{ workOrderDetails.status | woStatusText }}</span>
+          }
+          @if (isEditMode && workOrderDetails) {
+            <div class="p-fluid w-10rem">
+              <p-dropdown [(ngModel)]="workOrderDetails.status"
+                [options]="woStatuses"
+              styleClass="border-top-none border-x-none border-noround w-full"></p-dropdown>
+            </div>
+          }
+        </li>
+        <li class="my-4 flex justify-content-between align-items-center">
+          <label translate>commons.labels.team</label>
+          <p-avatarGroup styleClass="mb-3">
+            @for (member of workOrderDetails.team; track member) {
+              @if (member.profileImage) {
+                <p-avatar
+                  [image]="imagePath + member.profileImage"
+                  [pTooltip]="member.name"
+                  [shape]="'circle'"
+                  tooltipPosition="left"
+                size="normal"></p-avatar>
+              }
+              @if (!member.profileImage) {
+                <p-avatar [label]="member.name.at(0)" [pTooltip]="member.name"
+                  [shape]="'circle'" size="normal" styleClass="capitalize surface-300 mr-2"
+                tooltipPosition="left"></p-avatar>
+              }
+            }
+            @if (isEditMode) {
+              <p-avatar (click)="editTeam()" icon="isax isax-user-edit" shape="circle" size="normal"
+              styleClass="surface-300 cursor-pointer"></p-avatar>
+            }
+          </p-avatarGroup>
+        </li>
+        <li class="mb-2 flex justify-content-between align-items-center">
+          <label class="add-colon" translate>commons.labels.location</label>
+          <span>{{ workOrderDetails.room.floor.name }}, {{ workOrderDetails.room.name }}</span>
+        </li>
+        <li class="mb-2 flex justify-content-between align-items-center">
+          <label class="add-colon" translate>commons.labels.notice_date_time</label>
+          <div class="flex align-items-center">
+            <span>{{ workOrderDetails.createdDate | date: 'dd.MM.yyyy HH:mm': '': locale }}</span>
+          </div>
+        </li>
+        <li class="mb-2 flex justify-content-between align-items-center">
+          <label class="add-colon" translate>commons.labels.start_date_time</label>
+          <div class="flex align-items-center">
+            <span>{{ workOrderDetails.assignDate | date: 'dd.MM.yyyy HH:mm': '': locale }}</span>
+          </div>
+        </li>
+        @if (workOrderDetails) {
+          <li class="flex justify-content-between align-items-center">
+            <label translate>commons.labels.tags</label>
+            @if (isEditMode) {
+              <div class="flex align-items-center justify-content-end gap-2 w-full">
+                <div class="p-fluid w-10rem">
+                  <p-dropdown [(ngModel)]="workOrderDetails.priority"
+                    [options]="priorities"
+                  styleClass="border-top-none border-x-none border-noround w-full"></p-dropdown>
+                </div>
+                <div class="p-fluid w-10rem">
+                  <p-dropdown [disabled]="true"
+                    [optionLabel]="'name'"
+                    [optionValue]="'id'"
+                    [options]="[workOrderDetails.category]"
+                  styleClass="border-top-none border-x-none border-noround w-full"></p-dropdown>
+                </div>
+              </div>
+            }
+            @if (!isEditMode) {
+              <div class="flex gap-2">
+                <p-tag [severity]="workOrderDetails.priority === priority.Urgent ? 'danger' : 'info'"
+                [value]="workOrderDetails.priority"></p-tag>
+                <p-tag [value]="workOrderDetails.category!.name" class="uppercase"></p-tag>
+              </div>
+            }
+          </li>
+        }
+      </ul>
+    }
+
+    @if (thumbnails.length) {
+      <label class="font-bold" translate>commons.labels.incident_photos</label>
+      <p-carousel [numScroll]="1" [numVisible]="1" [showIndicators]=false [value]="thumbnails" styleClass="my-4">
+        <ng-template let-photo pTemplate="item">
+          <div class="photo-item">
+            <div class="photo-item-content">
+              <div class="mb-3">
+                <img [alt]="photo.name" loading="lazy" src="{{photo.url}}"/>
+              </div>
+            </div>
+          </div>
+        </ng-template>
+      </p-carousel>
+    }
+
+    @if (workOrderDetails?.status === WorkOrderStatus.Resolved && workOrderDetails?.lastModifiedBy) {
+      <div class="flex flex-column gap-2">
+        <h3 class="text-primary font-normal mb-0" translate>commons.labels.comments</h3>
+        <div class="flex align-items-start gap-2">
+          <p-avatar [label]="workOrderDetails?.lastModifiedBy!.at(0)" [shape]="'circle'" size="large"
+          styleClass="capitalize surface-300 mr-2"></p-avatar>
+          <div  class="flex flex-column w-full py-2">
+            <div class="flex align-items-center justify-content-between">
+              <span class="font-bold">{{ workOrderDetails?.lastModifiedBy }}</span>
+              <span class="text-black-alpha-40">{{ workOrderDetails?.lastModified | date: 'dd MMM HH:mm': '': locale }}</span>
+            </div>
+            <p>{{ workOrderDetails?.comment }}</p>
+          </div>
+        </div>
+      </div>
+    }
+
+
+  </ng-template>
+  <ng-template pTemplate="footer">
+
+  </ng-template>
+</p-sidebar>

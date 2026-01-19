@@ -1,0 +1,40 @@
+---
+- name: Create users
+  user:
+    name: "{{ item.name }}"
+    state: present
+    shell: /bin/bash
+  loop: "{{ create_users }}"
+
+- name: Create .ssh directory
+  file:
+    path: "/home/{{ item.name }}/.ssh"
+    state: directory
+    mode: "0700"
+  loop: "{{ create_users }}"
+  when: item.ssh_key_filename is defined
+
+- name: Add public keys for users
+  authorized_key:
+    user: "{{ item.name }}"
+    key: "{{ lookup('file', 'ssh_keys/' ~ item.name ~ '.pub') }}"
+  loop: "{{ create_users }}"
+
+- name: Create docker group
+  group:
+    name: docker
+    state: present
+
+- name: Add users to docker group
+  user:
+    name: "{{ item.name }}"
+    groups: docker
+  loop: "{{ create_users }}"
+  when: item.docker_group == true
+
+- name: Configure sudoers
+  lineinfile:
+    dest: /etc/sudoers
+    line: "{{ item.name }} ALL=(ALL) NOPASSWD: ALL"
+  loop: "{{ create_users }}"
+  when: item.sudoer == true

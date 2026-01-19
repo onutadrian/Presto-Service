@@ -1,0 +1,59 @@
+<p-toast styleClass="w-12 md:w-30rem" position="top-center" [key]="'reports'"></p-toast>
+<div class="h-full flex flex-column">
+  <div class="surface-section flex flex-column border-round-lg md:p-5 h-full overflow-auto">
+
+    <div class="grid grid-nogutter">
+      <div class="col-12 md:col-6">
+        <div class="p-3 md:p-5">
+          <h1 translate>reports.title_1</h1>
+          <p translate>reports.description</p>
+          <p translate>reports.description_2</p>
+
+          <div class="relative w-full hidden md:block report-example-container">
+            <img class="absolute right-0" height="464" ngSrc="assets/img/second_report.png" width="339"/>
+            <img class="absolute" height="556" ngSrc="assets/img/report.png" width="409"/>
+          </div>
+        </div>
+      </div>
+      <div class="col-12 md:col-6">
+        <div class="p-3 md:p-5">
+          <h1 translate>reports.title_2</h1>
+          <form [formGroup]="reportFormCtrl" class="p-input-filled">
+            <div class="mb-4 p-fluid">
+              <label class="block" translate>reports.labels.users</label>
+
+              <p-multiSelect (onChange)="onSelectUsers($event)"
+                           (onPanelHide)="onUsersPanelHide()" [maxSelectedLabels]="5"
+                             [options]="users$ | async"
+                             [placeholder]="'reports.placeholders.all_users' | translate"
+                             [showHeader]="false"
+                             formControlName="users"></p-multiSelect>
+            </div>
+            <div class="mb-4 p-fluid">
+              <label class="block" translate>reports.labels.departments</label>
+              <p-multiSelect (onChange)="onSelectCategories($event)" [options]="categories$ | async"
+                             [placeholder]="'reports.placeholders.all_departments' | translate"
+                             [showHeader]="false"
+                             appendTo="body" formControlName="categories"></p-multiSelect>
+            </div>
+            <div class="mb-4 p-fluid">
+              <label class="block" translate>reports.labels.calendar</label>
+              <p-calendar [placeholder]="'reports.placeholders.chose_date' | translate" [showIcon]="true"
+                          appendTo="body"
+                          formControlName="range"
+                          icon="isax isax-calendar text-lg"
+                          selectionMode="range"></p-calendar>
+            </div>
+            <button [loading]="createReportLoading"
+                    [label]="'reports.action.generate_report' | translate"
+                    [icon]="'isax isax-document-normal'"
+                    [loadingIcon]="'pi pi-spin pi-spinner '" (click)="generateReport()" [disabled]="!reportFormCtrl.valid"
+                    class=" w-full"
+                    pButton>
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

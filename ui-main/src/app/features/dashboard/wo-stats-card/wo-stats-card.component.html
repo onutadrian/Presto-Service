@@ -1,0 +1,69 @@
+@if (cardStats) {
+  <div class="surface-section flex flex-column border-round-lg p-5 h-15rem">
+    <div class="flex flex-column gap-2">
+      <span class="text-2xl" translate>{{ cardStats.statusText }}</span>
+      @if (['in_progress', 'waiting'].includes(cardStats.status)) {
+        @if (cardStats.percentage === 0 || cardStats.percentage === null) {
+          <div
+            class="statistic-badge bg-green-200 text-green-800 text-sm">
+          <i class="pi pi-arrow-right font-bold"></i>
+            @if (cardStats.percentage === 0) {
+              <span class="add-percentage">{{ cardStats.percentage }}</span>
+            }
+            @if (cardStats.percentage === null) {
+              <span class="uppercase" translate>commons.labels.n/a</span>
+            }
+        </div>
+        }
+        @if (cardStats.percentage && cardStats.value < cardStats.previous) {
+          <div
+            class="statistic-badge bg-green-200 text-green-800 text-sm">
+            <i class="pi pi-arrow-down-right font-bold"></i>
+          <span class="add-percentage">{{ cardStats.percentage }}</span>
+        </div>
+        }
+        @if (cardStats.percentage && cardStats.value > cardStats.previous) {
+          <div
+            class="statistic-badge bg-red-200 text-red-800 text-sm">
+        <i class="pi pi-arrow-up-right font-bold"></i>
+          <span class="add-percentage">{{ cardStats.percentage }}</span>
+        </div>
+
+        }
+      } @else {
+        @if (cardStats.percentage === 0 || cardStats.percentage === null) {
+          <div
+            class="statistic-badge bg-yellow-200 text-yellow-800 text-sm">
+          <i class="pi pi-arrow-right font-bold"></i>
+            @if (cardStats.percentage === 0) {
+              <span class="add-percentage">{{ cardStats.percentage }}</span>
+            }
+            @if (cardStats.percentage === null) {
+              <span class="uppercase" translate>commons.labels.n/a</span>
+            }
+        </div>
+        }
+        @if (cardStats.percentage && cardStats.value < cardStats.previous) {
+          <div
+            class="statistic-badge bg-red-200 text-red-800 text-sm">
+          <i class="pi pi-arrow-down-right font-bold"></i>
+          <span class="add-percentage">{{ cardStats.percentage }}</span>
+        </div>
+        }
+        @if (cardStats.percentage && cardStats.value > cardStats.previous) {
+          <div
+            class="statistic-badge bg-green-200 text-green-800 text-sm">
+          <i class="pi pi-arrow-up-right font-bold"></i>
+          <span class="add-percentage">{{ cardStats.percentage }}</span>
+        </div>
+        }
+      }
+
+      <span class="flex align-items-center gap-1 text-sm text-gray-400" translate>commons.labels.vs
+        <span class="font-bold text-black-alpha-90">{{ cardStats.previous }}</span>
+        <span translate>commons.labels.ant
+          </span><u translate>commons.labels.24h</u></span>
+    </div>
+    <span class="mt-auto text-bold text-5xl">{{ cardStats.value }}</span>
+  </div>
+}

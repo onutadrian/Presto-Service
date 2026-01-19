@@ -1,0 +1,10 @@
+<div class="flex flex-column justify-content-between h-full">
+  <p-dropdown [(ngModel)]="priority"
+              [options]="priorities"
+              styleClass="border-top-none border-x-none border-noround w-full"></p-dropdown>
+
+  <button (click)="ref.close({submitted: true, priority})"
+          [label]="'commons.actions.save' | translate"
+          class="justify-content-center w-full p-button-secondary p-button-outlined" pButton>
+  </button>
+</div>

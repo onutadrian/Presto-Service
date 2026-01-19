@@ -1,0 +1,66 @@
+<p-toast styleClass="w-12 md:w-30rem" position="top-center" [key]="'tenants'"></p-toast>
+<div class="h-full flex flex-column">
+  <div class="surface-section flex flex-column border-round-lg flex-grow-1 p-5 ">
+    <div class="flex justify-content-end w-full my-4">
+      <p-button (onClick)="onAddTenant()" [icon]="'isax isax-user-add'" size="small"
+        [label]="'commons.actions.add_client' | translate"
+      styleClass="p-button-sm"></p-button>
+    </div>
+    <p-table (onPage)="onPage($event)"
+      [lazy]="true"
+      [paginator]="true"
+      [rowHover]="true"
+      [rows]="pagination.size"
+      [scrollHeight]="'65vh'"
+      [scrollable]="true"
+      [totalRecords]="pagination.totalItems"
+      [value]="tenants"
+      class="flex flex-column flex-grow-1 "
+      styleClass="flex flex-column justify-content-between h-full p-datatable-sm">
+      <ng-template pTemplate="header">
+        <tr>
+          <th translate>admin.thead.client</th>
+          <th translate>admin.thead.locations</th>
+          <th translate>admin.thead.rooms</th>
+          <th translate>admin.thead.last_name</th>
+          <th translate>admin.thead.first_name</th>
+          <th translate>admin.thead.email</th>
+          <th translate>admin.thead.demo_account</th>
+          <th translate>admin.thead.language</th>
+          <th translate>admin.thead.actions</th>
+        </tr>
+      </ng-template>
+      <ng-template let-tenant pTemplate="body">
+        <tr [ngClass]="{'text-gray-300': !tenant.enabled}">
+          <td>{{ tenant.name }}</td>
+          <td>{{ tenant.locationCount }}</td>
+          <td>{{ tenant.roomCount }}</td>
+          <td>{{ tenant.contactPersonLastName }}</td>
+          <td>{{ tenant.contactPersonFirstName }}</td>
+          <td>{{ tenant.contactEmail }}</td>
+          <td>
+            @if (tenant.demoAccount) {
+              <span translate>commons.labels.yes</span>
+            }
+            @if (!tenant.demoAccount) {
+              <span translate>commons.labels.no</span>
+            }
+          </td>
+          <td class="uppercase">{{ tenant.language }}</td>
+          <td>
+            <p-button (onClick)="showTenantMenu($event,menu, tenant)" size="small" [rounded]="true" [text]="true"
+            icon="isax isax-more text-xl" iconPos="right"></p-button>
+            <p-tieredMenu #menu [model]="menuItems" [popup]="true" appendTo="body"></p-tieredMenu>
+          </td>
+        </tr>
+      </ng-template>
+      <ng-template pTemplate="emptymessage">
+        <tr>
+          <td colspan="9" translate>admin.no_data</td>
+        </tr>
+      </ng-template>
+    </p-table>
+  </div>
+</div>
+<ng-template #tenantOverlayContainer></ng-template>
+<p-confirmDialog [style]="{width: '30vw'}"></p-confirmDialog>

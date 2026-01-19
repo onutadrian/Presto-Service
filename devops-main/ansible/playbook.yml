@@ -1,0 +1,11 @@
+---
+- name: Create users on target hosts
+  hosts: all
+  become: true 
+  roles:
+    - user_management
+    - secure_server
+    - setup_docker
+    - setup_gitlab_runner
+    - setup_caddy
+    - setup_minio

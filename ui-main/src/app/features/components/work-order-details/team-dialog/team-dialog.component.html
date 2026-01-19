@@ -1,0 +1,41 @@
+<div class="flex flex-column gap-5">
+
+  <div class="flex align-items-center gap-4">
+    <div class="p-fluid flex-1">
+      <p-autoComplete (completeMethod)="searchMember($event)"
+        [optionLabel]="'name'"
+        [appendTo]="'body'"
+        [placeholder]="'work-order.placeholder.search_team_member' | translate"
+        [(ngModel)]="selectedMember"
+      [suggestions]="suggestions"></p-autoComplete>
+    </div>
+    <p-button [disabled]="!selectedMember?.id" (onClick)="addMember(selectedMember)" [iconPos]="'right'" [icon]="'isax isax-profile-tick'"
+    [label]="'commons.actions.assign' | translate" size="small"></p-button>
+  </div>
+
+  <div class="flex flex-column gap-3">
+
+    @for (member of team; track member; let i = $index) {
+      <div class="flex align-items-center justify-content-between">
+        <div class="flex align-items-center" >
+          @if (member.profileImage) {
+            <p-avatar
+              [image]="imagePath+member.profileImage" [shape]="'circle'"
+              size="normal"
+            styleClass="capitalize surface-300 mr-2"></p-avatar>
+          }
+          @if (!member.profileImage) {
+            <p-avatar [label]="member.name.at(0)" [shape]="'circle'" size="normal"
+            styleClass="capitalize surface-300 mr-2"></p-avatar>
+          }
+          <span class="font-bold">{{ member.name }}</span>
+        </div>
+        <p-button [disabled]="team.length === 1"
+          size="small"
+          (onClick)="removeMember(i)"
+        [label]="'commons.actions.delete' | translate" [text]="true" styleClass="p-button-danger"></p-button>
+      </div>
+    }
+  </div>
+
+</div>

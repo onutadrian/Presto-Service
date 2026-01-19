@@ -1,0 +1,113 @@
+<p-sidebar (onHide)="hide()" [(visible)]="displayUserDetails" [dismissible]=true [showCloseIcon]=true position='right'
+  styleClass="w-4">
+  <ng-template pTemplate="content">
+    <div class="flex flex-column gap-5">
+      <h2 class="m-0 px-5">
+        @if (!id) {
+          <span translate>commons.labels.add</span>
+        }
+        @if (id) {
+          <span translate>commons.labels.edit</span>
+        }
+        <span class="ml-2 lowercase" translate>commons.labels.client</span>
+      </h2>
+      <form [formGroup]="tenantFormCtrl" class="flex flex-column p-input-filled gap-5 px-5">
+        <span class="uppercase p-text-secondary font-bold text-sm" translate>admin.hotel_chain</span>
+        <div class="p-fluid">
+          <label translate>commons.labels.name</label>
+          <input [placeholder]="'admin.placeholders.hotel_name' | translate" formControlName="name" pInputText
+            type="text"/>
+        </div>
+
+        <span class="uppercase p-text-secondary font-bold text-sm" translate>admin.personal_info</span>
+
+        <div class="grid">
+          <div class="col-6 p-fluid">
+            <label translate>commons.labels.locations</label>
+
+            <p-inputNumber [allowEmpty]="true" [placeholder]="'admin.placeholders.allowed_location_number' | translate"
+              [useGrouping]="false"
+            formControlName="allowedLocations" mode="decimal"></p-inputNumber>
+          </div>
+
+          <div class="col-6 p-fluid">
+            <label translate>commons.labels.rooms</label>
+            <p-inputNumber [allowEmpty]="true" [placeholder]="'admin.placeholders.allowed_rooms_number' | translate"
+              [useGrouping]="false"
+            formControlName="allowedRooms" mode="decimal"></p-inputNumber>
+          </div>
+          <div class="col-6 p-fluid">
+            <label translate>commons.labels.last_name</label>
+            <input [placeholder]="'commons.labels.last_name' | translate" formControlName="accountLastName" pInputText
+              type="text"/>
+          </div>
+
+          <div class="col-6 p-fluid">
+            <label translate>commons.labels.first_name</label>
+            <input [placeholder]="'commons.labels.first_name' | translate" formControlName="accountFirstName" pInputText
+              type="text"/>
+          </div>
+
+          <div class="col-6 p-fluid">
+            <label translate>commons.labels.email_address</label>
+            <input [placeholder]="'commons.labels.email_address' | translate" formControlName="accountEmail" pInputText
+              type="text"/>
+          </div>
+          <div class="col-6 p-fluid">
+            <label translate>commons.labels.initial_password</label>
+            <p-password [feedback]="true"
+                        [toggleMask]="true"
+                        class="w-full"
+                        autocomplete="current-password"
+                        formControlName="initialPassword"
+                        [promptLabel]="'password_rules.placeholder' | translate"
+                        [weakLabel]="'password_rules.weak' | translate"
+                        [mediumLabel]="'password_rules.medium' | translate"
+                        [strongLabel]="'password_rules.strong' | translate"
+                        id="confirmPassword"
+                        styleClass="p-password p-component p-input-icon-right w-full">
+              <ng-template pTemplate="footer">
+                <app-password-rules [passwordConfirmation]="password.value"
+                                    [password]="password.value"
+                                    [showMatch]="false"
+                ></app-password-rules>
+              </ng-template>
+            </p-password>
+          </div>
+          <div class="col-6 p-fluid">
+            <label translate>commons.labels.registration_number_short</label>
+            <input formControlName='vatId' [placeholder]="'commons.labels.registration_number' | translate"  pInputText
+              type="text"/>
+          </div>
+          <div class="col-6 p-fluid">
+            <label translate>commons.labels.phone</label>
+            <input formControlName="contactPhone" [placeholder]="'+407...'"  pInputText
+              type="text"/>
+          </div>
+          <div class="col-12">
+            <label translate>commons.labels.language</label>
+            <p-dropdown [options]="languages" [placeholder]="'commons.labels.language' | translate"
+              appendTo="body" formControlName="language"
+            styleClass="w-full"></p-dropdown>
+          </div>
+        </div>
+        @if (!id) {
+          <button (click)="saveTenant(tenantFormCtrl)" [disabled]="!tenantFormCtrl.valid"
+            [label]="'commons.actions.add_client' | translate"
+            class="justify-content-center w-full p-button-secondary"
+          pButton></button>
+        }
+
+        @if (id) {
+          <button (click)="updateTenant(tenantFormCtrl)" [disabled]="!tenantFormCtrl.valid"
+            [label]="'commons.actions.update_client' | translate"
+            class="justify-content-center w-full p-button-secondary"
+          pButton></button>
+        }
+
+      </form>
+    </div>
+
+
+  </ng-template>
+</p-sidebar>

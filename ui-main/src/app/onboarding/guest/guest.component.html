@@ -1,0 +1,93 @@
+<p-toast [key]="'guest'" position="top-center" styleClass="w-12 md:w-30rem"></p-toast>
+<div class="flex flex-column min-h-screen align-items-center justify-content-center">
+  <form [formGroup]="guestFormCtrl" class="guest-layout p-5 p-input-filled">
+    <div class="flex align-items-center w-full justify-content-between">
+      <div></div>
+      @if (!logo) {
+        <img alt="menteno" class="align-self-center " height="39" ngSrc="assets/img/logo.svg" width="192">
+      }
+      @if (logo) {
+        <img [src]="logo" alt="company-logo" class="align-self-center" width="125">
+      }
+
+      <p-dropdown (onChange)="changeLanguage($event)"
+        [(ngModel)]="selectedLanguage"
+        [ngModelOptions]="{standalone: true}"
+        [options]="languages"
+        [placeholder]="'commons.labels.language' | translate"
+        appendTo="body"
+        styleClass="w-full border-none language-dropdown font-bold">
+        <ng-template pTemplate="selectedItem">
+          <i class="isax isax-global"></i>
+        </ng-template>
+      </p-dropdown>
+
+    </div>
+
+    @if (!isLoading && !isSubmitted) {
+      <div>
+        <h1 class="mb-1" translate>guest.title</h1>
+        <p class="p-text-secondary font-medium m-0" translate>
+          guest.subtitle
+        </p>
+      </div>
+      <div class="flex flex-column gap-2">
+        <p-dropdown [optionLabel]="'name'" [optionValue]="'id'"
+          [options]="categories"
+          [placeholder]="'commons.placeholders.chose_category' | translate"
+          appendTo="body"
+        formControlName="category" styleClass="w-full border-none"></p-dropdown>
+        <textarea [autoResize]="true" [placeholder]="'guest.placeholder.problem_description' | translate"
+          cols="30" formControlName="description"
+          pInputTextarea
+        rows="5"></textarea>
+        <div>
+          <p-checkbox [binary]="true" class="mr-3" formControlName='urgent'></p-checkbox>
+          <label class="text-primary" translate>commons.labels.mark_as_urgent</label>
+        </div>
+      </div>
+      <div class="flex flex-wrap gap-2 mb-2">
+        @for (file of imageFiles; track file; let i = $index) {
+          <div class="relative p-2">
+            <i (click)="removeSelectedFile(i)"
+            class="pi pi-times absolute top-0 right-0 bg-white cursor-pointer border-circle text-lg p-2 text-lg shadow-2"></i>
+            <img [src]="file.url" alt="{{ file.file.name }}" height="125" width="125"/>
+          </div>
+        }
+      </div>
+      <div class="flex flex-column">
+        <div
+          class="flex flex-column align-items-center justify-content-center mb-4 h-3rem w-full border-1 border-primary-100  border-dashed">
+          <div class="flex align-items-center gap-2 text-primary">
+            <i class="isax isax-camera text-lg text-primary"></i>
+            <span (click)="fileInputRef.click()"
+            class="cursor-pointer p-text-secondary font-medium" translate>commons.labels.add_images</span>
+          </div>
+          <input #fileInputRef (change)="onFileSelected($event)" class="hidden"
+            type="file"/>
+          </div>
+          <p-button (onClick)="submit(guestFormCtrl)"
+                    [disabled]="!guestFormCtrl.valid"
+            [label]="'commons.actions.send' | translate"
+          styleClass="bg-menteno-brown-500 border-round-lg text-lg w-full"></p-button>
+        </div>
+      }
+      @if (isLoading) {
+        <div class="flex flex-column align-items-center justify-content-center flex-grow-1">
+          <i class="isax isax-setting-2 pi-spin text-6xl"></i>
+          <h1 translate>guest.loading.title</h1>
+        </div>
+      }
+
+      @if (isSubmitted) {
+        <div class="flex flex-column align-items-center justify-content-center flex-grow-1">
+          <i class="isax isax-award text-6xl"></i>
+          <h1 translate>guest.success.title</h1>
+          <p class="m-0 text-center" translate>guest.success.description</p>
+        </div>
+      }
+
+
+    </form>
+
+  </div>

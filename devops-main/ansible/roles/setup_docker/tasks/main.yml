@@ -1,0 +1,12 @@
+---
+- name: Install Docker packages
+  apt:
+    name: ['docker.io', 'docker-compose']
+    state: present
+  when: ansible_distribution == 'Ubuntu'
+
+- name: Start and enable Docker
+  service:
+    name: docker
+    state: started
+    enabled: yes
